@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ascension</title>
+<meta name="theme-color" content="#0f1d22">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ascension">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="claude:search" content="A calm personal dashboard with transparent frosted glass cards, soft ripples and a hand-painted style landscape banner of clouds and green hills. Track daily reading and language study, a weekly gym quota and calorie deficit, and monthly income; each completed week plants a tree in a growing forest. Includes weekly history, a monthly income chart, lifetime totals and JSON backups.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<style>
+/* VOICE: calm and warm, like a quiet journal; no scores, no shouting
+   IDEA: a painted summer landscape seen through panes of glass; your weeks become a forest
+   PICTURE: the hand-painted style banner of sky, cumulus clouds and hills with a small figure, and the forest that grows below
+   COLOUR and TYPE: sky blues and meadow greens behind clear glass, white text, emerald for done; Fraunces titles, Manrope body
+   LAYOUT: banner across the top; phone: stacked cards; desktop: profile and forest left, trackers right */
+/*ICONS:Utensils,Beef,Info,Scale,CalendarDays,ChevronLeft,ChevronRight,TrendingDown,Upload,Pencil,Check,BookOpen,Languages,Dumbbell,Flame,Wallet,Plus,Trash2,RotateCcw,CalendarPlus,Settings,X,Download,FileUp,Sprout,TreePine,Minus,LayoutDashboard,ChartColumn,Image,Copy,Trees,Leaf,Flower,House,Rabbit,Mountain,Droplet,Footprints,Zap,ChevronDown,ChevronUp,Trophy*/
+:root{color-scheme:dark}
+*{min-width:0}
+html,body{background:#0e1a24;color:#eef4f8}
+body{font-family:Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.bgsky{position:fixed;inset:0;z-index:-2;background:linear-gradient(180deg,#26445e 0%,#1b3446 35%,#14262f 70%,#0f1d22 100%)}
+.bgsky i{position:absolute;border-radius:50%;filter:blur(70px)}
+.bgsky i:nth-child(1){width:560px;height:420px;left:-120px;top:20%;background:#3f6f6a;opacity:.45}
+.bgsky i:nth-child(2){width:520px;height:520px;right:-140px;top:45%;background:#2f5d7c;opacity:.5}
+.bgsky i:nth-child(3){width:600px;height:300px;left:25%;bottom:-120px;background:#3c6b45;opacity:.4}
+.rings{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.rings b{position:absolute;border:1px solid rgba(255,255,255,.12);border-radius:50%;width:40px;height:40px;opacity:0}
+@media(prefers-reduced-motion:no-preference){
+  .rings b{animation:ring 9s ease-out infinite}.rings b:nth-child(2){animation-delay:3s}.rings b:nth-child(3){animation-delay:6s}
+  @keyframes ring{0%{transform:scale(.2);opacity:.0}10%{opacity:.5}100%{transform:scale(14);opacity:0}}
+  .cloud{animation:float 40s ease-in-out infinite alternate}.cloud.b{animation-duration:55s}@keyframes float{to{transform:translateX(40px)}}
+  .leaf{animation:fall 14s linear infinite}@keyframes fall{0%{transform:translate(0,-20px) rotate(0)}100%{transform:translate(-160px,380px) rotate(540deg)}}
+  .grass{animation:sway 4s ease-in-out infinite alternate;transform-origin:bottom}@keyframes sway{to{transform:skewX(-6deg)}}
+  .grow{animation:grow 1.2s cubic-bezier(.2,1.3,.4,1) both;transform-box:fill-box;transform-origin:bottom center}@keyframes grow{from{transform:scale(0)}}
+  .toast{animation:tin .35s cubic-bezier(.2,.8,.2,1)}@keyframes tin{from{transform:translateY(10px);opacity:0}}
+  .rip{animation:rip .7s ease-out forwards}@keyframes rip{to{transform:scale(1);opacity:0}}
+  .fly{animation:fly 40s linear infinite}@keyframes fly{from{transform:translateX(-80px)}to{transform:translateX(880px)}}
+  .hop{animation:hop 3.6s ease-in-out infinite}@keyframes hop{0%,70%,100%{transform:translateY(0)}80%{transform:translateY(-6px)}}
+  .flut{animation:flut .3s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}@keyframes flut{to{transform:scaleX(.3)}}
+  .drift{animation:drift 6s ease-in-out infinite alternate}@keyframes drift{to{transform:translate(16px,-9px)}}
+  .glow{animation:glow 2.6s ease-in-out infinite alternate}@keyframes glow{from{opacity:.1}}
+  .smoke{animation:smoke 5s ease-out infinite;transform-box:fill-box;transform-origin:center}@keyframes smoke{0%{transform:translate(0,0) scale(.6);opacity:.55}100%{transform:translate(8px,-24px) scale(1.8);opacity:0}}}
+.glass{position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.04));-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);border:1px solid rgba(255,255,255,.18);border-radius:1.25rem;box-shadow:0 12px 40px -14px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.18)}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.14) 0%,transparent 28%,transparent 70%,rgba(255,255,255,.05) 100%)}
+.glass.done{border-color:rgba(134,239,172,.55);box-shadow:0 12px 40px -14px rgba(0,0,0,.45),0 0 30px -10px rgba(134,239,172,.5),inset 0 1px 0 rgba(255,255,255,.2)}
+.rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.35);transform:scale(0);opacity:.6;pointer-events:none}
+.btn:not(.absolute){position:relative}.btn{overflow:hidden;min-height:44px;padding:0 16px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#f1f5f9;cursor:pointer;transition:background .15s}
+.btn:hover{background:rgba(255,255,255,.16)}
+.btn.pri{background:rgba(255,255,255,.85);color:#0f2a2a;border-color:transparent}.btn.pri:hover{background:#fff}
+.btn.sm{min-height:36px;padding:0 12px;font-size:13px;border-radius:12px}
+.btn.icon{width:44px;min-height:44px;padding:0}
+.btn.warn{border-color:rgba(253,224,71,.6);color:#fef08a}
+.btn:disabled{opacity:.4;cursor:default}
+.inp{width:100%;min-height:44px;padding:8px 12px;border-radius:14px;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.16);color:#f8fafc;font-size:16px;font-family:inherit}
+.inp::placeholder{color:rgba(226,232,240,.5)}
+.btn:focus-visible,.inp:focus-visible,.seg button:focus-visible,.tick:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:12px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.14);font-weight:800;font-size:14px;color:#fff}.acc{color:#f5a35c}
+.quest{position:relative;overflow:hidden;border-radius:1.25rem;border:1px solid rgba(255,255,255,.14);background:rgba(12,16,20,.55);box-shadow:0 12px 34px -16px rgba(0,0,0,.7);transition:border-color .25s,box-shadow .25s}
+.quest.active{border:2px solid #f5a35c;box-shadow:0 0 0 1px rgba(245,163,92,.2),0 16px 42px -14px rgba(245,163,92,.5)}.quest.done{border-color:rgba(134,239,172,.55)}
+.qshade{background:linear-gradient(90deg,rgba(8,10,14,.92) 0%,rgba(8,10,14,.66) 42%,rgba(8,10,14,.06) 88%)}.quest.done .qshade{background:linear-gradient(90deg,rgba(5,20,12,.92) 0%,rgba(5,20,12,.62) 42%,rgba(5,20,12,.08) 88%)}
+.qtag{align-self:flex-start;display:inline-flex;gap:6px;align-items:center;padding:4px 10px;border-radius:10px;font-size:12px;font-weight:800;color:#f5a35c;background:rgba(0,0,0,.5);border:1px solid rgba(245,163,92,.45)}.quest.done .qtag{color:#bbf7d0;border-color:rgba(134,239,172,.45)}
+.qtitle{font-weight:800;font-size:clamp(21px,5.4vw,27px);line-height:1.12;color:#fff;letter-spacing:-.01em;text-shadow:0 2px 12px rgba(0,0,0,.55)}
+.qmeta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px;font-size:13px;font-weight:700;color:rgba(241,245,249,.85)}.qsep{width:1px;height:14px;background:rgba(255,255,255,.3)}
+.qlog{display:inline-flex;align-items:center;gap:2px;margin-left:4px;padding:2px 8px;border-radius:8px;font-size:12px;font-weight:700;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2)}
+.qcheck{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:58px;height:58px;border-radius:16px;display:grid;place-items:center;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.42);color:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);overflow:hidden;cursor:pointer;transition:all .25s}
+.qcheck:hover{background:rgba(255,255,255,.2)}.qcheck.on{background:rgba(134,239,172,.32);border-color:#86efac;color:#fff;box-shadow:0 0 22px -4px #86efac}.qcheck:focus-visible,.qlog:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.qbody{position:relative;background:rgba(8,12,16,.62);border-top:1px solid rgba(255,255,255,.1)}
+.pframe{border:2px solid rgba(245,163,92,.85)!important;box-shadow:0 0 34px -10px rgba(245,163,92,.65);clip-path:polygon(0 16px,16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%)}
+.pvert{position:absolute;left:8px;top:16px;writing-mode:vertical-rl;transform:rotate(180deg);font-weight:800;font-size:12px;letter-spacing:.25em;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.pplate{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 10px;background:linear-gradient(0deg,rgba(8,10,14,.85),transparent);font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#fff;font-size:15px}
+.ach{position:relative;overflow:hidden;aspect-ratio:1;border-radius:16px;display:grid;place-items:center;background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.1);transition:transform .2s,border-color .2s}.ach:hover{transform:translateY(-2px)}.ach.on{border-color:rgba(255,255,255,.3);box-shadow:0 10px 24px -12px rgba(0,0,0,.7)}.ach.sel{outline:2px solid #f5a35c;outline-offset:2px}.ach:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media(max-width:420px){.seg button{padding:0 7px;font-size:12px}}
+.hshade{background:linear-gradient(90deg,rgba(8,10,14,.9) 0%,rgba(8,10,14,.7) 45%,rgba(8,10,14,.15) 85%)}@media(max-width:640px){.hshade{background:linear-gradient(180deg,rgba(8,10,14,.6),rgba(8,10,14,.82))}}
+.lbl{display:block;font-size:12px;color:rgba(226,232,240,.75);margin-bottom:4px}
+.tick{position:relative;overflow:hidden;width:44px;height:44px;flex:none;border-radius:14px;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.12);display:grid;place-items:center;cursor:pointer;transition:all .25s}
+.tick.on{background:rgba(134,239,172,.25);border-color:rgba(134,239,172,.75);color:#bbf7d0;box-shadow:0 0 18px -6px #86efac}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:#e2e8f0;white-space:nowrap}
+.pill.on{border-color:rgba(134,239,172,.6);background:rgba(134,239,172,.16);color:#dcfce7}
+.pill.miss{color:rgba(226,232,240,.6)}
+.track{height:7px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.track>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#bae6fd,#fff);transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.track.ok>i{background:linear-gradient(90deg,#4ade80,#bbf7d0)}
+.slot{flex:1;height:40px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.12);transition:all .3s;display:grid;place-items:center;color:transparent}
+.slot.on{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.55);color:#fff}
+.done .slot.on{background:rgba(134,239,172,.25);border-color:rgba(134,239,172,.7);color:#dcfce7}
+.seg{display:inline-flex;padding:4px;border-radius:16px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.seg button{position:relative;overflow:hidden;min-height:38px;padding:0 10px;border-radius:12px;font-size:13px;font-weight:600;color:rgba(255,255,255,.8);display:inline-flex;align-items:center;gap:6px}
+.seg button.on{background:rgba(255,255,255,.85);color:#0f2a2a}
+@media(max-width:600px){.seg svg{display:none}}
+.num{font-variant-numeric:tabular-nums}
+.list{max-height:260px;overflow-y:auto;scrollbar-width:thin}
+.dot{width:7px;height:7px;border-radius:50%;border:1px solid rgba(255,255,255,.5);display:block}.dot.on{background:#fff}
+.nowrap{white-space:nowrap}
+.sub{color:rgba(226,232,240,.72)}.faint{color:rgba(226,232,240,.55)}
+table{border-collapse:collapse;width:100%}
+th{font-size:12px;font-weight:600;color:rgba(226,232,240,.7);text-align:left;padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.12)}
+td{padding:10px;border-bottom:1px solid rgba(255,255,255,.07);font-size:14px}
+td.r,th.r{text-align:right}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08)}.stack td{border:0;padding:3px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:right}.stack td::before{content:attr(data-l);color:rgba(226,232,240,.65);font-size:12px}}
+</style></head>
+<body>
+<div class="bgsky" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="rings" aria-hidden="true"><b style="left:18%;top:70%"></b><b style="left:72%;top:35%"></b><b style="left:45%;top:88%"></b></div>
+<div id="root"><p style="padding:28px;font-family:system-ui;color:#cbd5e1">Loading…</p></div>
+<script src="vendor.js"></script>
+<script>
+{
+if(!window.React||!window.ReactDOM||!window.htm){document.getElementById('root').innerHTML='<p style="padding:28px;font-family:system-ui;color:#fca5a5">The dashboard could not load. Check your connection and reopen it.</p>'}
+else{
+const {useState,useEffect,useRef}=React;const html=htm.bind(React.createElement);const RC=window.Recharts||null;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- helpers ---------- */
+const pad=n=>String(n).padStart(2,'0');
+const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+const add=(k,n)=>{const d=parse(k);d.setDate(d.getDate()+n);return key(d)};
+const today=()=>key(new Date());
+const between=(a,b)=>Math.round((parse(b)-parse(a))/864e5);
+const monday=k=>add(k,-((parse(k).getDay()+6)%7));
+const num=v=>{const n=parseFloat(String(v).replace(/\s/g,'').replace(',','.'));return isFinite(n)?n:0};
+const sum=(a,f)=>(a||[]).reduce((s,x)=>s+(+x[f]||0),0);
+const nf=n=>new Intl.NumberFormat(undefined,{maximumFractionDigits:0}).format(n);
+const rid=()=>Math.random().toString(36).slice(2,9);
+const short=k=>parse(k).toLocaleDateString(undefined,{day:'numeric',month:'short'});
+
+/* ---------- store (same storage as before, so every log carries over) ---------- */
+const CARDIO=['Run','Walk','Cycling','Cardio','Swim','Sport'];
+const DEF={name:'Felogic',title:'One page, one rep, one day at a time',pages:20,gymWk:4,defMin:5000,defMax:7000,moneyM:100000,cur:'CZK',maint:2950,startW:'',goalW:'',protein:160,kcalMin:1500,kcalMax:2200,water:2.5,steps:10000,startDate:'2026-12-21',weeks:[],v:11};
+const LS='ascension.v1';
+let S={...DEF},D={};
+function migrate(){if(S.v===10){S.v=11;if(+S.moneyM===75000)S.moneyM=100000;S.u=Date.now();return true}if(S.v===9){S.v=11;if(+S.moneyM===75000)S.moneyM=100000;if(!S.water||+S.water===3.7)S.water=2.5;S.u=Date.now();return true}if(S.v===8){S.v=11;if(+S.moneyM===75000)S.moneyM=100000;if(+S.startW===88)S.startW=90;if(!S.water||+S.water===3.7)S.water=2.5;S.u=Date.now();return true}if(S.v===7){S.v=8;S.startDate=DEF.startDate;S.protein=160;S.weeks=[];S.u=Date.now();return true}if(S.v>=11)return false;if(S.v===6){S.v=7;if(!S.title||S.title==='Awakened')S.title=DEF.title;S.u=Date.now();return true}const old={...S};S={...DEF};['name','avatar','moneyM','cur','maint','pages'].forEach(k=>{if(old[k]!=null&&old[k]!=='')S[k]=old[k]});if(S.name==='Hunter')S.name=DEF.name;S.u=Date.now();return true}
+try{const j=JSON.parse(localStorage.getItem(LS)||'null');if(j){S={...DEF,v:0,...j.S};D=j.D||{};migrate()}}catch(e){}
+const saveLocal=()=>{try{localStorage.setItem(LS,JSON.stringify({S,D}))}catch(e){}};
+let BANNER='';try{BANNER=localStorage.getItem('ascension.head')||''}catch(e){}
+const okImg=v=>typeof v==='string'&&/^data:image\/(jpeg|png|webp);base64,/.test(v);
+let CARDART={};try{CARDART=JSON.parse(localStorage.getItem('ascension.art')||'{}')||{}}catch(e){}
+function setArt(id,v,sync=true){if(okImg(v))CARDART[id]=v;else delete CARDART[id];try{localStorage.setItem('ascension.art',JSON.stringify(CARDART))}catch(e){}if(sync)push('art_'+id,{kind:'art',id,img:okImg(v)?v:'',u:Date.now()})}
+function setBanner(v,sync=true){BANNER=okImg(v)?v:'';try{BANNER?localStorage.setItem('ascension.head',BANNER):localStorage.removeItem('ascension.head')}catch(e){}if(sync)push('head',{kind:'head',img:BANNER,u:Date.now()})}
+const blank=k=>({date:k,weight:null,prot:[],meals:[],workouts:[],money:[],reads:[],lang:[],growth:[],defs:[],water:[],steps:0,checks:{},u:0});
+const fill=d=>{const b=blank(d.date);for(const k in b)if(d[k]==null)d[k]=b[k];return d};
+const day=k=>D[k]?fill(D[k]):(D[k]=blank(k));
+const peek=k=>D[k]?fill(D[k]):blank(k);
+const fmt=n=>{try{return new Intl.NumberFormat(undefined,{style:'currency',currency:S.cur,maximumFractionDigits:0}).format(n)}catch(e){return nf(n)+' '+S.cur}};
+let db=null,uidv=null,syncMsg='Connecting…',bump=()=>{};const chain={};
+const did=k=>'d'+k.replace(/-/g,'');
+function push(id,val){if(!db)return;chain[id]=(chain[id]||Promise.resolve()).then(()=>db.collection('data/users/'+uidv).doc(id).set(val)).catch(()=>{syncMsg='Cloud save failed, kept on this device';bump()})}
+const pushDay=k=>push(did(k),JSON.parse(JSON.stringify(D[k])));
+const pushS=()=>push('settings',{...JSON.parse(JSON.stringify(S)),kind:'settings'});
+
+/* ---------- rules ---------- */
+const gymCount=d=>(d.workouts||[]).filter(w=>!CARDIO.includes(w.type)).length;
+const dayDef=d=>sum(d.meals,'kcal')>0?S.maint-sum(d.meals,'kcal'):sum(d.defs,'kcal');
+const keys=()=>Object.keys(D).filter(k=>k>=S.startDate);
+const protG=d=>sum(d.prot,'g')+sum(d.meals,'p');
+const protDone=d=>protG(d)>=S.protein;
+const readDone=d=>!!d.checks.read||sum(d.reads,'pages')>=S.pages;
+const waterGoal=()=>Math.round((+S.water||2.5)*1000),stepGoal=()=>+S.steps||10000,waterML=d=>sum(d.water,'ml');
+const waterDone=d=>waterML(d)>=waterGoal(),stepsDone=d=>(+d.steps||0)>=stepGoal(),kLo=()=>+S.kcalMin||1500,kHi=()=>+S.kcalMax||2200,defDone=d=>{const e=sum(d.meals,'kcal');return (d.meals||[]).length>0?e>=kLo()&&e<=kHi():(d.defs||[]).length>0&&dayDef(d)>0};
+const langDone=d=>!!d.checks.lang||(d.lang||[]).length>0;
+function ensureWeeks(){const t=today();let ch=false;if(!S.weeks||!S.weeks.length||S.weeks[0]<S.startDate){S.weeks=[S.startDate||monday(t)];ch=true}
+  while(between(S.weeks[S.weeks.length-1],t)>=7){S.weeks=[...S.weeks,add(S.weeks[S.weeks.length-1],7)];ch=true}return ch}
+function weekStats(i){const st=S.weeks[i],en=i+1<S.weeks.length?add(S.weeks[i+1],-1):add(st,6);let gym=0,def=0,rd=0,ld=0;
+  for(let k=st;k<=en;k=add(k,1)){if(!D[k])continue;const d=peek(k);gym+=gymCount(d);def+=dayDef(d);if(readDone(d))rd++;if(langDone(d))ld++}
+  const gymHit=gym>=S.gymWk,defHit=def>=S.defMin;
+  return{i,st,en,gym,def,rd,ld,gymHit,defHit,tree:gymHit&&defHit?2:gymHit||defHit?1:0,cur:i===S.weeks.length-1}}
+const allWeeks=()=>S.weeks.map((_,i)=>weekStats(i));
+function streaks(test){const ks=keys().sort();let best=0,run=0,prev=null;for(const k of ks){if(test(peek(k))){run=prev&&between(prev,k)===1?run+1:1;prev=k;best=Math.max(best,run)}}
+  let cur=0,k=today();if(!(D[k]&&test(peek(k))))k=add(k,-1);while(k>=S.startDate&&D[k]&&test(peek(k))){cur++;k=add(k,-1)}return{cur,best:Math.max(best,cur)}}
+function stats(){const o=stats0();o.ach=achievements(o);return o}
+function stats0(){let gym=0,pages=0,langN=0,readN=0,inc=0,def=0,protN=0;for(const k of keys()){const d=peek(k);if(protDone(d))protN++;gym+=gymCount(d);pages+=sum(d.reads,'pages');if(readDone(d))readN++;if(langDone(d))langN++;inc+=sum(d.money,'amt');def+=Math.max(0,dayDef(d))}
+  const ws=allWeeks(),past=ws.filter(w=>!w.cur);const val=valley(past);
+  return{gym,pages,langN,readN,inc,def,protN,ps:streaks(protDone),pd:streaks(d=>TASKS.every(x=>x[1](d))),ws,past,trees:val.trees,saplings:val.sap,valley:val,defWeeks:ws.filter(w=>w.defHit).length,rs:streaks(readDone),ls:streaks(langDone)}}
+
+/* ---------- ripples on every button ---------- */
+document.addEventListener('pointerdown',e=>{if(RM)return;const b=e.target.closest('.btn,.tick,.seg button,.qcheck');if(!b||b.disabled)return;const r=b.getBoundingClientRect(),s=Math.max(r.width,r.height)*2.2,el=document.createElement('span');el.className='rip';el.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;b.appendChild(el);setTimeout(()=>el.remove(),750)},{passive:true});
+
+/* ---------- small UI parts ---------- */
+function I({n,s=18,c=''}){const node=window.lucide&&lucide.icons&&lucide.icons[n];if(!node)return null;const kids=node[0]==='svg'?node[2]:Array.isArray(node[0])?node:[];
+  return html`<svg width=${s} height=${s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className=${c} aria-hidden="true">${kids.map(([t,a],i)=>React.createElement(t,{...a,key:i}))}</svg>`}
+const Track=({v,t,ok})=>html`<div className=${'track'+(ok?' ok':'')}><i style=${{width:Math.max(0,Math.min(100,t?v/t*100:0))+'%'}}></i></div>`;
+const Card=({title,icon,right,done,className='',children})=>html`<section className=${'glass p-5 sm:p-6 '+(done?'done ':'')+className}>
+  ${title&&html`<div className="relative flex items-center gap-3 mb-4"><span className=${done?'text-green-200':'text-white/80'}><${I} n=${icon} s=${18}/></span><h2 className="font-serif text-[19px] font-semibold text-white">${title}</h2><div className="ml-auto">${right}</div></div>`}<div className="relative">${children}</div></section>`;
+function Confirm({label,armed,onGo,icon}){const[a,setA]=useState(false);useEffect(()=>{if(!a)return;const t=setTimeout(()=>setA(false),4000);return()=>clearTimeout(t)},[a]);
+  return html`<button className=${'btn sm nowrap '+(a?'warn':'')} onClick=${()=>{if(a){setA(false);onGo()}else setA(true)}}><${I} n=${icon} s=${15}/>${a?armed:label}</button>`}
+
+/* ---------- painted banner (original scene) ---------- */
+function phase(){const h=new Date().getHours();return h>=6&&h<17?'day':h>=17&&h<20?'dusk':'night'}
+const SKY={day:['#7fb8e6','#b9dcf2','#f4e6cf'],dusk:['#5c6fa8','#e7a98c','#f7d7a8'],night:['#0f1d3d','#24396a','#3d4f7a']};
+function Banner({g,tab,setTab,open,openCal,act}){
+  const bf=useRef(null);
+  const pickB=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const z=1800,c=document.createElement('canvas'),r=Math.min(1,z/im.width);c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);act('banner',c.toDataURL('image/jpeg',.82))};im.onerror=()=>act('toast',{t:'That image could not be read'});im.src=u};
+  const p=phase(),[s0,s1,s2]=SKY[p],night=p==='night',t=today();
+  const hr=new Date().getHours(),greet=hr<5?'Good night':hr<12?'Good morning':hr<18?'Good afternoon':'Good evening';
+  const cloud=(x,y,sc,cls)=>`<g class="cloud ${cls}" transform="translate(${x} ${y}) scale(${sc})" opacity="${night?.28:.95}"><ellipse cx="0" cy="40" rx="120" ry="34" fill="url(#cl)"/><circle cx="-60" cy="20" r="44" fill="url(#cl)"/><circle cx="-10" cy="-6" r="62" fill="url(#cl)"/><circle cx="55" cy="10" r="50" fill="url(#cl)"/><circle cx="100" cy="32" r="30" fill="url(#cl)"/><ellipse cx="-5" cy="52" rx="110" ry="16" fill="${night?'#3a4c78':'#d7e3ef'}" opacity="${night?.25:.7}"/></g>`;
+  const tree=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-3" y="-6" width="6" height="22" rx="2" fill="#4a3a2a"/><circle cx="0" cy="-22" r="20" fill="${c}"/><circle cx="-14" cy="-10" r="14" fill="${c}"/><circle cx="14" cy="-12" r="15" fill="${c}"/><circle cx="-4" cy="-32" r="10" fill="#ffffff" opacity=".12"/></g>`;
+  const svg=`<svg viewBox="0 0 1200 380" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" role="img" aria-label="Painted landscape of clouds and green hills">
+<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s0}"/><stop offset=".6" stop-color="${s1}"/><stop offset="1" stop-color="${s2}"/></linearGradient>
+<radialGradient id="cl" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="${night?'#5a6a92':'#e4ecf6'}"/></radialGradient>
+<radialGradient id="sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="${night?'#f4f1de':'#fff7df'}" stop-opacity=".95"/><stop offset="1" stop-color="${night?'#f4f1de':'#fff7df'}" stop-opacity="0"/></radialGradient>
+<linearGradient id="h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${night?'#2e4d5a':'#8cc583'}"/><stop offset="1" stop-color="${night?'#1d3440':'#5f9f63'}"/></linearGradient>
+<linearGradient id="h2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${night?'#223f3f':'#6fae62'}"/><stop offset="1" stop-color="${night?'#152a2c':'#3f7f48'}"/></linearGradient>
+<linearGradient id="h3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${night?'#183232':'#4f9150'}"/><stop offset="1" stop-color="${night?'#0e1f20':'#2c6438'}"/></linearGradient></defs>
+<rect width="1200" height="380" fill="url(#sk)"/>
+${night?[...Array(40)].map((_,i)=>`<circle cx="${(i*263)%1200}" cy="${(i*97)%200}" r="${i%5?1:1.8}" fill="#fff" opacity="${.4+(i%3)*.2}"/>`).join(''):''}
+<circle cx="${night?980:p==='dusk'?260:900}" cy="${night?70:p==='dusk'?210:80}" r="${night?90:130}" fill="url(#sun)"/>${night?'<circle cx="980" cy="70" r="22" fill="#f4f1de"/>':''}
+${cloud(300,110,1.25,'')}${cloud(860,150,.9,'b')}${cloud(1120,70,.6,'')}${cloud(80,200,.55,'b')}
+<path d="M0 250 C150 200 260 215 380 230 C520 245 600 190 760 200 C900 210 1000 180 1200 205 L1200 380 L0 380Z" fill="${night?'#2a4257':'#9ec3cf'}" opacity=".75"/>
+<path d="M0 285 C180 240 330 255 470 270 C640 288 760 240 920 250 C1060 258 1130 240 1200 245 L1200 380 L0 380Z" fill="url(#h1)"/>
+<g>${tree(250,268,.9,night?'#1f4040':'#4f8a4e')}${tree(280,272,.7,night?'#1f4040':'#5a9656')}${tree(760,252,1,night?'#1f4040':'#4a854c')}${tree(1010,252,.8,night?'#1f4040':'#57924f')}</g>
+<g transform="translate(560 268)"><rect x="-26" y="-20" width="52" height="30" fill="${night?'#c9bfa5':'#f3ead6'}"/><path d="M-34 -18 L0 -44 L34 -18Z" fill="${night?'#7a3f37':'#c65b4a'}"/><rect x="-8" y="-6" width="12" height="16" fill="${night?'#f6d77a':'#7a5a40'}"/><rect x="12" y="-12" width="9" height="8" fill="${night?'#f6d77a':'#9cc7e0'}"/></g>
+<path d="M0 320 C200 285 380 300 560 315 C760 332 900 290 1200 300 L1200 380 L0 380Z" fill="url(#h2)"/>
+<path d="M0 352 C260 330 520 342 760 350 C940 356 1080 330 1200 336 L1200 380 L0 380Z" fill="url(#h3)"/>
+<g transform="translate(930 318)"><path d="M-8 22 Q-9 6 -6 -4 L6 -4 Q9 6 8 22Z" fill="${night?'#c7ccd8':'#f7f7f2'}"/><rect x="-6" y="20" width="5" height="14" rx="2" fill="#33414f"/><rect x="1" y="20" width="5" height="14" rx="2" fill="#33414f"/><circle cx="0" cy="-12" r="9" fill="#e6b896"/><path d="M-10 -12 Q-11 -24 0 -24 Q12 -24 10 -10 Q16 -6 18 -2 Q8 -6 4 -10 Q-2 -6 -10 -12Z" fill="#2a2522"/><path d="M-6 -2 Q-16 4 -26 2" stroke="#c84b3c" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+${[...Array(16)].map((_,i)=>`<path class="grass" style="animation-delay:${(i%5)*.4}s" d="M${40+i*72} 382 q3 -8 ${i%2?6:-5} -14" stroke="${night?'#2b5446':'#4f9a52'}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`).join('')}
+${p!=='night'?[0,1,2].map(i=>`<path class="leaf" style="animation-delay:${i*4.5}s" d="M${700+i*180} 40 q6 -6 12 0 q-6 6 -12 0z" fill="#8fc77d" opacity=".8"/>`).join(''):''}
+</svg>`;
+  return html`<header className="flex items-center gap-2 px-1">
+    <span className="font-extrabold text-white tracking-[.22em] text-base mr-auto hidden sm:inline">ASCENSION</span><span className="sm:hidden mr-auto"></span>
+    <nav className="seg !bg-black/50" aria-label="Views">
+          <button className=${tab==='dash'?'on':''} onClick=${()=>setTab('dash')} aria-pressed=${tab==='dash'}><${I} n="LayoutDashboard" s=${15}/><span className="hidden sm:inline">Dashboard</span><span className="sm:hidden">Today</span></button>
+          <button className=${tab==='weight'?'on':''} onClick=${()=>setTab('weight')} aria-pressed=${tab==='weight'}><${I} n="Scale" s=${15}/>Weight</button>
+          <button className=${tab==='hist'?'on':''} onClick=${()=>setTab('hist')} aria-pressed=${tab==='hist'}><${I} n="ChartColumn" s=${15}/>History</button>
+          <button className=${tab==='ach'?'on':''} onClick=${()=>setTab('ach')} aria-pressed=${tab==='ach'}><${I} n="Trophy" s=${15}/>Awards</button></nav>
+    <button className="btn icon" aria-label="Open calendar" onClick=${openCal}><${I} n="CalendarDays" s=${18}/></button>
+    <button className="btn icon" aria-label="Settings" onClick=${open}><${I} n="Settings" s=${18}/></button>
+  </header>`}
+
+/* ---------- the valley: forest, village and wildlife ---------- */
+function rnd(i){const x=Math.sin(i*9301+49297)*233280;return x-Math.floor(x)}
+function stage(w){const f=(Math.min(w.gym,S.gymWk)/S.gymWk+Math.min(1,Math.max(0,w.def)/S.defMin))/2;return f>=1?4:f>=.66?3:f>=.33?2:f>0?1:0}
+const VW=800,VH=450,persp=y=>.42+(y-240)/210*.8;
+const riverX=y=>{const t=(y-226)/224;return 430-100*t+26*Math.sin(t*5.5)};
+const inMeadow=(x,y)=>x>385&&x<585&&y>352;
+const SPOTS=(()=>{const c=[];for(let i=1;c.length<170&&i<6000;i++){const x=16+rnd(i*3+1)*768,y=246+rnd(i*3+2)*198;
+  if(Math.abs(x-riverX(y))<26+(y-226)*.16||(x>455&&x<735&&y<350)||inMeadow(x,y))continue;const s=persp(y);if(c.some(p=>Math.hypot(p.x-x,(p.y-y)*1.8)<34*Math.max(s,p.s)))continue;
+  c.push({x,y,s,o:Math.hypot(x-150,(y-330)*1.3)+rnd(i+7)*140,h:rnd(i+31)})}return c.sort((a,b)=>a.o-b.o)})();
+const FLOWERS=(()=>{const c=[];for(let i=1;c.length<90&&i<4000;i++){const x=20+rnd(i*5+3)*760,y=330+rnd(i*5+4)*115;if(Math.abs(x-riverX(y))<22+(y-226)*.12)continue;
+  if(!inMeadow(x,y)&&rnd(i*7)>.35)continue;c.push({x,y,s:persp(y),h:rnd(i*11)})}return c.sort((a,b)=>(inMeadow(b.x,b.y)-inMeadow(a.x,a.y))||a.x-b.x)})();
+const HOUSES=[[560,300],[602,292],[520,318],[645,305],[585,330],[628,336],[680,318],[540,282],[690,290],[500,300],[668,344],[715,330],[620,272],[475,330]];
+const WILD=[['butterflies','Butterflies','perfect days'],['rabbit','Rabbit','trees grown'],['birds','Songbirds','day protein streak'],['fox','Fox','trees grown'],['owl','Owl','reading days'],['heron','Heron','language days'],['deer','Deer','trees grown'],['fireflies','Fireflies','full-tree weeks in a row']];
+function valley(past){
+  const items=[];past.forEach((w,i)=>{if(!w.tree)return;let kind=w.tree===2?(w.def>=S.defMax?'blossom':'tree'):'sapling';
+    if(kind==='sapling'&&past.slice(i+1).filter(x=>x.tree>0).length>=2)kind='grown';items.push({w,kind})});
+  const ks=keys().filter(k=>k<=today()).sort();let perfect=0,rd=0,ld=0;const mon={};
+  for(const k of ks){const d=peek(k);if(TASKS.every(t=>t[1](d)))perfect++;if(readDone(d))rd++;if(langDone(d))ld++;const m=k.slice(0,7);mon[m]=(mon[m]||0)+sum(d.money,'amt')}
+  const homes=Object.keys(mon).sort().map(m=>mon[m]>=S.moneyM?'house':mon[m]>=S.moneyM/2?'hut':null).filter(Boolean);
+  let run=0,best=0;for(const w of past){run=w.tree===2?run+1:0;best=Math.max(best,run)}
+  const trees=items.filter(t=>t.kind!=='sapling').length,vals=[perfect,trees,streaks(protDone).best,trees,rd,ld,trees,best],need=[5,1,7,4,30,30,8,4];
+  return{items,trees,sap:items.length-trees,perfect,homes,M:WILD.map(([id,n,u],i)=>({id,n,u,v:vals[i],t:need[i],on:vals[i]>=need[i]}))}}
+const VSKY={day:['#7fb7e6','#cfe6f2','#a9c2d8','#7f9cb8'],dusk:['#5b6b9c','#f3b58a','#9a8fae','#76708f'],night:['#0e1a33','#2b3f63','#3a4a66','#2c3a55']};
+function valleySvg(v,st,ph,newest){
+  const [s0,s1,m1,m2]=VSKY[ph],lit=ph!=='day',on=id=>v.M.find(m=>m.id===id).on;
+  const peaks=[[0,190],[60,128],[105,160],[175,78],[245,150],[320,98],[395,162],[470,70],[545,140],[620,100],[690,152],[750,112],[800,140]];
+  const range=(dy,f)=>`<path d="M0 250 ${peaks.map(([x,y])=>`L${x} ${y+dy}`).join(' ')} L800 250Z" fill="${f}"/>`;
+  const caps=peaks.filter((p,i)=>i&&i<peaks.length-1&&p[1]<120).map(([x,y0])=>{const y=y0+28;return `<path d="M${x-15} ${y+20} L${x} ${y} L${x+15} ${y+20} L${x+7} ${y+15} L${x+1} ${y+21} L${x-6} ${y+14}Z" fill="#f4f7fb" opacity="${lit?.55:.92}"/>`}).join('');
+  const L=[],R=[];for(let y=226;y<=450;y+=8){const hw=2.5+(y-226)*.075;L.push(`${(riverX(y)-hw).toFixed(1)} ${y}`);R.unshift(`${(riverX(y)+hw).toFixed(1)} ${y}`)}
+  const river=`<path d="M${L.join(' L')} L${R.join(' L')}Z" fill="${lit?'#4c6f8f':'#8cc8e3'}"/><path d="M${L.map((p,i)=>{const[x,y]=p.split(' ');return `${(+x+2+(y-226)*.05).toFixed(1)} ${y}`}).join(' L')}" stroke="#fff" stroke-opacity=".35" stroke-width="1.2" fill="none" stroke-dasharray="10 14"/>`;
+  const walls=['#efe4d0','#e8d6b8','#f2ead8','#e3d3c0'],roofs=['#b5523b','#8a4a3a','#4f6d8a','#a86b3c'];
+  const homes=['house','house',...v.homes].slice(0,HOUSES.length).map((k,i)=>({k,x:HOUSES[i][0],y:HOUSES[i][1],s:persp(HOUSES[i][1])*1.35*(k==='hut'?.78:1),i})).sort((a,b)=>a.y-b.y);
+  const win=lit?'#ffd77a':'#3d5a73';
+  const houseSvg=h=>`<g transform="translate(${h.x} ${h.y}) scale(${h.s.toFixed(2)})"><ellipse cx="0" cy="1" rx="17" ry="3" fill="#000" opacity=".15"/>${h.k==='house'&&h.i%2===0?`<rect x="6" y="-27" width="3.5" height="8" fill="#7a5a48"/><g transform="translate(8 -30)"><circle class="smoke" r="2.6" fill="#fff" opacity=".5"/><circle class="smoke" r="2.6" fill="#fff" opacity=".5" style="animation-delay:-2.5s"/></g>`:''}<rect x="-12" y="-16" width="24" height="16" fill="${walls[h.i%4]}"/><path d="M-15 -15 L0 -${h.k==='hut'?25:29} L15 -15Z" fill="${h.k==='hut'?'#c9a35a':roofs[h.i%4]}"/><rect x="-3" y="-8" width="6" height="8" fill="#6b4a32"/><rect x="-9.5" y="-12.5" width="4.5" height="4" fill="${win}"/><rect x="5" y="-12.5" width="4.5" height="4" fill="${win}"/></g>`;
+  const glow=h=>`<g transform="translate(${h.x} ${h.y}) scale(${h.s.toFixed(2)})"><circle cx="-7" cy="-10.5" r="6" fill="#ffd77a" opacity=".25"/><circle cx="7" cy="-10.5" r="6" fill="#ffd77a" opacity=".25"/><rect x="-9.5" y="-12.5" width="4.5" height="4" fill="#ffe39a"/><rect x="5" y="-12.5" width="4.5" height="4" fill="#ffe39a"/></g>`;
+  const greens=['#3f7d46','#4c8c4a','#5a9a52','#467f4f'];
+  const treeSvg=(t,sp)=>{const k=t.kind,c=greens[Math.floor(sp.h*4)],pine=sp.h>.72&&k!=='blossom';const sc=sp.s*(k==='sapling'?.55:1);
+    const inner=k==='blossom'?`<rect x="-3.5" y="-14" width="7" height="24" rx="2" fill="#5b4330"/><circle cx="0" cy="-36" r="24" fill="#f2a9c0"/><circle cx="-17" cy="-22" r="16" fill="#f6bccd"/><circle cx="17" cy="-24" r="17" fill="#eea0b8"/><circle cx="-6" cy="-48" r="10" fill="#fff" opacity=".3"/>`
+      :pine?`<rect x="-3" y="-4" width="6" height="14" fill="#5b4330"/><path d="M0 -62 L-22 -4 L22 -4Z" fill="#2f6b45"/><path d="M0 -80 L-16 -30 L16 -30Z" fill="#3a7a4e"/>`
+      :`<rect x="-3.5" y="-14" width="7" height="24" rx="2" fill="#5b4330"/><circle cx="0" cy="-36" r="24" fill="${k==='sapling'?'#7fb36f':c}"/><circle cx="-17" cy="-22" r="16" fill="${k==='sapling'?'#7fb36f':c}"/><circle cx="17" cy="-24" r="17" fill="${k==='sapling'?'#86bd74':c}"/><circle cx="-6" cy="-48" r="11" fill="#fff" opacity=".14"/>`;
+    return `<g transform="translate(${sp.x.toFixed(1)} ${sp.y.toFixed(1)}) scale(${sc.toFixed(2)})"><g class="${t.w.st===newest?'grow':''}"><ellipse cx="0" cy="10" rx="20" ry="5" fill="#000" opacity=".18"/>${inner}</g><title>Week of ${short(t.w.st)}: ${k==='blossom'?'blossom tree, deficit went past '+nf(S.defMax):k==='tree'?'gym and deficit done':k==='grown'?'sapling that grew into a tree':'sapling, grows into a tree after two more good weeks'}</title></g>`};
+  const seed=[`<ellipse cx="0" cy="4" rx="16" ry="5" fill="#6b4f36"/>`,`<ellipse cx="0" cy="4" rx="16" ry="5" fill="#6b4f36"/><path d="M0 4 L0 -10" stroke="#5aa35a" stroke-width="3"/><ellipse cx="-6" cy="-12" rx="7" ry="4" fill="#7cc46c" transform="rotate(-25 -6 -12)"/>`,
+    `<ellipse cx="0" cy="4" rx="18" ry="5" fill="#6b4f36"/><path d="M0 4 L0 -26" stroke="#5b4330" stroke-width="4"/><ellipse cx="-10" cy="-22" rx="11" ry="6" fill="#74bd66" transform="rotate(-25 -10 -22)"/><ellipse cx="10" cy="-30" rx="11" ry="6" fill="#86ca72" transform="rotate(25 10 -30)"/>`,
+    `<ellipse cx="0" cy="4" rx="20" ry="5" fill="#6b4f36"/><rect x="-3" y="-30" width="6" height="34" fill="#5b4330"/><circle cx="0" cy="-42" r="17" fill="#6db35f"/><circle cx="-12" cy="-32" r="11" fill="#6db35f"/><circle cx="12" cy="-34" r="12" fill="#7cc46c"/>`,
+    `<ellipse cx="0" cy="4" rx="22" ry="5" fill="#6b4f36"/><rect x="-4" y="-34" width="8" height="38" fill="#5b4330"/><circle cx="0" cy="-54" r="24" fill="#4c9a4f"/><circle cx="-18" cy="-38" r="15" fill="#4c9a4f"/><circle cx="18" cy="-40" r="16" fill="#5aa85a"/><circle cx="-6" cy="-64" r="10" fill="#fff" opacity=".16"/>`];
+  const fc=['#ffffff','#ffd84d','#f59bb5','#c7a6f2','#ff9c6b'];
+  const flowers=FLOWERS.slice(0,v.perfect).map(f=>{const c=fc[Math.floor(f.h*5)];return `<g transform="translate(${f.x.toFixed(1)} ${f.y.toFixed(1)}) scale(${f.s.toFixed(2)})"><path d="M-4 0 L-4 -5 M0 0 L0 -7 M4 0 L4 -4" stroke="#3f7d3f" stroke-width="1.2"/><circle cx="-4" cy="-6" r="2.4" fill="${c}"/><circle cx="0" cy="-8" r="2.6" fill="${c}"/><circle cx="4" cy="-5" r="2.2" fill="${c}"/></g>`}).join('');
+  const nextSpot=SPOTS[v.items.length%SPOTS.length];
+  const all=[...v.items.map((t,i)=>({y:SPOTS[i%SPOTS.length].y,svg:treeSvg(t,SPOTS[i%SPOTS.length])})),{y:nextSpot.y,svg:`<g transform="translate(${nextSpot.x.toFixed(1)} ${nextSpot.y.toFixed(1)}) scale(${nextSpot.s.toFixed(2)})"><title>This week's seedling</title>${seed[st]}</g>`}];
+  const A=(x,y,body,cls='')=>{const s=persp(y);all.push({y:y+.5,svg:`<g transform="translate(${x} ${y}) scale(${(s*1.25).toFixed(2)})"><g class="${cls}">${body}</g></g>`})};
+  if(on('rabbit'))A(455,428,`<ellipse cx="0" cy="-7" rx="9" ry="7" fill="#d9cfc4"/><circle cx="8" cy="-13" r="5" fill="#d9cfc4"/><ellipse cx="7" cy="-22" rx="1.8" ry="6" fill="#d9cfc4"/><ellipse cx="10" cy="-21" rx="1.8" ry="6" fill="#cfc4b8"/><circle cx="-9" cy="-8" r="3" fill="#fff"/><circle cx="10" cy="-14" r="1" fill="#222"/>`,'hop');
+  if(on('fox'))A(268,440,`<g transform="translate(0 -4)"><path d="M-13 -5 Q-28 -12 -26 -2 Q-20 2 -12 -2Z" fill="#d9732f"/><circle cx="-25" cy="-4" r="2.5" fill="#fff"/><path d="M-8 -3 V4 M-4 -3 V4 M6 -4 V4 M9 -4 V4" stroke="#5a3418" stroke-width="1.8"/><path d="M-14 -6 Q-2 -16 12 -9 L12 -3 Q0 0 -12 -2Z" fill="#d9732f"/><path d="M10 -12 L22 -8 L12 -3Z" fill="#d9732f"/><path d="M11 -12 L13 -19 L16 -11Z" fill="#b55a22"/><path d="M18 -8 L22 -8 L19 -6Z" fill="#fff"/></g>`);
+  if(on('deer'))A(532,392,`<circle cx="-14" cy="-22" r="2" fill="#f1e1c8"/><path d="M-9 -15 V0 M-5 -15 V0 M6 -15 V0 M10 -15 V0" stroke="#7a4e2c" stroke-width="2.2"/><ellipse cx="0" cy="-20" rx="14" ry="7" fill="#a06a3f"/><circle cx="-4" cy="-22" r="1.2" fill="#f1e1c8"/><circle cx="2" cy="-23" r="1.2" fill="#f1e1c8"/><path d="M9 -24 L15 -36 L19 -34 L14 -20Z" fill="#a06a3f"/><ellipse cx="19" cy="-36" rx="6" ry="3.6" fill="#a06a3f"/><path d="M14 -38 L11 -43 L16 -40Z" fill="#8a5a34"/><path d="M16 -39 L14 -48 M14 -45 L10 -48 M18 -39 L20 -48 M20 -45 L24 -47" stroke="#efe5d2" stroke-width="1.4" fill="none"/>`);
+  if(on('heron')){const y=372;A(Math.round(riverX(y)+4),y,`<path d="M-1 0 V-14 M2 0 V-14" stroke="#555" stroke-width="1.2"/><ellipse cx="0" cy="-19" rx="8" ry="5.5" fill="#b8c2cc"/><path d="M5 -21 Q10 -30 6 -36" stroke="#cfd7de" stroke-width="3" fill="none"/><circle cx="7" cy="-37" r="3" fill="#dde3e8"/><path d="M9 -37 L18 -35 L9 -36Z" fill="#e0a33a"/>`)}
+  if(on('owl'))A(70,300,`<rect x="-4" y="-18" width="8" height="18" fill="#5b4330"/><path d="M4 -14 L12 -18" stroke="#5b4330" stroke-width="2"/><path d="M-6 -35 L-5 -40 L-2 -36Z M6 -35 L5 -40 L2 -36Z" fill="#8a6a4a"/><ellipse cx="0" cy="-27" rx="7" ry="9" fill="#8a6a4a"/><ellipse cx="0" cy="-24" rx="4.5" ry="5.5" fill="#c9ab84"/><circle cx="-2.7" cy="-30" r="2.4" fill="#fff6d0"/><circle cx="2.7" cy="-30" r="2.4" fill="#fff6d0"/><circle cx="-2.7" cy="-30" r="1.1" fill="#222"/><circle cx="2.7" cy="-30" r="1.1" fill="#222"/><path d="M-1 -28 L1 -28 L0 -26Z" fill="#e0a33a"/>`);
+  if(on('butterflies'))[[430,402,'#f6c453',0],[478,388,'#f59bb5',-1.2],[515,418,'#9fd3f5',-2.4]].forEach(([x,y,c,d])=>all.push({y:500,svg:`<g transform="translate(${x} ${y})"><g class="drift" style="animation-delay:${d}s"><g class="flut"><ellipse cx="-2.6" cy="0" rx="2.6" ry="3.3" fill="${c}"/><ellipse cx="2.6" cy="0" rx="2.6" ry="3.3" fill="${c}"/></g></g></g>`}));
+  const birds=on('birds')?`<g transform="translate(0 92)"><g class="fly">${[[0,0],[18,-8],[34,4]].map(([x,y])=>`<path transform="translate(${x} ${y})" d="M-6 0 Q-3 -4 0 0 Q3 -4 6 0" stroke="${lit?'#dfe7f2':'#2c3a4a'}" stroke-width="1.6" fill="none"/>`).join('')}</g></g>`:'';
+  const flies=on('fireflies')&&lit?Array.from({length:22},(_,i)=>{const sp=SPOTS[(i*7)%Math.max(1,Math.min(v.items.length+20,SPOTS.length))];return `<g transform="translate(${(sp.x+rnd(i+91)*30-15).toFixed(0)} ${(sp.y-20-rnd(i+93)*30).toFixed(0)})"><g class="glow" style="animation-delay:${(-rnd(i)*3).toFixed(1)}s"><circle r="4" fill="#fff7a8" opacity=".25"/><circle r="1.6" fill="#fff7a8"/></g></g>`}).join(''):'';
+  const sun=ph==='night'?`<circle cx="660" cy="58" r="16" fill="#f3f1e2"/><circle cx="667" cy="53" r="14" fill="${s0}"/>`+Array.from({length:26},(_,i)=>`<circle cx="${(rnd(i+200)*800).toFixed(0)}" cy="${(rnd(i+300)*150).toFixed(0)}" r="${(.6+rnd(i+400)).toFixed(1)}" fill="#fff" opacity="${(.4+rnd(i+500)*.5).toFixed(2)}"/>`).join(''):ph==='dusk'?`<circle cx="610" cy="150" r="30" fill="#ffd08a" opacity=".9"/>`:`<circle cx="650" cy="60" r="24" fill="#fff6d6"/><circle cx="650" cy="60" r="40" fill="#fff6d6" opacity=".25"/>`;
+  const cloud=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})"><g class="cloud ${c}"><circle cx="0" cy="0" r="16" fill="#fff"/><circle cx="20" cy="-8" r="20" fill="#fff"/><circle cx="42" cy="0" r="15" fill="#fff"/><rect x="0" y="0" width="42" height="15" fill="#fff"/></g></g>`;
+  return `<svg viewBox="0 0 ${VW} ${VH}" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Your valley: ${v.trees} trees, ${v.sap} saplings, ${2+v.homes.length} homes">
+    <defs><linearGradient id="vsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s0}"/><stop offset="1" stop-color="${s1}"/></linearGradient><linearGradient id="vland" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8cc07a"/><stop offset=".45" stop-color="#6aa65e"/><stop offset="1" stop-color="#3f7a45"/></linearGradient></defs>
+    <rect width="800" height="450" fill="url(#vsky)"/>${sun}<g opacity="${lit?.25:.85}">${cloud(120,70,1,'')}${cloud(420,40,.8,'b')}</g>
+    ${range(28,m1)}${caps}${range(70,m2)}
+    <path d="M0 232 C110 200 220 222 320 212 C410 204 470 228 560 214 C660 200 740 218 800 206 L800 450 L0 450Z" fill="#5e9461"/>
+    <path d="M0 246 C150 232 300 244 420 238 C560 232 680 246 800 236 L800 450 L0 450Z" fill="url(#vland)"/>
+    ${river}<path d="M590 330 C600 370 650 400 700 450" stroke="#d8c79c" stroke-opacity=".5" stroke-width="4" fill="none"/>
+    ${homes.map(houseSvg).join('')}${flowers}${all.sort((a,b)=>a.y-b.y).map(o=>o.svg).join('')}${birds}
+    ${ph==='night'?'<rect width="800" height="450" fill="#0a1630" opacity=".42"/>':ph==='dusk'?'<rect width="800" height="450" fill="#4a2c5a" opacity=".16"/>':''}
+    ${lit?homes.map(glow).join(''):''}${flies}
+    ${v.items.length===0?`<text x="600" y="436" text-anchor="middle" fill="#f3fbef" font-size="15" font-family="Manrope" font-weight="600" style="paint-order:stroke" stroke="#2f5f36" stroke-width="3">Finish week one to plant your first tree</text>`:''}
+  </svg>`}
+function ValleyModal({g,v,st,close}){
+  useEffect(()=>{const k=e=>{if(e.key==='Escape')close()};addEventListener('keydown',k);return()=>removeEventListener('keydown',k)},[]);
+  const R=[['TreePine','Full tree','Hit the gym quota and at least '+nf(S.defMin)+' kcal deficit in a week.'],['Flower','Blossom tree','A full-tree week where the deficit reaches '+nf(S.defMax)+' kcal.'],['Sprout','Sapling','Hit one of the two. It grows into a full tree after two more weeks that grow something, so a near miss is never wasted.'],
+    ['Leaf','Wildflowers','Every perfect day (all six daily tasks done) adds a patch of flowers to the meadow.'],['House','Village','A new house for every month you reach '+fmt(S.moneyM)+'. Half of it builds a small cottage.'],['Rabbit','Wildlife','Animals move in as you hit milestones. Nothing is ever taken away: a missed week just means nothing new grows.']];
+  return ReactDOM.createPortal(html`<div className="fixed inset-0 z-40 grid place-items-center p-3 sm:p-4 bg-black/50" role="dialog" aria-modal="true" aria-label="Your valley" onClick=${e=>{if(e.target===e.currentTarget)close()}}>
+    <div className="glass w-full max-w-4xl max-h-[94vh] overflow-y-auto p-4 sm:p-6" style=${{background:'linear-gradient(145deg,rgba(40,70,85,.82),rgba(20,38,48,.9))'}}><div className="relative">
+      <div className="flex items-center gap-3 mb-4"><h2 className="flex-1 font-serif text-xl sm:text-2xl font-semibold text-white">Your valley</h2><button className="btn icon" aria-label="Close" onClick=${close}><${I} n="X" s=${18}/></button></div>
+      <div className="rounded-2xl overflow-hidden border border-white/15" style=${{aspectRatio:'800/450'}} dangerouslySetInnerHTML=${{__html:valleySvg(v,st,phase(),null)}}></div>
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-4">${[['Trees',v.trees],['Saplings',v.sap],['Flower patches',Math.min(v.perfect,FLOWERS.length)],['Homes',2+v.homes.length]].map(([l,n])=>html`<div key=${l} className="rounded-2xl border border-white/15 bg-white/[.06] p-3"><div className="text-xs sub">${l}</div><div className="font-serif text-2xl font-semibold text-white num">${n}</div></div>`)}</div>
+      <h3 className="font-serif text-lg font-semibold text-white mt-6 mb-3">How it grows</h3>
+      <div className="grid sm:grid-cols-2 gap-2.5">${R.map(([ic,t,d])=>html`<div key=${t} className="flex gap-3 items-start rounded-2xl border border-white/10 bg-white/[.05] p-3"><span className="text-green-200 mt-0.5"><${I} n=${ic} s=${17}/></span><div><div className="text-sm font-semibold text-white">${t}</div><div className="text-xs sub mt-0.5">${d}</div></div></div>`)}</div>
+      <h3 className="font-serif text-lg font-semibold text-white mt-6 mb-3">Wildlife</h3>
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">${v.M.map(m=>html`<div key=${m.id} className=${'rounded-2xl border p-3 '+(m.on?'border-green-300/50 bg-green-300/10':'border-white/10 bg-white/[.04]')}>
+        <div className="flex items-center gap-1.5 text-sm font-semibold text-white">${m.on?html`<span className="text-green-200"><${I} n="Check" s=${14}/></span>`:null}${m.n}</div>
+        <div className="text-xs sub mt-0.5">${m.t} ${m.u}</div>${m.on?html`<div className="text-xs text-green-200 mt-2">Living in your valley${m.id==='fireflies'?' (out at dusk)':''}</div>`:html`<div className="mt-2"><${Track} v=${Math.min(m.v,m.t)} t=${m.t}/></div><div className="text-[11px] faint mt-1 num">${Math.min(m.v,m.t)} / ${m.t}</div>`}</div>`)}</div>
+    </div></div></div>`,document.body)}
+function Forest({g}){
+  const[big,setBig]=useState(false),v=g.valley,cur=g.ws[g.ws.length-1],st=cur?stage(cur):0,newest=v.items.length?v.items[v.items.length-1].w.st:null;
+  const lbl=['A seed, waiting','A sprout','A young sapling','Almost a tree','Ready to plant'][st],nx=v.M.filter(m=>!m.on).sort((a,b)=>(b.v/b.t)-(a.v/a.t))[0];
+  return html`<${Card} title="Your valley" icon="Trees" right=${html`<span className="pill"><${I} n="TreePine" s=${13}/>${v.trees}<span className="faint">·</span><${I} n="Sprout" s=${13}/>${v.sap}</span>`}>
+    <button className="block w-full rounded-2xl overflow-hidden border border-white/15 p-0" style=${{aspectRatio:'800/450'}} aria-label="Open your valley" onClick=${()=>setBig(true)} dangerouslySetInnerHTML=${{__html:valleySvg(v,st,phase(),newest)}}></button>
+    <div className="flex items-center gap-3 mt-4"><span className="text-green-200"><${I} n="Sprout" s=${18}/></span><div className="flex-1"><div className="text-sm font-semibold text-white">This week: ${lbl}</div><div className="text-xs sub">Gym quota and deficit target plant a tree. One of them plants a sapling.</div></div></div>
+    <div className="mt-3"><${Track} v=${st} t=${4} ok=${st>=4}/></div>
+    ${nx&&html`<div className="text-xs sub mt-3 flex items-center gap-1.5"><${I} n="Rabbit" s=${14}/>Next to move in: <b className="text-white font-semibold">${nx.n}</b> at ${nx.t} ${nx.u} (${Math.min(nx.v,nx.t)}/${nx.t})</div>`}
+    <button className="btn w-full mt-3" onClick=${()=>setBig(true)}><${I} n="Mountain" s=${16}/>How your valley grows</button>
+    ${big&&html`<${ValleyModal} g=${g} v=${v} st=${st} close=${()=>setBig(false)}/>`}
+  <//>`}
+
+/* ---------- profile card ---------- */
+const DEFAULT_PORTRAIT=`<svg viewBox="0 0 400 500" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="ps" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ec3ea"/><stop offset=".7" stop-color="#cfe6f4"/><stop offset="1" stop-color="#f3e7cf"/></linearGradient><radialGradient id="pc" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e2ebf5"/></radialGradient></defs><rect width="400" height="500" fill="url(#ps)"/><g opacity=".95"><circle cx="120" cy="130" r="50" fill="url(#pc)"/><circle cx="175" cy="105" r="62" fill="url(#pc)"/><circle cx="240" cy="128" r="48" fill="url(#pc)"/><ellipse cx="180" cy="160" rx="120" ry="30" fill="url(#pc)"/></g><path d="M0 360 C110 320 220 340 400 330 L400 500 L0 500Z" fill="#79b874"/><path d="M0 410 C140 380 260 400 400 392 L400 500 L0 500Z" fill="#4f9150"/><g transform="translate(205 400)"><path d="M-22 70 Q-26 20 -16 -8 L16 -8 Q26 20 22 70Z" fill="#f7f7f2"/><circle cx="0" cy="-30" r="24" fill="#e6b896"/><path d="M-27 -30 Q-30 -64 0 -64 Q32 -64 27 -26 Q42 -16 48 -6 Q22 -16 12 -26 Q-4 -14 -27 -30Z" fill="#2a2522"/><path d="M-16 -4 Q-46 10 -74 4" stroke="#c84b3c" stroke-width="7" fill="none" stroke-linecap="round"/></g></svg>`;
+function Profile({g,act,hero}){
+  const[ed,setEd]=useState(null),[val,setVal]=useState(''),fileRef=useRef(null);
+  const ph=typeof S.avatar==='string'&&/^data:image\/(jpeg|png|webp);base64,/.test(S.avatar)?S.avatar:'';
+  const td=peek(today()),w=g.ws[g.ws.length-1]||{gym:0};
+  const pick=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const z=640,c=document.createElement('canvas'),r=Math.min(1,z/Math.max(im.width,im.height));c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);act('avatar',c.toDataURL('image/jpeg',.86))};im.onerror=()=>act('toast',{t:'That image could not be read'});im.src=u};
+  const save=()=>{if(ed){act('profile',{[ed]:val.trim()||DEF[ed]});setEd(null)}};
+  const edit=(f,cls)=>ed===f?html`<form onSubmit=${e=>{e.preventDefault();save()}}><input className="inp !min-h-[38px] !text-[15px]" autoFocus value=${val} maxLength="60" onInput=${e=>setVal(e.target.value)} onBlur=${save} aria-label=${'Edit '+(f==='title'?'motto':f)}/></form>`
+    :html`<button className=${'group inline-flex items-start gap-2 text-left max-w-full '+cls} onClick=${()=>{setVal(S[f]||'');setEd(f)}} aria-label=${'Edit '+(f==='title'?'motto':f)}><span>${S[f]||DEF[f]}</span><span className="opacity-50 group-hover:opacity-100 shrink-0 mt-1"><${I} n="Pencil" s=${13}/></span></button>`;
+  const pills=html`
+      <span className=${'pill'+(protDone(td)?' on':'')} title="Protein streak"><${I} n="Beef" s=${13}/>${g.ps.cur} day${g.ps.cur===1?'':'s'}</span>
+      <span className=${'pill'+(readDone(td)?' on':'')} title="Reading streak"><${I} n="BookOpen" s=${13}/>${g.rs.cur} day${g.rs.cur===1?'':'s'}</span>
+      <span className=${'pill'+(langDone(td)?' on':'')} title="Language streak"><${I} n="Languages" s=${13}/>${g.ls.cur} day${g.ls.cur===1?'':'s'}</span>
+      <span className=${'pill'+(w.gym>=S.gymWk?' on':'')} title="Gym sessions this week"><${I} n="Dumbbell" s=${13}/><span className="flex gap-1 items-center">${Array.from({length:S.gymWk},(_,i)=>html`<i key=${i} className=${'dot'+(i<w.gym?' on':'')}></i>`)}</span></span>
+      <span className=${'pill'+(g.defWeeks?' on':'')} title="Weeks on the deficit target"><${I} n="Flame" s=${13}/>${g.defWeeks} wk</span>
+    `;
+  const hr=new Date().getHours(),greet=hr<5?'Good night':hr<12?'Good morning':hr<18?'Good afternoon':'Good evening';
+  if(hero)return html`<div className="flex items-end gap-3 sm:gap-5 min-w-0">
+    <div className="relative shrink-0 w-[78px] sm:w-[112px] aspect-[4/5] rounded-2xl overflow-hidden border border-white/20 pframe shadow-xl">
+      ${ph?html`<img src=${ph} alt="Your character" className="absolute inset-0 w-full h-full object-cover"/>`:html`<img src="img/portrait.jpg" alt="Your character" className="absolute inset-0 w-full h-full object-cover"/>`}
+      <button className="btn sm absolute bottom-1.5 right-1.5 !bg-black/45 backdrop-blur !border-white/30 !min-h-[30px] !px-2" onClick=${()=>fileRef.current.click()} aria-label=${ph?'Change character image':'Upload character image'}><${I} n="Upload" s=${13}/></button>
+      <input ref=${fileRef} type="file" accept="image/*" className="hidden" onChange=${pick}/>
+    </div>
+    <div className="min-w-0 pb-1"><div>
+      <div className="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider acc">${greet}</div>
+      <div className="mt-0.5">${edit('name','font-extrabold text-[clamp(22px,4vw,32px)] leading-[1.05] text-white tracking-tight')}</div>
+      <div className="mt-0.5">${edit('title','text-xs sm:text-sm text-white/80 italic')}</div>
+      ${ph&&html`<button className="text-[11px] text-white/60 underline underline-offset-2 mt-2" onClick=${()=>act('avatar',null)}>Use the default picture</button>`}
+    </div></div></div>`;
+  return html`<section className="glass p-4 sm:p-5" aria-label="Profile">
+    <div className="relative grid grid-cols-[minmax(0,120px)_minmax(0,1fr)] lg:grid-cols-1 gap-4 items-center">
+      <div className="relative rounded-2xl overflow-hidden border border-white/20 aspect-[4/5] w-full pframe">
+        ${ph?html`<img src=${ph} alt="Your character" className="absolute inset-0 w-full h-full object-cover"/>`:html`<img src="img/portrait.jpg" alt="Your character" className="absolute inset-0 w-full h-full object-cover"/>`}
+        <button className="btn sm absolute bottom-2 right-2 !bg-black/35 backdrop-blur !border-white/30 !min-h-[34px] !px-2.5" onClick=${()=>fileRef.current.click()} aria-label=${ph?'Change character image':'Upload character image'}><${I} n="Upload" s=${14}/><span className="hidden lg:inline">${ph?'Change':'Upload image'}</span></button>
+        <input ref=${fileRef} type="file" accept="image/*" className="hidden" onChange=${pick}/>
+        <span className="pvert hidden lg:block" aria-hidden="true">ASCENSION</span>
+      </div>
+      <div>${edit('name','font-serif text-2xl font-semibold text-white')}
+        <div className="mt-1">${edit('title','text-sm sub italic')}</div>
+        ${ph&&html`<button className="text-xs faint underline underline-offset-2 mt-2" onClick=${()=>act('avatar',null)}>Use the default picture instead</button>`}</div>
+    </div>
+    <div className="relative flex flex-wrap items-center gap-2 mt-4 pt-4 border-t border-white/10">${pills}</div></section>`}
+
+/* ---------- task card paintings (original) ---------- */
+const svgA=(id,body)=>`<svg viewBox="0 0 600 240" preserveAspectRatio="xMaxYMid slice" width="100%" height="100%" aria-hidden="true">${body}</svg>`;
+const leafs=(x,y,c1,c2)=>`<ellipse cx="${x-14}" cy="${y-8}" rx="16" ry="7" fill="${c1}" transform="rotate(-35 ${x-14} ${y-8})"/><ellipse cx="${x+14}" cy="${y-12}" rx="16" ry="7" fill="${c2}" transform="rotate(30 ${x+14} ${y-12})"/><ellipse cx="${x}" cy="${y-24}" rx="7" ry="17" fill="${c1}"/><ellipse cx="${x-20}" cy="${y-28}" rx="13" ry="6" fill="${c2}" transform="rotate(-60 ${x-20} ${y-28})"/><ellipse cx="${x+19}" cy="${y-32}" rx="13" ry="6" fill="${c1}" transform="rotate(55 ${x+19} ${y-32})"/>`;
+const ART={
+water:svgA('w',`<defs><linearGradient id="aw1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b3029"/><stop offset="1" stop-color="#1c1713"/></linearGradient><linearGradient id="aw2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe1ad"/><stop offset="1" stop-color="#f0a865"/></linearGradient></defs>
+<rect width="600" height="240" fill="url(#aw1)"/><rect x="320" y="14" width="250" height="156" rx="6" fill="url(#aw2)"/><circle cx="505" cy="62" r="70" fill="#fff4d8" opacity=".35"/><path d="M325 140 C370 118 420 130 460 116 C500 104 535 120 565 112 L565 168 L325 168Z" fill="#d79457" opacity=".65"/><path d="M325 152 C390 140 450 150 565 138 L565 168 L325 168Z" fill="#b97a45" opacity=".6"/>
+<path d="M445 14 V170 M320 92 H570" stroke="#47382d" stroke-width="8"/><rect x="320" y="14" width="250" height="156" rx="6" fill="none" stroke="#4d3d31" stroke-width="10"/><path d="M325 170 L215 240 L430 240 L565 170Z" fill="#ffd9a0" opacity=".13"/>
+<rect x="290" y="166" width="310" height="16" rx="3" fill="#77583f"/><rect x="290" y="182" width="310" height="60" fill="#2a211b"/>
+<path d="M350 167 L355 136 L391 136 L396 167Z" fill="#b8643f"/><rect x="351" y="132" width="44" height="8" rx="2" fill="#c97a52"/>${leafs(373,130,'#5c8f4e','#76a85e')}
+<path d="M520 167 L524 146 L552 146 L556 167Z" fill="#a85a3a"/>${leafs(538,144,'#6a9a55','#88b86a')}
+<path d="M440 167 L436 98 L480 98 L476 167Z" fill="#d8eef6" opacity=".28" stroke="#eef8fc" stroke-opacity=".85" stroke-width="2"/><path d="M439 167 L437.6 124 L478.4 124 L477 167Z" fill="#79c3e4" opacity=".6"/><ellipse cx="458" cy="124" rx="20.4" ry="3" fill="#bfe6f5" opacity=".8"/><path d="M445 106 L448 158" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/><ellipse cx="458" cy="167" rx="22" ry="3" fill="#000" opacity=".25"/>`),
+steps:svgA('s',`<defs><linearGradient id="as1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3d5e"/><stop offset=".6" stop-color="#c98a6a"/><stop offset="1" stop-color="#f5bb7c"/></linearGradient></defs>
+<rect width="600" height="240" fill="url(#as1)"/><circle cx="470" cy="128" r="34" fill="#ffe0a3"/><circle cx="470" cy="128" r="70" fill="#ffe0a3" opacity=".2"/>
+<path d="M200 140 L270 92 L320 124 L380 70 L440 118 L500 84 L560 120 L600 100 L600 160 L200 160Z" fill="#5b5f7f" opacity=".8"/><path d="M370 80 L380 70 L392 80 L384 78Z M490 92 L500 84 L510 92 L501 90Z" fill="#f1e7e0" opacity=".8"/>
+<path d="M200 150 C300 130 380 150 460 140 C520 132 570 146 600 140 L600 240 L200 240Z" fill="#4e7a52"/><path d="M200 182 C300 168 420 186 600 172 L600 240 L200 240Z" fill="#3b6342"/>
+<path d="M468 146 C470 160 440 170 430 182 C418 198 470 212 455 240 L520 240 C540 212 478 196 488 182 C496 170 476 160 474 146Z" fill="#d9b98a"/>
+${[[478,224,-12],[492,206,8],[470,190,-14],[481,175,6],[470,163,-10]].map(([x,y,r],i)=>`<ellipse cx="${x}" cy="${y}" rx="${5-i*.6}" ry="${8-i}" fill="#8f6f4a" opacity=".55" transform="rotate(${r} ${x} ${y})"/>`).join('')}
+${[[300,168,1],[340,160,.8],[560,160,.9],[585,166,.7]].map(([x,y,s])=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-3" y="-4" width="6" height="12" fill="#3b2b20"/><path d="M0 -50 L-17 -2 L17 -2Z" fill="#2f5a3c"/></g>`).join('')}`),
+protein:svgA('p',`<defs><linearGradient id="ap1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2420"/><stop offset="1" stop-color="#4a3424"/></linearGradient><radialGradient id="ap2" cx="70%" cy="20%" r="70%"><stop offset="0" stop-color="#ffd9a0" stop-opacity=".35"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/></radialGradient></defs>
+<rect width="600" height="240" fill="url(#ap1)"/><rect width="600" height="240" fill="url(#ap2)"/>${[0,1,2,3,4].map(i=>`<path d="M0 ${150+i*20} H600" stroke="#2c1f16" stroke-opacity=".5" stroke-width="2"/>`).join('')}
+<ellipse cx="455" cy="175" rx="105" ry="30" fill="#000" opacity=".3"/><path d="M350 140 Q455 230 560 140Z" fill="#e9e4da"/><ellipse cx="455" cy="140" rx="105" ry="24" fill="#f6f2ea"/><ellipse cx="455" cy="140" rx="92" ry="18" fill="#efe9dd"/>
+<ellipse cx="420" cy="136" rx="44" ry="13" fill="#fbfaf6"/>${[0,1,2,3].map(i=>`<path d="M${455+i*14} ${130-i*1} q12 -6 22 2 q-10 10 -22 -2Z" fill="${i%2?'#d79a5a':'#c9854a'}"/>`).join('')}
+${[[490,146],[505,140],[478,150]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7" fill="#4f8f3f"/><circle cx="${x-4}" cy="${y-4}" r="5" fill="#6aac52"/>`).join('')}
+<ellipse cx="325" cy="196" rx="20" ry="15" fill="#f4efe6"/><ellipse cx="350" cy="205" rx="18" ry="13" fill="#efe6d6"/><ellipse cx="568" cy="80" rx="10" ry="70" fill="#ffd9a0" opacity=".06"/>`),
+read:svgA('r',`<defs><radialGradient id="ar1" cx="78%" cy="30%" r="60%"><stop offset="0" stop-color="#ffcf8a" stop-opacity=".55"/><stop offset="1" stop-color="#ffcf8a" stop-opacity="0"/></radialGradient></defs>
+<rect width="600" height="240" fill="#1d1a22"/><rect width="600" height="240" fill="url(#ar1)"/><rect y="170" width="600" height="70" fill="#3a2a20"/><rect y="168" width="600" height="5" fill="#57402f"/>
+<path d="M520 168 L520 120 L560 70" stroke="#2b2b30" stroke-width="6" fill="none" stroke-linecap="round"/><ellipse cx="520" cy="168" rx="24" ry="5" fill="#2b2b30"/><path d="M536 46 L590 70 L572 98 L522 72Z" fill="#c0703f"/><path d="M548 86 L380 168 L600 168 L578 98Z" fill="#ffd79a" opacity=".14"/>
+<path d="M370 166 Q410 150 448 162 Q486 150 526 166 L526 172 Q486 158 448 170 Q410 158 370 172Z" fill="#7a4a2c"/><path d="M374 162 Q410 140 448 156 L448 166 Q410 152 374 168Z" fill="#f4ead6"/><path d="M448 156 Q486 140 522 162 L522 168 Q486 152 448 166Z" fill="#fbf3e2"/>
+${[0,1,2,3].map(i=>`<path d="M${386+i*0} ${156-i*3+i*0} q26 -10 52 -2" stroke="#b9a98a" stroke-width="1.2" fill="none" transform="translate(0 ${i*3})"/><path d="M458 ${152+i*3} q26 -8 54 2" stroke="#b9a98a" stroke-width="1.2" fill="none"/>`).join('')}
+<rect x="300" y="146" width="42" height="24" rx="4" fill="#e7ddd0"/><path d="M342 152 q12 0 12 8 q0 8 -12 8" stroke="#e7ddd0" stroke-width="4" fill="none"/><path d="M312 138 q-6 -10 2 -18 M326 136 q-6 -10 2 -18" stroke="#fff" stroke-opacity=".3" stroke-width="2" fill="none"/>
+${[['#4f6d8a',20],['#a8543f',16],['#6b8a4f',18]].map(([c,h],i)=>`<rect x="548" y="${168-h-i*0-[0,20,36][i]}" width="${46-i*4}" height="${h}" rx="2" fill="${c}"/>`).join('')}`),
+lang:svgA('l',`<defs><linearGradient id="al1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c2d3a"/><stop offset="1" stop-color="#2f4b52"/></linearGradient></defs>
+<rect width="600" height="240" fill="url(#al1)"/><rect x="360" y="70" width="190" height="140" rx="8" fill="#efe7d6" transform="rotate(-6 455 140)"/><g transform="rotate(-6 455 140)">${[0,1,2,3,4,5].map(i=>`<path d="M378 ${100+i*18} H532" stroke="#b9c7d2" stroke-width="1.2"/>`).join('')}<path d="M455 70 V210" stroke="#d8ccb6" stroke-width="2"/><text x="388" y="118" font-family="Fraunces,serif" font-size="30" font-weight="700" fill="#3c5a6e">Aa</text><text x="470" y="120" font-size="28" fill="#a8543f">あ</text><text x="392" y="168" font-size="22" fill="#4f6d4f" font-family="Manrope,sans-serif" font-weight="700">¿qué?</text><text x="472" y="170" font-size="24" fill="#3c5a6e">你好</text></g>
+<g transform="translate(330 46)"><rect x="0" y="0" width="86" height="40" rx="14" fill="#f5a35c"/><path d="M18 38 L12 54 L32 38Z" fill="#f5a35c"/><text x="43" y="27" text-anchor="middle" font-size="18" font-weight="800" fill="#2a1a0e" font-family="Manrope,sans-serif">Hola</text></g>
+<g transform="translate(500 22)"><rect x="0" y="0" width="94" height="38" rx="14" fill="#9fd3f5"/><path d="M70 36 L80 52 L58 36Z" fill="#9fd3f5"/><text x="47" y="25" text-anchor="middle" font-size="16" font-weight="800" fill="#10283a" font-family="Manrope,sans-serif">Bonjour</text></g>
+<path d="M560 200 L600 170 L600 210Z" fill="#e2a33b"/><rect x="330" y="200" width="70" height="8" rx="4" fill="#d1b46a" transform="rotate(-20 365 204)"/>`),
+cal:svgA('c',`<defs><linearGradient id="ac1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26343a"/><stop offset="1" stop-color="#1a2226"/></linearGradient></defs>
+<rect width="600" height="240" fill="url(#ac1)"/>${[0,1,2,3,4,5,6].map(i=>`<rect x="${300+i*44}" y="20" width="40" height="40" fill="#2f3f46" opacity=".6"/><rect x="${300+i*44}" y="64" width="40" height="40" fill="#2f3f46" opacity=".45"/>`).join('')}<rect y="150" width="600" height="90" fill="#7a5a40"/><rect y="146" width="600" height="8" fill="#93704f"/>
+<rect x="320" y="150" width="140" height="56" rx="8" fill="#c79a6a"/><rect x="320" y="150" width="140" height="56" rx="8" fill="none" stroke="#a87e52" stroke-width="3"/><circle cx="360" cy="170" r="16" fill="#d9493a"/><path d="M356 156 q4 -6 8 0" stroke="#4f8f3f" stroke-width="3" fill="none"/>${[0,1,2].map(i=>`<ellipse cx="${400+i*16}" cy="${182-i*3}" rx="9" ry="5" fill="#7cba5a" transform="rotate(${-20+i*20} ${400+i*16} ${182-i*3})"/>`).join('')}<path d="M380 196 L450 196 L446 202 L380 202Z" fill="#cfd8dc"/><rect x="450" y="195" width="26" height="8" rx="3" fill="#3b2b20"/>
+<ellipse cx="530" cy="178" rx="58" ry="18" fill="#f6f2ea"/><ellipse cx="530" cy="176" rx="44" ry="12" fill="#e9eee4"/>${[[515,172,'#7cba5a'],[532,170,'#5fa04a'],[546,175,'#d9493a'],[524,178,'#f2c14e']].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="7" fill="${c}"/>`).join('')}<path d="M466 168 V196 M470 168 V182 M462 168 V182" stroke="#cfd8dc" stroke-width="2.5"/><rect x="595" y="160" width="4" height="40" fill="#cfd8dc"/>`),
+gym:svgA('g',`<defs><linearGradient id="ag1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e2228"/><stop offset="1" stop-color="#121417"/></linearGradient></defs>
+<rect width="600" height="240" fill="url(#ag1)"/><rect x="420" y="10" width="150" height="90" rx="4" fill="#5f7896" opacity=".55"/><path d="M495 10 V100 M420 55 H570" stroke="#1e2228" stroke-width="6"/><path d="M420 100 L330 240 L520 240 L570 100Z" fill="#9fb8d6" opacity=".08"/><rect y="196" width="600" height="44" fill="#262a30"/>
+<rect x="310" y="120" width="230" height="10" rx="3" fill="#3a3f47"/><rect x="310" y="160" width="230" height="10" rx="3" fill="#3a3f47"/><rect x="318" y="120" width="8" height="76" fill="#3a3f47"/><rect x="524" y="120" width="8" height="76" fill="#3a3f47"/>
+${[[350,112,1],[420,112,1.1],[495,112,1.2],[360,152,.9],[440,152,1]].map(([x,y,s])=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-14" y="-3" width="28" height="6" rx="2" fill="#9aa3ad"/><path d="M-26 -9 L-20 -12 L-14 -9 L-14 3 L-20 6 L-26 3Z" fill="#1a1c20" stroke="#4a515b"/><path d="M26 -9 L20 -12 L14 -9 L14 3 L20 6 L26 3Z" fill="#1a1c20" stroke="#4a515b"/></g>`).join('')}
+<circle cx="575" cy="190" r="30" fill="#1a1c20" stroke="#4a515b" stroke-width="3"/><circle cx="575" cy="190" r="6" fill="#4a515b"/><rect x="280" y="206" width="120" height="12" rx="5" fill="#a8543f"/><rect x="292" y="218" width="6" height="18" fill="#3a3f47"/><rect x="384" y="218" width="6" height="18" fill="#3a3f47"/>`)};
+/* ---------- today: day header and task cards ---------- */
+function dayBudget(g,t){const w=g.ws[g.ws.length-1]||{st:t,en:add(t,6)};let before=0;for(let k=w.st;k<t&&k<=w.en;k=add(k,1))if(D[k])before+=dayDef(peek(k));
+  const daysLeft=Math.max(1,between(t,w.en)+1);return Math.round(S.maint-Math.max(0,(S.defMin-before)/daysLeft))}
+const Lit=v=>(v/1000).toFixed(1).replace(/\.0$/,'')+' L';
+function DayHeader({g,act}){
+  const bf=useRef(null),own=okImg(BANNER);
+  const pickB=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const z=1600,c=document.createElement('canvas'),r=Math.min(1,z/im.width);c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);act('banner',c.toDataURL('image/jpeg',.82))};im.onerror=()=>act('toast',{t:'That image could not be read'});im.src=u};
+  const t=today(),d=peek(t),pre=t<S.startDate,w=g.ws[g.ws.length-1]||{st:t,gym:0,def:0},dn=pre?0:Math.min(7,between(w.st,t)+1);
+  const done=TASKS.filter(x=>x[1](d)).length,N=TASKS.length,all=done===N;
+  return html`<section className="glass p-5 sm:p-6" aria-label="Today at a glance"><img src=${own?BANNER:'img/head.jpg'} alt="" className="absolute inset-0 w-full h-full object-cover" style=${{objectPosition:own?'center':'right center'}}/><div className="absolute inset-0 hshade"></div><div className="relative">
+    <div className="flex items-center gap-2 flex-wrap">
+      <span className="chip" title="Perfect days in a row"><span className="acc"><${I} n="Flame" s=${15}/></span>${g.pd.cur}</span>
+      <span className="chip" title="Tasks done today"><span className="acc"><${I} n="Zap" s=${15}/></span>${done} / ${N}</span>
+      <span className="chip" title="Trees in your valley"><span className="text-green-300"><${I} n="TreePine" s=${15}/></span>${g.trees}</span>
+      <span className="chip" title="Achievements unlocked"><span className="text-amber-200"><${I} n="Trophy" s=${15}/></span>${g.ach.filter(x=>x.on).length}/${g.ach.length}</span>
+      <input ref=${bf} type="file" accept="image/*" className="hidden" onChange=${pickB}/>
+      <span className="ml-auto flex gap-1.5">${own&&html`<button className="btn icon !bg-black/45" aria-label="Use the default banner" title="Use the default banner" onClick=${()=>act('banner',null)}><${I} n="RotateCcw" s=${16}/></button>`}<button className="btn icon !bg-black/45" aria-label="Change banner" title="Change banner" onClick=${()=>bf.current.click()}><${I} n="Image" s=${16}/></button></span>
+    </div>
+    <div className="mt-5"><${Profile} g=${g} act=${act} hero=${true}/></div>
+    <div className="flex items-end justify-between gap-4 mt-5">
+      <div><div className="font-extrabold text-white leading-none tracking-tight" style=${{fontSize:'clamp(42px,9vw,58px)'}}>DAY ${dn}<span className="text-white/40 font-bold ml-2" style=${{fontSize:'.45em'}}>/ 7</span></div>
+        <div className="mt-2 text-[13px] sm:text-sm font-bold tracking-wide uppercase text-white/80">${parse(t).toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'})}</div></div>
+      <div className="text-right rounded-xl bg-black/60 backdrop-blur-sm px-3 py-2"><div className="font-extrabold text-white uppercase tracking-wide">${pre?'Warm-up':'Week '+g.ws.length}</div><div className="text-[11px] font-extrabold uppercase tracking-wider acc mt-1 nowrap">Gym ${w.gym}/${S.gymWk} · ${nf(Math.max(0,w.def))} kcal</div></div>
+    </div>
+    <div className="mt-5"><${Track} v=${done} t=${N} ok=${all}/></div>
+    <div className=${'mt-3 text-[11px] sm:text-xs font-extrabold uppercase tracking-wider flex items-center gap-1.5 '+(all?'text-green-300':'acc')}><${I} n=${all?'Check':'Zap'} s=${13}/>${all?'All done · a flower grows in your valley':done+' / '+N+' done · finish the day to grow a flower'}</div>
+    ${pre&&html`<div className="flex gap-3 items-start rounded-2xl border border-white/15 bg-white/[.07] p-3 text-sm mt-4"><span className="text-sky-200 mt-0.5"><${I} n="Info" s=${16}/></span><span className="sub">Your plan starts <b className="text-white">${parse(S.startDate).toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'})}</b>. Anything you log before then is a practice run and won't count toward streaks, weeks or your valley.</span></div>`}
+  </div></section>`}
+const DEFAULT_ART=Object.fromEntries(['protein','water','steps','read','lang','gym','cal'].map(k=>[k,{src:'img/'+k+'.jpg',pos:'right center'}]));
+function Quest({q,active,open,toggle,act}){
+  const fr=useRef(null),own=okImg(CARDART[q.id]);
+  const pick=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const r=Math.min(1,1200/im.width),c=document.createElement('canvas');c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);act('art',{id:q.id,img:c.toDataURL('image/jpeg',.8)})};im.onerror=()=>act('toast',{t:'That image could not be read'});im.src=u};
+  const pct=Math.max(0,Math.min(100,q.t?q.v/q.t*100:0));
+  return html`<section className=${'quest'+(q.done?' done':active?' active':'')}>
+    <div className="relative cursor-pointer" onClick=${toggle}>
+      ${own?html`<img src=${CARDART[q.id]} alt="" className="absolute inset-0 w-full h-full object-cover"/>`:DEFAULT_ART[q.id]?html`<img src=${DEFAULT_ART[q.id].src} alt="" className="absolute inset-0 w-full h-full object-cover" style=${{objectPosition:DEFAULT_ART[q.id].pos}}/>`:html`<div className="absolute inset-0" dangerouslySetInnerHTML=${{__html:q.art}}></div>`}<div className="qshade absolute inset-0"></div>
+      <div className="relative flex flex-col justify-between gap-5 p-4 sm:p-5 pr-[92px] min-h-[156px] sm:min-h-[176px]">
+        <span className="qtag"><${I} n=${q.tagIc} s=${13}/>${q.tag}</span>
+        <div><h3 className="qtitle">${q.title}</h3>
+          <div className="qmeta"><${I} n=${q.ic} s=${14}/><span>${q.kind}</span><span className="qsep"></span><span className="num">${q.meta}</span>
+            <button className="qlog" aria-expanded=${open} onClick=${e=>{e.stopPropagation();toggle()}}>${open?'Close':'Log'}<${I} n=${open?'ChevronUp':'ChevronDown'} s=${14}/></button></div></div>
+      </div>
+      <button className=${'qcheck'+(q.done?' on':'')} aria-label=${q.check} onClick=${e=>{e.stopPropagation();q.onCheck()}}><${I} n="Check" s=${26}/></button>
+      <div className="absolute left-0 right-0 bottom-0 h-1 bg-white/10"><i className="block h-full transition-all" style=${{width:pct+'%',background:q.done?'#86efac':'#f5a35c'}}></i></div>
+    </div>
+    ${open&&html`<div className="qbody p-4 sm:p-5">${q.body}
+      <div className="flex flex-wrap items-center gap-2 mt-4 pt-4 border-t border-white/10"><input ref=${fr} type="file" accept="image/*" className="hidden" onChange=${pick}/>
+        <button className="btn sm" onClick=${()=>fr.current.click()}><${I} n="Image" s=${15}/>${own?'Change picture':'Use my own picture'}</button>
+        ${own&&html`<button className="btn sm" onClick=${()=>act('art',{id:q.id,img:null})}>${DEFAULT_ART[q.id]?'Use the saved picture':'Use painted picture'}</button>`}</div></div>`}
+  </section>`}
+function Quests({g,act}){
+  const t=today(),d=peek(t),[open,setOpen]=useState(null),w=g.ws[g.ws.length-1]||{gym:0};
+  const[pv,setPv]=useState(''),[pgv,setPgv]=useState(''),[lm,setLm]=useState(''),[ln,setLn]=useState(''),[sv,setSv]=useState('');
+  const wm=waterML(d),wg=waterGoal(),st=+d.steps||0,sg=stepGoal(),pg=protG(d),mp=sum(d.meals,'p'),pages=sum(d.reads,'pages'),lmin=sum(d.lang,'min'),eaten=sum(d.meals,'kcal'),budget=dayBudget(g,t),gt=gymCount(d);
+  const rd=readDone(d),ldn=langDone(d),chips=(list,f,lbl)=>d[list].length>0&&html`<div className="flex flex-wrap gap-1.5 mt-3">${d[list].map((x,i)=>html`<button key=${i} className="pill hover:bg-white/15" onClick=${()=>act('del',{k:t,list,i})} aria-label=${'Remove '+lbl(x)}>${lbl(x)} <${I} n="X" s=${11}/></button>`)}</div>`;
+  const form=(val,set,ph,lab,go,extra)=>html`<form className="flex gap-2" onSubmit=${e=>{e.preventDefault();const v=num(val);if(v>0){go(v);set('')}}}><input className="inp" inputMode="numeric" placeholder=${ph} aria-label=${lab} value=${val} onInput=${e=>set(e.target.value)}/>${extra||''}<button className="btn icon" aria-label=${lab}><${I} n="Plus" s=${16}/></button></form>`;
+  const Q=[
+    {id:'protein',art:ART.protein,tag:'Daily',tagIc:'Zap',ic:'Beef',kind:'Nutrition',title:'Eat '+S.protein+' g protein',meta:nf(pg)+' / '+S.protein+' g',v:pg,t:S.protein,done:protDone(d),check:'Log protein',onCheck:()=>setOpen('protein'),
+      body:html`${form(pv,setPv,'Protein grams, e.g. 40','Add protein',v=>act('push',{list:'prot',v:{g:Math.round(v)}}))}${chips('prot','g',x=>x.g+' g')}<div className="text-xs faint mt-3">${mp?nf(mp)+' g of today\u2019s protein comes from your meals. ':''}Protein you add to a meal counts here too.</div>`},
+    {id:'water',art:ART.water,tag:'Daily',tagIc:'Zap',ic:'Droplet',kind:'Hydration',title:'Drink '+Lit(wg)+' of water',meta:Lit(wm)+' / '+Lit(wg),v:wm,t:wg,done:waterDone(d),check:'Add a 250 ml glass of water',onCheck:()=>act('push',{list:'water',v:{ml:250}}),
+      body:html`<div className="flex flex-wrap gap-2">${[250,500,750,1000].map(ml=>html`<button key=${ml} className="btn sm" onClick=${()=>act('push',{list:'water',v:{ml}})}><${I} n="Plus" s=${14}/>${ml>=1000?'1 L':ml+' ml'}</button>`)}</div>${chips('water','ml',x=>x.ml>=1000?Lit(x.ml):x.ml+' ml')}<div className="text-xs faint mt-3">The tick adds a 250 ml glass. You can change the ${Lit(wg)} goal in Settings.</div>`},
+    {id:'steps',art:ART.steps,tag:'Daily',tagIc:'Zap',ic:'Footprints',kind:'Movement',title:'Walk '+nf(sg)+' steps',meta:nf(st)+' / '+nf(sg),v:st,t:sg,done:stepsDone(d),check:'Log steps',onCheck:()=>setOpen('steps'),
+      body:html`<form className="flex gap-2" onSubmit=${e=>{e.preventDefault();const v=Math.round(num(sv));if(v>=0&&sv!==''){act('set',{f:'steps',v});setSv('')}}}><input className="inp" inputMode="numeric" placeholder="Steps so far today, e.g. 6400" aria-label="Steps so far today" value=${sv} onInput=${e=>setSv(e.target.value)}/><button className="btn pri nowrap">Save</button></form>
+        <div className="flex flex-wrap gap-2 mt-3">${[1000,2500,5000].map(n=>html`<button key=${n} className="btn sm" onClick=${()=>act('set',{f:'steps',v:st+n})}><${I} n="Plus" s=${14}/>${nf(n)}</button>`)}</div><div className="text-xs faint mt-3">Type the number your phone or watch shows. It replaces today's count.</div>`},
+    {id:'read',art:ART.read,tag:'Daily',tagIc:'Zap',ic:'BookOpen',kind:'Mind',title:'Read '+S.pages+' pages',meta:rd&&!pages?'Done':nf(pages)+' / '+S.pages+' pages',v:rd?Math.max(pages,S.pages):pages,t:S.pages,done:rd,check:rd?'Mark reading not done':'Mark reading done',onCheck:()=>act('check',{id:'read',on:!rd}),
+      body:html`${form(pgv,setPgv,'Pages read','Add pages',v=>act('push',{list:'reads',v:{book:'',pages:v}}))}<div className="text-xs faint mt-3">${g.rs.cur} day reading streak.</div>`},
+    {id:'lang',art:ART.lang,tag:'Daily',tagIc:'Zap',ic:'Languages',kind:'Language',title:'Practise a language',meta:(lmin?nf(lmin)+' min':ldn?'Done':'0 min')+' / 20 min',v:ldn?20:Math.min(20,lmin),t:20,done:ldn,check:ldn?'Mark language study not done':'Mark language study done',onCheck:()=>act('check',{id:'lang',on:!ldn}),
+      body:html`<form className="grid grid-cols-[80px_minmax(0,1fr)_auto] gap-2" onSubmit=${e=>{e.preventDefault();const m=num(lm);if(m>0||ln.trim()){act('push',{list:'lang',v:{what:ln.trim(),min:m}});setLm('');setLn('')}}}><input className="inp" inputMode="numeric" placeholder="Min" aria-label="Minutes" value=${lm} onInput=${e=>setLm(e.target.value)}/><input className="inp" placeholder="What you studied (optional)" aria-label="Note" value=${ln} onInput=${e=>setLn(e.target.value)}/><button className="btn icon" aria-label="Log language session"><${I} n="Plus" s=${16}/></button></form>
+        ${d.lang.length>0&&html`<ul className="mt-3 text-xs sub grid gap-1">${d.lang.map((x,i)=>html`<li key=${i} className="flex items-center gap-2"><span className="flex-1 truncate">${x.min?nf(x.min)+' min':'Session'}${x.what?' · '+x.what:''}</span><button className="opacity-70 hover:opacity-100 p-1" aria-label="Delete session" onClick=${()=>act('del',{k:t,list:'lang',i})}><${I} n="X" s=${14}/></button></li>`)}</ul>`}<div className="text-xs faint mt-3">${g.ls.cur} day language streak.</div>`},
+    {id:'cal',art:ART.cal,tag:'Daily',tagIc:'Zap',ic:'Utensils',kind:'Calories',title:'Eat '+nf(kLo())+'–'+nf(kHi())+' kcal',meta:nf(eaten)+' kcal eaten',v:eaten,t:kLo(),done:defDone(d),check:'Log a meal',onCheck:()=>setOpen('cal'),
+      body:html`<${Meals} g=${g} act=${act} bare=${true}/>`},
+    {id:'gym',art:ART.gym,tag:'Weekly',tagIc:'CalendarDays',ic:'Dumbbell',kind:'Training',title:'Gym session',meta:w.gym+' / '+S.gymWk+' this week',v:w.gym,t:S.gymWk,done:gt>0,check:gt?'Undo today\u2019s gym session':'Log a gym session today',onCheck:()=>act('gym',gt?-1:1),
+      body:html`<div className="flex gap-2">${Array.from({length:S.gymWk},(_,i)=>html`<div key=${i} className=${'slot'+(i<w.gym?' on':'')}><${I} n="Check" s=${16}/></div>`)}</div>
+        <div className="flex gap-2 mt-4"><button className="btn pri flex-1" onClick=${()=>act('gym',1)}><${I} n="Plus" s=${16}/>Log gym session</button><button className="btn icon" aria-label="Undo last session" disabled=${!w.gym} onClick=${()=>act('gym',-1)}><${I} n="Minus" s=${16}/></button></div>
+        <div className="text-xs faint mt-3">${w.gym>=S.gymWk?'Quota complete for this week.':(S.gymWk-w.gym)+' more this week. Rest days are fine: this one counts by the week.'}</div>`}];
+  const active=Q.find(q=>q.id!=='gym'&&!q.done);
+  return html`<div className="grid gap-4">${Q.map(q=>html`<${Quest} key=${q.id} q=${q} act=${act} active=${active===q} open=${open===q.id} toggle=${()=>setOpen(open===q.id?null:q.id)}/>`)}
+    <div className="flex items-center justify-between gap-3 flex-wrap px-1"><span className="text-xs faint">A new day begins by itself at midnight.</span><${Confirm} label="Clear today" armed="Tap to clear today" icon="RotateCcw" onGo=${()=>act('newDay')}/></div></div>`}
+
+/* ---------- meals ---------- */
+const BareWrap=({children})=>html`<div>${children}</div>`;
+const MEALS=['Breakfast','Lunch','Dinner','Snack'];
+function recentMeals(){const seen=new Map();for(const k of Object.keys(D).sort().reverse())for(const x of [...(D[k].meals||[])].reverse()){const n=String(x.n||'').trim();if(n&&!MEALS.includes(n)&&!seen.has(n.toLowerCase()))seen.set(n.toLowerCase(),x);if(seen.size>=8)return[...seen.values()]}return[...seen.values()]}
+function Meals({g,act,bare}){
+  const t=today(),d=peek(t),[n,setN]=useState(''),[kc,setKc]=useState(''),[pr,setPr]=useState('');
+  const w=g.ws[g.ws.length-1]||{st:t,en:add(t,6)};let before=0;for(let k=w.st;k<t&&k<=w.en;k=add(k,1))if(D[k])before+=dayDef(peek(k));
+  const daysLeft=Math.max(1,between(t,w.en)+1),need=Math.max(0,(S.defMin-before)/daysLeft),budget=kHi();
+  const eaten=sum(d.meals,'kcal'),def=eaten?S.maint-eaten:0,left=budget-eaten,rf=recentMeals();
+  const addMeal=v=>act('push',{list:'meals',v});
+  const Wrap=bare?BareWrap:Card;
+  return html`<${Wrap} title="Meals" icon="Utensils" right=${html`<span className="text-xs sub nowrap">Maintenance ${nf(S.maint)} kcal</span>`}>
+    <div className="grid grid-cols-3 gap-2 text-center">
+      <div className="rounded-2xl border border-white/10 bg-white/[.06] p-3"><div className="text-[11px] sub">Eaten</div><div className="font-serif text-2xl font-semibold text-white num">${nf(eaten)}</div><div className="text-[11px] faint">kcal</div></div>
+      <div className="rounded-2xl border border-white/10 bg-white/[.06] p-3"><div className="text-[11px] sub">${left>=0?'Left today':'Over budget'}</div><div className=${'font-serif text-2xl font-semibold num '+(left>=0?'text-white':'text-amber-200')}>${nf(Math.abs(left))}</div><div className="text-[11px] faint">of ${nf(budget)}</div></div>
+      <div className="rounded-2xl border border-white/10 bg-white/[.06] p-3"><div className="text-[11px] sub">Deficit today</div><div className=${'font-serif text-2xl font-semibold num '+(def>=0?'text-green-200':'text-amber-200')}>${eaten?(def<0?'−':'')+nf(Math.abs(def)):'–'}</div><div className="text-[11px] faint">kcal</div></div>
+    </div>
+    <div className="mt-3"><${Track} v=${eaten} t=${budget} ok=${false}/></div>
+    <div className="text-xs faint mt-2">Aim for ${nf(kLo())}–${nf(kHi())} kcal today. Against your ${nf(S.maint)} kcal maintenance that's a ${nf(S.maint-kHi())}–${nf(S.maint-kLo())} kcal deficit, about ${nf((S.maint-kHi())*7)}–${nf((S.maint-kLo())*7)} a week.${eaten>0&&eaten<kLo()?' You are under '+nf(kLo())+' so far, so eat enough to fuel training.':''}</div>
+    <form className="mt-4 grid gap-2" onSubmit=${e=>{e.preventDefault();const k=Math.round(num(kc));if(k>0){addMeal({n:n.trim()||'Meal',kcal:k,p:Math.round(num(pr))});setN('');setKc('');setPr('')}}}>
+      <div className="flex flex-wrap gap-1.5">${MEALS.map(m=>html`<button type="button" key=${m} className=${'btn sm'+(n===m?' !bg-white/85 !text-[#0f2a2a]':'')} onClick=${()=>setN(m)}>${m}</button>`)}</div>
+      <input className="inp" placeholder="Meal or food (e.g. Chicken rice bowl)" aria-label="Meal name" value=${n} onInput=${e=>setN(e.target.value)}/>
+      <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] gap-2"><input className="inp" inputMode="numeric" placeholder="Calories" aria-label="Calories" value=${kc} onInput=${e=>setKc(e.target.value)}/><input className="inp" inputMode="numeric" placeholder="Protein g" aria-label="Protein grams" value=${pr} onInput=${e=>setPr(e.target.value)}/><button className="btn pri nowrap"><${I} n="Plus" s=${16}/>Add</button></div>
+    </form>
+    ${rf.length>0&&html`<div className="mt-3"><span className="lbl">Add again</span><div className="flex flex-wrap gap-1.5">${rf.map((x,i)=>html`<button key=${i} className="btn sm" onClick=${()=>addMeal({n:x.n,kcal:x.kcal,p:x.p||0})}>${x.n} · ${nf(x.kcal)}</button>`)}</div></div>`}
+    ${d.meals.length?html`<ul className="mt-4 grid gap-1">${d.meals.map((x,i)=>html`<li key=${i} className="flex items-center gap-3 rounded-xl px-3 py-2 bg-white/[.06] border border-white/10 text-sm"><span className="flex-1 truncate text-white/90">${x.n||'Meal'}</span><span className="num nowrap text-white">${nf(x.kcal)} kcal</span>${x.p?html`<span className="num nowrap faint">${nf(x.p)} g P</span>`:''}<button className="opacity-70 hover:opacity-100 p-1" aria-label="Delete meal" onClick=${()=>act('del',{k:t,list:'meals',i})}><${I} n="X" s=${14}/></button></li>`)}</ul>`:html`<div className="text-sm faint mt-4">No meals logged today.</div>`}
+  <//>`}
+/* ---------- weekly ---------- */
+function Weekly({g,act}){
+  const w=g.ws[g.ws.length-1]||{gym:0,def:0,st:today(),en:today()},[dv,setDv]=useState('');
+  const gymWin=w.gym>=S.gymWk,defWin=w.def>=S.defMin,over=w.def>S.defMax,mk=S.defMin/S.defMax*100;
+  const entries=[];for(let k=w.st;k<=today()&&k<=w.en;k=add(k,1)){if(!D[k])continue;const d=peek(k);(d.defs||[]).forEach((x,i)=>entries.push({k,i,kcal:x.kcal}));if(!(d.defs||[]).length&&sum(d.meals,'kcal')>0)entries.push({k,i:-1,kcal:dayDef(d),food:true})}
+  return html`<div className="grid gap-5">
+    <${Card} title="Calorie deficit" icon="Flame" done=${defWin} right=${html`<span className=${'pill'+(defWin?' on':'')}>${defWin?(over?'Above range':'Target reached'):'In progress'}</span>`}>
+      <div className="flex items-baseline gap-2 flex-wrap"><span className="font-serif text-4xl font-semibold text-white num">${nf(Math.max(0,w.def))}</span><span className="text-sm sub nowrap">of ${nf(S.defMin)}–${nf(S.defMax)} kcal</span></div>
+      <div className="relative mt-3"><${Track} v=${Math.max(0,w.def)} t=${S.defMax} ok=${defWin}/><span className="absolute -top-1 w-0.5 h-[15px] rounded bg-white/70" style=${{left:'calc('+mk+'% - 1px)'}} aria-hidden="true"></span></div>
+      <div className="relative h-4 text-[11px] faint mt-1 num"><span className="absolute left-0">0</span><span className="absolute -translate-x-1/2" style=${{left:mk+'%'}}>${nf(S.defMin)}</span><span className="absolute right-0">${nf(S.defMax)}</span></div>
+      <div className="text-xs faint mt-3">Worked out from your meals: maintenance ${nf(S.maint)} kcal minus what you ate, added up across the week.</div>
+      <ul className="mt-3 grid grid-cols-7 gap-1 text-center">${Array.from({length:7},(_,i)=>{const k=add(w.st,i);if(k>w.en)return null;const d=D[k]&&peek(k),has=d&&((d.meals||[]).length||(d.defs||[]).length),v=has?dayDef(d):null,fut=k>today();
+        return html`<li key=${k} className=${'rounded-xl border px-0.5 py-2 '+(k===today()?'border-white/40':'border-white/10')+' bg-white/[.05]'}><div className="text-[10px] faint">${parse(k).toLocaleDateString(undefined,{weekday:'narrow'})}</div><div className=${'text-[12px] font-semibold num '+(v==null?'faint':v>=0?'text-green-200':'text-amber-200')}>${v==null?(fut?'':'–'):(v<0?'−':'')+(Math.abs(v)>=1000?(Math.abs(v)/1000).toFixed(1)+'k':nf(Math.abs(v)))}</div></li>`})}</ul>
+    <//>
+    <div className="flex items-center justify-between gap-3 px-1 flex-wrap"><span className="text-xs faint">Week of ${short(w.st)} – ${short(w.en)}. A new week begins by itself after 7 days.</span><${Confirm} label="Start new week" armed="Tap to plant and reset" icon="CalendarPlus" onGo=${()=>act('newWeek')}/></div>
+  </div>`}
+
+/* ---------- income ---------- */
+const incomeOn=()=>today()>='2027-01-01';
+function Income({act}){
+  const t=today(),ym=t.slice(0,7),[a,setA]=useState(''),[s,setS]=useState(''),[dt,setDt]=useState(t);
+  const rows=[];for(const k of keys())if(k.slice(0,7)===ym)(peek(k).money||[]).forEach((x,i)=>rows.push({k,i,src:x.src,amt:x.amt}));rows.sort((x,y)=>y.k.localeCompare(x.k)||y.i-x.i);
+  const tot=rows.reduce((s,x)=>s+(+x.amt||0),0);
+  return html`<${Card} title="Income this month" icon="Wallet" done=${tot>=S.moneyM} right=${html`<span className="text-xs sub nowrap">${parse(t).toLocaleDateString(undefined,{month:'long'})}</span>`}>
+    <div className="font-serif text-[clamp(34px,6vw,48px)] leading-none font-semibold text-white num break-words">${fmt(tot)}</div>
+    <div className="flex items-center gap-3 mt-3"><div className="flex-1"><${Track} v=${tot} t=${S.moneyM} ok=${tot>=S.moneyM}/></div><span className="text-xs sub nowrap num">${tot>S.moneyM?'+'+fmt(tot-S.moneyM)+' past ':'of '}${fmt(S.moneyM)}</span></div>
+    <div className="text-xs faint mt-2">No ceiling: ${fmt(S.moneyM)} is the marker, and everything above it counts too.</div>
+    <form className="grid grid-cols-2 gap-2 mt-5" onSubmit=${e=>{e.preventDefault();const v=num(a);if(v&&/^\d{4}-\d\d-\d\d$/.test(dt)){act('income',{k:dt,v:{src:s.trim()||'Income',amt:v}});setA('');setS('')}}}>
+      <input className="inp" inputMode="decimal" placeholder=${'Amount '+S.cur} aria-label="Amount" value=${a} onInput=${e=>setA(e.target.value)}/>
+      <input className="inp" type="date" aria-label="Date" value=${dt} max=${t} onInput=${e=>setDt(e.target.value)}/>
+      <input className="inp col-span-2" placeholder="Source or note" aria-label="Source or note" value=${s} onInput=${e=>setS(e.target.value)}/>
+      <button className="btn pri col-span-2"><${I} n="Plus" s=${16}/>Add income</button></form>
+    ${rows.length?html`<ul className="list mt-4 grid gap-1 pr-1">${rows.map(x=>html`<li key=${x.k+'_'+x.i} className="flex items-center gap-3 rounded-xl px-3 py-2 bg-white/[.06] border border-white/10"><span className="text-xs faint w-14 shrink-0">${short(x.k)}</span><span className="flex-1 truncate text-white/90">${x.src||'Income'}</span><span className="font-semibold text-white num nowrap">${fmt(x.amt)}</span><button className="opacity-70 hover:opacity-100 p-1" aria-label="Delete income" onClick=${()=>act('del',{k:x.k,list:'money',i:x.i})}><${I} n="Trash2" s=${15}/></button></li>`)}</ul>`
+      :html`<div className="text-sm faint mt-4">No income logged this month yet.</div>`}
+  <//>`}
+
+/* ---------- achievements ---------- */
+const PAL=[['#2a3d5e','#f5bb7c','#ffe0a3'],['#1e3a5f','#8cc8e8','#fff4d6'],['#3b2a4f','#f39a7a','#ffd6a0'],['#14324a','#5fb3c9','#e9f6fb'],['#2f2440','#c96f8a','#ffd0b0'],['#163a2e','#8ccf9a','#f4f9e6'],['#402a1c','#e8a25a','#fff0c8'],['#1b2140','#7f8fe0','#f1f0ff']];
+function summit(i,label){const [a,b,c]=PAL[i%PAL.length],h=Math.min(1,.35+i*.08);
+  return `<svg viewBox="0 0 240 240" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="sm${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>
+  <rect width="240" height="240" fill="url(#sm${i})"/><circle cx="${60+i*17%120}" cy="${150-h*60}" r="26" fill="${c}" opacity=".9"/><circle cx="${60+i*17%120}" cy="${150-h*60}" r="50" fill="${c}" opacity=".18"/>
+  <path d="M0 200 L50 ${150-h*30} L90 180 L150 ${120-h*70} L200 170 L240 140 L240 240 L0 240Z" fill="#3a3550" opacity=".55"/>
+  <path d="M150 ${120-h*70} L136 ${142-h*70} L144 ${139-h*70} L150 ${147-h*70} L157 ${138-h*70} L164 ${142-h*70}Z" fill="#f4f7fb"/>
+  <path d="M0 240 L0 205 C60 190 100 210 150 196 C190 186 220 200 240 192 L240 240Z" fill="#2c3a33"/>
+  <path d="M150 ${120-h*70} V${96-h*70}" stroke="#fff" stroke-width="2.5"/><path d="M150 ${96-h*70} L170 ${102-h*70} L150 ${108-h*70}Z" fill="#f5a35c"/>
+  <path d="M112 240 C120 222 140 214 132 200 C126 190 146 184 150 ${150-h*40}" stroke="#d9b98a" stroke-width="3" fill="none" stroke-dasharray="5 5" opacity=".8"/>
+  ${label?`<g transform="translate(14 16)"><rect width="${label.length*10+18}" height="28" rx="9" fill="rgba(0,0,0,.45)"/><text x="${(label.length*10+18)/2}" y="19.5" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="15" fill="#fff">${label}</text></g>`:''}</svg>`}
+const sq=a=>a.replace('viewBox="0 0 600 240" preserveAspectRatio="xMaxYMid slice"','viewBox="360 0 240 240" preserveAspectRatio="xMidYMid slice"');
+function weightAvgs(){const w=keys().sort().filter(k=>D[k].weight>0).map(k=>+D[k].weight);const av=[];for(let i=2;i<w.length;i++)av.push((w[i]+w[i-1]+w[i-2])/3);return{w,best:av.length?Math.min(...av):null}}
+function achievements(g){
+  const {w,best}=weightAvgs(),start=num(S.startW)||w[0]||80,goal=num(S.goalW)||start-5,ks=keys().filter(k=>k<=today());
+  let pages=0,stepsT=0,gym=0,wd=0,sd=0,pd=0,inc={};for(const k of ks){const d=peek(k);pages+=sum(d.reads,'pages');stepsT+=+d.steps||0;gym+=gymCount(d);if(waterDone(d))wd++;if(stepsDone(d))sd++;if(TASKS.every(x=>x[1](d)))pd++;const m=k.slice(0,7);inc[m]=(inc[m]||0)+sum(d.money,'amt')}
+  const st=f=>streaks(f).best,past=g.past,v=g.valley;let dr=0,dbest=0;for(const x of past){dr=x.defHit?dr+1:0;dbest=Math.max(dbest,dr)}
+  const lost=best==null?0:start-best,A=[];
+  A.push({id:'w0',cat:'Weight',n:'First weigh-in',d:'Log your weight for the first time.',v:w.length,t:1,art:summit(0,'')});
+  const steps=Math.max(1,Math.floor(start-goal));for(let i=1;i<=steps;i++){const tg=start-i;A.push({id:'w'+i,cat:'Weight',n:i===steps&&start-goal===steps?'Goal reached: '+nf(goal)+' kg':'Down '+i+' kg',d:'Reach '+tg.toFixed(tg%1?1:0)+' kg, from your '+nf(start)+' kg start.',v:+lost.toFixed(1),t:i,unit:'kg',art:summit(i,tg.toFixed(tg%1?1:0)+' kg')})}
+  if(start-goal>steps)A.push({id:'wgoal',cat:'Weight',n:'Goal reached: '+goal+' kg',d:'Reach your goal weight of '+goal+' kg.',v:+lost.toFixed(1),t:+(start-goal).toFixed(1),unit:'kg',art:summit(steps+1,goal+' kg')});
+  A.push({id:'wpast',cat:'Weight',n:'Beyond the goal',d:'Hold 1 kg under your goal weight, '+(goal-1)+' kg.',v:+lost.toFixed(1),t:+(start-goal+1).toFixed(1),unit:'kg',art:summit(steps+2,(goal-1)+' kg')});
+  A.push({id:'wlog30',cat:'Weight',n:'Keeping score',d:'Log your weight on 30 days.',v:w.length,t:30,art:summit(9,'30×')});
+  const add=(id,cat,n,d,v,t,art)=>A.push({id,cat,n,d,v,t,art});
+  add('p7','Protein','Protein week','Hit '+S.protein+' g protein 7 days in a row.',st(protDone),7,sq(ART.protein));
+  add('p30','Protein','Built on protein','Hit your protein goal 30 days in a row.',st(protDone),30,sq(ART.protein));
+  add('h1','Water','First full glass','Reach your water goal for the first time.',wd,1,sq(ART.water));
+  add('h7','Water','Well watered','Reach your water goal 7 days in a row.',st(waterDone),7,sq(ART.water));
+  add('s1','Steps','First 10k','Reach your step goal for the first time.',sd,1,sq(ART.steps));
+  add('s7','Steps','Week on foot','Reach your step goal 7 days in a row.',st(stepsDone),7,sq(ART.steps));
+  add('s1m','Steps','A million steps','Log 1,000,000 steps in total.',stepsT,1e6,sq(ART.steps));
+  add('r500','Reading','500 pages','Read 500 pages in total.',pages,500,sq(ART.read));
+  add('r30','Reading','Reading habit','Read your pages 30 days in a row.',st(readDone),30,sq(ART.read));
+  add('l30','Language','Thirty days of words','Practise a language 30 days in a row.',st(langDone),30,sq(ART.lang));
+  add('d1','Days','A perfect day','Finish all six daily tasks in one day.',pd,1,valleyMini(1));
+  add('d7','Days','A perfect week','Finish every daily task 7 days in a row.',g.pd.best,7,valleyMini(3));
+  add('g4','Gym','Full week','Hit your gym quota in a week.',past.filter(x=>x.gymHit).length+(g.ws.length&&g.ws[g.ws.length-1].gymHit?1:0),1,sq(ART.gym));
+  add('g50','Gym','Fifty sessions','Log 50 gym sessions.',gym,50,sq(ART.gym));
+  add('c1','Deficit','On target','Reach your weekly deficit target.',g.defWeeks,1,sq(ART.cal));
+  add('c4','Deficit','Month of discipline','Reach the deficit target 4 weeks in a row.',dbest,4,sq(ART.cal));
+  add('t1','Valley','First tree','Grow your first full tree.',v.trees,1,valleyMini(2));
+  add('t10','Valley','A real forest','Grow 10 trees.',v.trees,10,valleyMini(6));
+  add('m1','Income','Goal month','Reach '+fmt(S.moneyM)+' in a month.',Object.values(inc).filter(x=>x>=S.moneyM).length,1,valleyMini(5,true));
+  return A.map(a=>({...a,on:a.v>=a.t}))}
+function valleyMini(i,town){const [a,b,c]=PAL[(i+3)%PAL.length];return `<svg viewBox="0 0 240 240" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="vm${i}${town?1:0}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="240" height="240" fill="url(#vm${i}${town?1:0})"/><circle cx="180" cy="70" r="22" fill="${c}"/><path d="M0 150 L60 90 L110 140 L170 80 L240 140 L240 240 L0 240Z" fill="#4a5a7a" opacity=".6"/><path d="M0 170 C80 150 160 175 240 160 L240 240 L0 240Z" fill="#5e9a5e"/><path d="M0 200 C90 186 160 206 240 194 L240 240 L0 240Z" fill="#3f7a45"/>
+  ${town?[[90,178],[120,172],[150,180]].map(([x,y],k)=>`<g transform="translate(${x} ${y})"><rect x="-11" y="-14" width="22" height="14" fill="#efe4d0"/><path d="M-14 -13 L0 -26 L14 -13Z" fill="${['#b5523b','#4f6d8a','#a86b3c'][k]}"/><rect x="-3" y="-7" width="6" height="7" fill="#6b4a32"/></g>`).join(''):Array.from({length:Math.min(9,i+1)},(_,k)=>{const x=40+k*20+(k%2)*6,y=200-(k%3)*8,s=.7+(k%3)*.15;return `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-3" y="-8" width="6" height="16" fill="#5b4330"/><circle cx="0" cy="-22" r="16" fill="${k%4===3?'#f2a9c0':'#4c8c4a'}"/><circle cx="-10" cy="-12" r="10" fill="${k%4===3?'#f6bccd':'#5a9a52'}"/><circle cx="10" cy="-14" r="11" fill="${k%4===3?'#eea0b8':'#467f4f'}"/></g>`}).join('')}
+  ${i===1||i===3?[[60,214,'#ffd84d'],[90,222,'#f59bb5'],[150,218,'#fff'],[190,224,'#c7a6f2']].map(([x,y,c2])=>`<circle cx="${x}" cy="${y}" r="4" fill="${c2}"/>`).join(''):''}</svg>`}
+function Achievements({g}){
+  const A=g.ach,on=A.filter(a=>a.on).length,[sel,setSel]=useState(null),s=sel&&A.find(a=>a.id===sel);
+  const {w,best}=weightAvgs(),start=num(S.startW)||w[0]||80,goal=num(S.goalW)||start-5,cur=w.length?w[w.length-1]:null,ms=A.filter(a=>a.cat==='Weight'&&a.unit==='kg'&&a.t<=start-goal+.001);
+  const pct=best==null?0:Math.max(0,Math.min(1,(start-best)/(start-goal)));
+  return html`<div className="grid gap-5">
+    <section className="glass p-5 sm:p-6"><div className="relative">
+      <h2 className="font-extrabold text-white tracking-tight" style=${{fontSize:'clamp(30px,6vw,42px)'}}>Achievements</h2>
+      <div className="sub text-sm mt-1">You have unlocked ${on}/${A.length} achievements</div>
+      <div className="mt-5 rounded-2xl border border-white/10 bg-black/20 p-4">
+        <div className="flex items-baseline justify-between gap-3 flex-wrap"><span className="text-[11px] font-extrabold uppercase tracking-wider acc">Weight milestones</span><span className="text-xs sub num">${cur?'Latest '+cur.toFixed(1)+' kg · ':''}3-weigh-in average ${best==null?'needs 3 weigh-ins':best.toFixed(1)+' kg'}</span></div>
+        <div className="relative mt-5 mb-7 mx-2"><div className="h-2 rounded-full bg-white/10"></div><div className="absolute left-0 top-0 h-2 rounded-full" style=${{width:pct*100+'%',background:'linear-gradient(90deg,#f5a35c,#86efac)'}}></div>
+          ${ms.map(m=>{const x=Math.min(1,m.t/(start-goal));return html`<div key=${m.id} className="absolute -top-1.5 -translate-x-1/2 text-center" style=${{left:x*100+'%'}}><div className=${'w-5 h-5 rounded-full border-2 '+(m.on?'bg-green-300 border-green-200':'bg-[#1b242b] border-white/30')}></div><div className="text-[10px] faint mt-1 num nowrap">${(start-m.t).toFixed((start-m.t)%1?1:0)}</div></div>`})}</div>
+        <div className="text-xs faint">Milestones use the average of three weigh-ins in a row, so one light morning doesn't count and one heavy one doesn't take anything away.</div>
+      </div>
+      ${s&&html`<div className="mt-5 grid grid-cols-[96px_minmax(0,1fr)] sm:grid-cols-[120px_minmax(0,1fr)] gap-4 items-center rounded-2xl border border-white/15 bg-white/[.06] p-3">
+        <div className="aspect-square rounded-xl overflow-hidden border border-white/15">${s.on?html`<div className="w-full h-full" dangerouslySetInnerHTML=${{__html:s.art}}></div>`:html`<div className="w-full h-full grid place-items-center bg-black/30 text-white/40 text-4xl font-extrabold">?</div>`}</div>
+        <div className="min-w-0"><div className="text-[11px] font-extrabold uppercase tracking-wider acc">${s.cat}</div><div className="text-lg font-extrabold text-white leading-tight mt-0.5">${s.on?s.n:'Locked'}</div><div className="text-sm sub mt-1">${s.d}</div>
+          ${s.on?html`<div className="text-xs text-green-300 font-bold mt-2 flex items-center gap-1"><${I} n="Check" s=${13}/>Unlocked</div>`:html`<div className="mt-2"><${Track} v=${Math.max(0,Math.min(s.v,s.t))} t=${s.t}/></div><div className="text-[11px] faint mt-1 num">${s.unit?Math.max(0,Math.min(s.v,s.t)).toFixed(1):nf(Math.max(0,Math.min(s.v,s.t)))} / ${s.unit?s.t:nf(s.t)}${s.unit?' kg lost':''}</div>`}</div></div>`}
+      <div className="grid grid-cols-4 sm:grid-cols-6 gap-2.5 sm:gap-3 mt-5">${A.map(a=>html`<button key=${a.id} className=${'ach'+(a.on?' on':'')+(sel===a.id?' sel':'')} aria-label=${(a.on?a.n:'Locked achievement')+': '+a.d} aria-pressed=${sel===a.id} onClick=${()=>setSel(sel===a.id?null:a.id)}>${a.on?html`<span className="absolute inset-0" dangerouslySetInnerHTML=${{__html:a.art}}></span>`:html`<span className="text-white/35 text-3xl font-extrabold">?</span>`}</button>`)}</div>
+      <div className="text-xs faint mt-4">Tap a tile to see what it takes.</div>
+    </div></section></div>`}
+
+/* ---------- history ---------- */
+function IncomeChart(){
+  const by={};for(const k of keys()){const m=sum(peek(k).money,'amt');if(m)by[k.slice(0,7)]=(by[k.slice(0,7)]||0)+m}
+  const cm=today().slice(0,7),ms=Object.keys(by).sort(),start=ms[0]&&ms[0]<cm?ms[0]:cm,out=[];let y=+start.slice(0,4),m=+start.slice(5,7);
+  while(`${y}-${pad(m)}`<=cm){const k=`${y}-${pad(m)}`;out.push({k,label:new Date(y,m-1,1).toLocaleDateString(undefined,{month:'short'})+(m===1?' '+String(y).slice(2):''),v:Math.round(by[k]||0)});m++;if(m>12){m=1;y++}}
+  const data=out.slice(-12);
+  if(!RC)return html`<div className="text-sm faint">The chart could not load.</div>`;
+  const {ResponsiveContainer,BarChart,Bar,XAxis,YAxis,Tooltip,ReferenceLine,CartesianGrid,Cell}=RC;
+  return html`<div style=${{width:'100%',height:260}}><${ResponsiveContainer} width="100%" height="100%"><${BarChart} data=${data} margin=${{top:18,right:8,left:0,bottom:0}}>
+    <${CartesianGrid} vertical=${false} stroke="rgba(255,255,255,.1)"/>
+    <${XAxis} dataKey="label" tickLine=${false} axisLine=${false} tick=${{fill:'rgba(226,232,240,.75)',fontSize:12}}/>
+    <${YAxis} tickLine=${false} axisLine=${false} width=${44} tick=${{fill:'rgba(226,232,240,.75)',fontSize:12}} tickFormatter=${v=>v>=1000?Math.round(v/1000)+'k':v} domain=${[0,dm=>Math.max(dm,S.moneyM)*1.1]}/>
+    <${Tooltip} cursor=${{fill:'rgba(255,255,255,.06)'}} contentStyle=${{background:'rgba(20,38,48,.92)',border:'1px solid rgba(255,255,255,.2)',borderRadius:12,color:'#f1f5f9'}} labelStyle=${{color:'#cbd5e1'}} formatter=${v=>[fmt(v),'Income']}/>
+    <${ReferenceLine} y=${S.moneyM} stroke="rgba(255,255,255,.55)" strokeDasharray="4 4" label=${{value:'Goal',position:'insideTopRight',fill:'#fff',fontSize:11}}/>
+    <${Bar} dataKey="v" radius=${[8,8,0,0]} maxBarSize=${44} isAnimationActive=${!RM}>${data.map(d=>html`<${Cell} key=${d.k} fill=${d.v>=S.moneyM?'#86efac':'#e0f2fe'} fillOpacity=${.85}/>`)}<//>
+  <//><//></div>`}
+function History({g}){
+  const ws=[...g.ws].reverse();
+  const cards=[['Days protein hit',nf(g.protN),'Beef'],['Longest protein streak',g.ps.best+' days','Beef'],['Pages read',nf(g.pages),'BookOpen'],['Language sessions',nf(g.langN),'Languages'],['Longest reading streak',g.rs.best+' days','BookOpen'],['Longest language streak',g.ls.best+' days','Languages'],['Gym sessions',nf(g.gym),'Dumbbell'],['Weeks on deficit target',nf(g.defWeeks),'Flame'],['Trees grown',nf(g.trees),'TreePine'],['Total income',fmt(g.inc),'Wallet']].filter(c=>incomeOn()||c[0]!=='Total income');
+  return html`<div className="grid gap-5">
+    <${Card} title="Lifetime" icon="Trees"><div className="grid grid-cols-2 xl:grid-cols-4 gap-3">${cards.map(c=>html`<div key=${c[0]} className="rounded-2xl border border-white/10 bg-white/[.06] p-4"><div className="text-white/70 mb-2"><${I} n=${c[2]} s=${16}/></div><div className="font-serif text-2xl font-semibold text-white num leading-tight break-words">${c[1]}</div><div className="text-xs sub mt-1">${c[0]}</div></div>`)}</div><//>
+    ${incomeOn()&&html`<${Card} title="Income by month" icon="ChartColumn"><${IncomeChart}/><//>`}
+    <${Card} title="Past weeks" icon="CalendarPlus">${ws.length?html`<div className="overflow-x-auto"><table className="stack"><thead><tr><th>Week</th><th>Gym</th><th className="r">Deficit</th><th className="r">Forest</th></tr></thead><tbody>
+      ${ws.map(w=>html`<tr key=${w.st}><td data-l="Week" className="text-white nowrap">${short(w.st)} – ${short(w.en)}${w.cur?html` <span className="text-xs sub">this week</span>`:''}</td>
+        <td data-l="Gym"><span className=${'pill'+(w.gymHit?' on':' miss')}>${w.gym}/${S.gymWk} ${w.gymHit?'Complete':w.cur?'In progress':'Incomplete'}</span></td>
+        <td data-l="Deficit" className="r num text-white nowrap">${nf(w.def)} kcal <span className=${'pill ml-1'+(w.defHit?' on':' miss')}>${w.defHit?'Hit':w.cur?'Going':'Missed'}</span></td>
+        <td data-l="Forest" className="r nowrap">${w.cur?html`<span className="faint text-xs">growing</span>`:w.tree===2?html`<span className="text-green-200 inline-flex items-center gap-1"><${I} n="TreePine" s=${15}/>Tree</span>`:w.tree===1?html`<span className="text-green-100/80 inline-flex items-center gap-1"><${I} n="Sprout" s=${15}/>Sapling</span>`:html`<span className="faint text-xs">none</span>`}</td></tr>`)}</tbody></table></div>`:html`<div className="text-sm faint">No weeks yet.</div>`}<//>
+  </div>`}
+
+
+/* ---------- weight ---------- */
+function WeightView({act}){
+  const t=today(),[kg,setKg]=useState(''),[dt,setDt]=useState(t),[range,setRange]=useState(90);
+  const all=keys().sort().filter(k=>D[k].weight>0).map(k=>({k,w:+D[k].weight}));
+  const cur=all.length?all[all.length-1]:null,start=num(S.startW)||(all[0]&&all[0].w)||0,goal=num(S.goalW);
+  const lost=cur?start-cur.w:0,toGo=cur?cur.w-goal:0,pct=cur&&start>goal?Math.max(0,Math.min(1,(start-cur.w)/(start-goal))):0;
+  const recent=all.filter(x=>between(x.k,t)<=28);let rate=null;
+  if(recent.length>=3){const xs=recent.map(x=>between(recent[0].k,x.k)),ys=recent.map(x=>x.w),n=xs.length,mx=xs.reduce((a,b)=>a+b)/n,my=ys.reduce((a,b)=>a+b)/n;let nu=0,de=0;xs.forEach((x,i)=>{nu+=(x-mx)*(ys[i]-my);de+=(x-mx)**2});if(de)rate=nu/de*7}
+  const eta=rate&&rate<-.05&&toGo>0?Math.ceil(toGo/-rate):null;
+  const avg7=(()=>{const a=all.filter(x=>between(x.k,t)<7);return a.length?a.reduce((s,x)=>s+x.w,0)/a.length:null})();
+  const data=all.filter(x=>range===0||between(x.k,t)<range).map((x,i,arr)=>{const win=arr.filter(y=>between(y.k,x.k)>=0&&between(y.k,x.k)<7);return{k:x.k,label:short(x.k),w:x.w,avg:Math.round(win.reduce((s,y)=>s+y.w,0)/win.length*10)/10}});
+  const f1=v=>v==null?'–':(Math.round(v*10)/10).toLocaleString(undefined,{minimumFractionDigits:1,maximumFractionDigits:1});
+  const Stat=({l,v,s})=>html`<div className="rounded-2xl border border-white/10 bg-white/[.06] p-4"><div className="text-xs sub">${l}</div><div className="font-serif text-2xl font-semibold text-white num mt-1 nowrap">${v}</div>${s&&html`<div className="text-xs faint mt-0.5">${s}</div>`}</div>`;
+  let chart=html`<div className="text-sm faint py-10 text-center">Log a few weigh-ins to see your trend.</div>`;
+  if(RC&&data.length>=2){const {ResponsiveContainer,LineChart,Line,XAxis,YAxis,Tooltip,ReferenceLine,CartesianGrid}=RC;
+    chart=html`<div style=${{width:'100%',height:280}}><${ResponsiveContainer} width="100%" height="100%"><${LineChart} data=${data} margin=${{top:16,right:12,left:0,bottom:0}}>
+      <${CartesianGrid} vertical=${false} stroke="rgba(255,255,255,.1)"/>
+      <${XAxis} dataKey="label" tickLine=${false} axisLine=${false} tick=${{fill:'rgba(226,232,240,.75)',fontSize:12}} minTickGap=${24}/>
+      <${YAxis} tickLine=${false} axisLine=${false} width=${40} tick=${{fill:'rgba(226,232,240,.75)',fontSize:12}} domain=${[dm=>Math.floor(Math.min(dm,goal||dm)-1),dm=>Math.ceil(dm+1)]} allowDecimals=${false}/>
+      <${Tooltip} contentStyle=${{background:'rgba(20,38,48,.92)',border:'1px solid rgba(255,255,255,.2)',borderRadius:12,color:'#f1f5f9'}} labelStyle=${{color:'#cbd5e1'}} formatter=${(v,n)=>[f1(v)+' kg',n==='w'?'Weight':'7-day average']}/>
+      ${goal?html`<${ReferenceLine} y=${goal} stroke="#86efac" strokeDasharray="4 4" label=${{value:'Goal '+f1(goal),position:'insideBottomRight',fill:'#bbf7d0',fontSize:11}}/>`:''}
+      <${Line} type="monotone" dataKey="avg" stroke="rgba(255,255,255,.9)" strokeWidth=${2.5} dot=${false} isAnimationActive=${!RM}/>
+      <${Line} type="monotone" dataKey="w" stroke="#bae6fd" strokeOpacity=${.5} strokeWidth=${1} dot=${{r:3,fill:'#bae6fd',strokeWidth:0}} isAnimationActive=${!RM}/>
+    <//><//></div>`}
+  return html`<div className="grid gap-5">
+    <${Card} title="Weight" icon="Scale" right=${html`<span className="text-xs sub">${cur?'Last weigh-in '+short(cur.k):'No weigh-ins yet'}</span>`}>
+      <div className="flex items-baseline gap-3 flex-wrap"><span className="font-serif text-[clamp(40px,8vw,60px)] leading-none font-semibold text-white num">${cur?f1(cur.w):'–'}</span><span className="text-lg sub">kg</span>
+        ${cur&&html`<span className=${'pill '+(lost>0?'on':'')}><${I} n="TrendingDown" s=${13}/>${lost>=0?'−':'+'}${f1(Math.abs(lost))} kg since start</span>`}</div>
+      <div className="mt-4"><div className="flex justify-between text-xs sub mb-1.5"><span>Start ${f1(start)} kg</span><span>${cur&&goal?(toGo>0?f1(toGo)+' kg to go':'Goal reached'):''}</span><span>Goal ${f1(goal)} kg</span></div><${Track} v=${pct} t=${1} ok=${pct>=1}/></div>
+      <form className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] gap-2 mt-5" onSubmit=${e=>{e.preventDefault();const v=num(kg);if(v>20&&v<400&&/^\d{4}-\d\d-\d\d$/.test(dt)){act('weight',{k:dt,v:Math.round(v*10)/10});setKg('')}}}>
+        <input className="inp" inputMode="decimal" placeholder="Weight kg" aria-label="Weight in kg" value=${kg} onInput=${e=>setKg(e.target.value)}/>
+        <input className="inp" type="date" aria-label="Date" value=${dt} max=${t} onInput=${e=>setDt(e.target.value)}/>
+        <button className="btn pri nowrap"><${I} n="Plus" s=${16}/>Log</button></form>
+    <//>
+    <div className="grid grid-cols-2 xl:grid-cols-4 gap-3">
+      <${Stat} l="7-day average" v=${avg7==null?'–':f1(avg7)+' kg'}/>
+      <${Stat} l="Trend, last 4 weeks" v=${rate==null?'–':(rate<=0?'−':'+')+f1(Math.abs(rate))+' kg'} s="per week"/>
+      <${Stat} l="Progress to goal" v=${Math.round(pct*100)+'%'}/>
+      <${Stat} l="Goal at this pace" v=${eta?'~'+eta+' wk':'–'} s=${eta?parse(add(t,eta*7)).toLocaleDateString(undefined,{day:'numeric',month:'short'}):'needs a downward trend'}/>
+    </div>
+    <${Card} title="Progress" icon="TrendingDown" right=${html`<div className="seg">${[[30,'30d'],[90,'90d'],[0,'All']].map(r=>html`<button key=${r[0]} className=${range===r[0]?'on':''} onClick=${()=>setRange(r[0])}>${r[1]}</button>`)}</div>`}>
+      ${chart}<div className="flex gap-4 text-xs sub mt-2"><span className="inline-flex items-center gap-1.5"><i className="w-4 h-0.5 bg-white rounded inline-block"></i>7-day average</span><span className="inline-flex items-center gap-1.5"><i className="w-2 h-2 rounded-full bg-sky-200 inline-block"></i>Weigh-ins</span>${goal?html`<span className="inline-flex items-center gap-1.5"><i className="w-4 border-t border-dashed border-green-300 inline-block"></i>Goal</span>`:''}</div>
+    <//>
+    <${Card} title="Weigh-ins" icon="CalendarDays">${all.length?html`<ul className="list grid gap-1 pr-1">${[...all].reverse().map((x,i,arr)=>{const p=arr[i+1],dlt=p?x.w-p.w:null;return html`<li key=${x.k} className="flex items-center gap-3 rounded-xl px-3 py-2 bg-white/[.06] border border-white/10"><span className="text-xs faint w-24 shrink-0">${parse(x.k).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'})}</span><span className="flex-1 font-semibold text-white num">${f1(x.w)} kg</span>${dlt!=null&&html`<span className=${'text-xs num nowrap '+(dlt<0?'text-green-200':dlt>0?'text-amber-200':'faint')}>${dlt>0?'+':dlt<0?'−':''}${f1(Math.abs(dlt))}</span>`}<button className="opacity-70 hover:opacity-100 p-1" aria-label="Delete weigh-in" onClick=${()=>act('weight',{k:x.k,v:null})}><${I} n="Trash2" s=${15}/></button></li>`})}</ul>`:html`<div className="text-sm faint">Your weigh-ins will be listed here.</div>`}<//>
+  </div>`}
+
+/* ---------- calendar ---------- */
+const TASKS=[['Protein',protDone],['Water',waterDone],['Steps',stepsDone],['Read pages',readDone],['Language study',langDone],['Calories in range',defDone]];
+function firstDay(){return S.startDate}
+function score(k){if(k>today()||k<firstDay())return null;const d=peek(k);return TASKS.filter(x=>x[1](d)).length/TASKS.length}
+const hue=s=>Math.round(s*125);
+function CalendarModal({close}){
+  const t=today(),[m,setM]=useState(t.slice(0,7)),[sel,setSel]=useState(t);
+  useEffect(()=>{const k=e=>{if(e.key==='Escape')close()};addEventListener('keydown',k);return()=>removeEventListener('keydown',k)},[]);
+  const y=+m.slice(0,4),mo=+m.slice(5,7),first=`${m}-01`,dim=new Date(y,mo,0).getDate(),lead=(parse(first).getDay()+6)%7;
+  const cells=[...Array(lead).fill(null),...Array.from({length:dim},(_,i)=>`${m}-${pad(i+1)}`)];
+  const shift=n=>{const d=new Date(y,mo-1+n,1);setM(d.getFullYear()+'-'+pad(d.getMonth()+1))};
+  const sc=cells.filter(Boolean).map(score).filter(v=>v!=null),perfect=sc.filter(v=>v===1).length,avg=sc.length?sc.reduce((a,b)=>a+b,0)/sc.length:null;
+  const dn=[...Array(7)].map((_,i)=>new Date(2024,0,1+i).toLocaleDateString(undefined,{weekday:'narrow'}));
+  const sd=peek(sel),ss=score(sel);
+  return html`<div className="fixed inset-0 z-40 grid place-items-center p-3 sm:p-4 bg-black/40" role="dialog" aria-modal="true" aria-label="Calendar" onClick=${e=>{if(e.target===e.currentTarget)close()}}>
+    <div className="glass w-full max-w-md max-h-[92vh] overflow-y-auto p-5 sm:p-6" style=${{background:'linear-gradient(145deg,rgba(40,70,85,.78),rgba(20,38,48,.85))'}}><div className="relative">
+      <div className="flex items-center gap-2 mb-4"><button className="btn icon" aria-label="Previous month" onClick=${()=>shift(-1)}><${I} n="ChevronLeft" s=${18}/></button>
+        <h2 className="flex-1 text-center font-serif text-xl font-semibold text-white">${new Date(y,mo-1,1).toLocaleDateString(undefined,{month:'long',year:'numeric'})}</h2>
+        <button className="btn icon" aria-label="Next month" disabled=${m>=t.slice(0,7)} onClick=${()=>shift(1)}><${I} n="ChevronRight" s=${18}/></button><button className="btn icon" aria-label="Close" onClick=${close}><${I} n="X" s=${18}/></button></div>
+      <div className="grid grid-cols-7 gap-1.5 text-center text-xs faint mb-1.5">${dn.map((d,i)=>html`<div key=${i}>${d}</div>`)}</div>
+      <div className="grid grid-cols-7 gap-1.5">${cells.map((k,i)=>{if(!k)return html`<div key=${'e'+i}></div>`;const v=score(k),h=v==null?null:hue(v),isSel=k===sel,isT=k===t;
+        return html`<button key=${k} onClick=${()=>setSel(k)} aria-label=${parse(k).toLocaleDateString(undefined,{day:'numeric',month:'long'})+(v==null?'':', '+Math.round(v*TASKS.length)+' of '+TASKS.length+' done')} aria-pressed=${isSel}
+          className="relative aspect-square rounded-xl text-sm font-semibold num grid place-items-center transition"
+          style=${{background:v==null?'rgba(255,255,255,.04)':`hsla(${h},70%,55%,${.28+v*.3})`,border:'1px solid '+(isSel?'#fff':v==null?'rgba(255,255,255,.08)':`hsla(${h},80%,70%,.6)`),color:v==null?'rgba(226,232,240,.4)':'#fff',boxShadow:isSel?'0 0 0 2px rgba(255,255,255,.35)':v===1?`0 0 14px -4px hsl(${h},80%,60%)`:'none'}}>
+          ${+k.slice(8)}${isT&&html`<i className="absolute bottom-1 w-1 h-1 rounded-full bg-white"></i>`}${D[k]&&gymCount(peek(k))>0&&html`<i className="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-sky-200"></i>`}</button>`})}</div>
+      <div className="mt-4"><div className="h-2 rounded-full" style=${{background:'linear-gradient(90deg,hsl(0,70%,55%),hsl(45,80%,55%),hsl(125,60%,50%))'}}></div><div className="flex justify-between text-[11px] faint mt-1"><span>Nothing done</span><span>Most done</span><span>All done</span></div>
+        <div className="text-[11px] faint mt-1 flex items-center gap-1.5"><i className="w-1.5 h-1.5 rounded-full bg-sky-200 inline-block"></i>Gym session</div></div>
+      <div className="flex gap-2 mt-4 text-sm"><span className="pill on">${perfect} perfect day${perfect===1?'':'s'}</span>${avg!=null&&html`<span className="pill">${Math.round(avg*100)}% of tasks done</span>`}</div>
+      <div className="rounded-2xl border border-white/10 bg-white/[.06] p-4 mt-4">
+        <div className="flex items-center justify-between"><div className="font-semibold text-white">${parse(sel).toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'})}</div>${ss!=null&&html`<span className="text-xs sub">${Math.round(ss*TASKS.length)} of ${TASKS.length}</span>`}</div>
+        ${ss==null?html`<div className="text-sm faint mt-2">${sel>t?'This day has not happened yet.':'Before you started tracking.'}</div>`:html`<ul className="grid gap-1.5 mt-3 text-sm">
+          ${TASKS.map(x=>{const ok=x[1](sd);return html`<li key=${x[0]} className="flex items-center gap-2"><span className=${ok?'text-green-300':'text-red-300/80'}><${I} n=${ok?'Check':'X'} s=${16}/></span><span className=${ok?'text-white':'sub'}>${x[0]==='Read pages'?'Read '+S.pages+' pages':x[0]==='Protein'?S.protein+' g protein':x[0]==='Water'?Lit(waterGoal())+' water':x[0]==='Steps'?nf(stepGoal())+' steps':x[0]}${x[0]==='Water'&&waterML(sd)?html`<span className="ml-auto faint num">${Lit(waterML(sd))}</span>`:''}${x[0]==='Steps'&&sd.steps?html`<span className="ml-auto faint num">${nf(sd.steps)}</span>`:''}</span>${x[0]==='Protein'&&protG(sd)?html`<span className="ml-auto faint num">${nf(protG(sd))} g</span>`:''}${x[0]==='Calories in range'&&ok?html`<span className="ml-auto faint num">${nf(dayDef(sd))} kcal</span>`:x[0]==='Read pages'&&sum(sd.reads,'pages')?html`<span className="ml-auto faint num">${nf(sum(sd.reads,'pages'))} pages</span>`:''}</li>`})}
+          <li className="flex items-center gap-2 pt-1.5 mt-1 border-t border-white/10"><span className="text-sky-200"><${I} n="Dumbbell" s=${16}/></span><span className="sub">Gym</span><span className="ml-auto text-white">${gymCount(sd)?gymCount(sd)+' session'+(gymCount(sd)>1?'s':''):'Rest day'}</span></li>
+          ${sd.weight>0&&html`<li className="flex items-center gap-2"><span className="text-sky-200"><${I} n="Scale" s=${16}/></span><span className="sub">Weight</span><span className="ml-auto text-white num">${sd.weight} kg</span></li>`}
+          ${sum(sd.money,'amt')?html`<li className="flex items-center gap-2"><span className="text-sky-200"><${I} n="Wallet" s=${16}/></span><span className="sub">Income</span><span className="ml-auto text-white num">${fmt(sum(sd.money,'amt'))}</span></li>`:''}
+        </ul>`}</div>
+    </div></div></div>`}
+/* ---------- settings ---------- */
+function SettingsModal({close,act}){
+  const F=[['startDate','Plan start date (YYYY-MM-DD)'],['protein','Protein g a day (minimum)'],['kcalMin','Calories a day from'],['kcalMax','Calories a day to'],['water','Water litres a day'],['steps','Steps a day'],['startW','Start weight kg'],['goalW','Goal weight kg'],['pages','Pages a day'],['gymWk','Gym sessions a week'],['defMin','Weekly deficit from (kcal)'],['defMax','Weekly deficit to (kcal)'],['moneyM','Monthly income goal'],['cur','Currency code']];
+  const[v,setV]=useState(()=>Object.fromEntries(F.map(f=>[f[0],String(S[f[0]]??'')]))),[msg,setMsg]=useState(''),[dl,setDl]=useState(null),fr=useRef(null);
+  useEffect(()=>{let ok=true;(async()=>{try{const x=window.claude&&claude.use?await claude.use('downloads'):null;if(ok)setDl(x)}catch(e){}})();const k=e=>{if(e.key==='Escape')close()};addEventListener('keydown',k);return()=>{ok=false;removeEventListener('keydown',k)}},[]);
+  const data=()=>JSON.stringify({app:'ascension',exported:new Date().toISOString(),S,D,head:BANNER||undefined,art:Object.keys(CARDART).length?CARDART:undefined});
+  const exp=async()=>{const name='ascension-backup-'+today()+'.json';if(dl){try{await dl.save({filename:name,data:data()});setMsg('Backup saved.');return}catch(e){}}
+    if(!window.claude){try{const b=new Blob([data()],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);setMsg('Backup downloaded as '+name+'.');return}catch(e){}}
+    try{await navigator.clipboard.writeText(data());setMsg((dl?'The download was declined, so I copied the backup instead. ':'')+'Backup copied. Paste it into a note or file to keep it.')}catch(e){setMsg('Could not save or copy the backup here.')}};
+  const imp=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!j||typeof j!=='object'||!j.D||typeof j.D!=='object')throw 0;act('restore',j);setMsg('Backup restored: '+Object.keys(j.D).length+' days.')}catch(er){setMsg('That file is not an Ascension backup.')}};r.readAsText(f)};
+  return html`<div className="fixed inset-0 z-40 grid place-items-center p-4 bg-black/40" role="dialog" aria-modal="true" aria-label="Settings" onClick=${e=>{if(e.target===e.currentTarget)close()}}>
+    <div className="glass w-full max-w-lg max-h-[90vh] overflow-y-auto p-6" style=${{background:'linear-gradient(145deg,rgba(40,70,85,.75),rgba(20,38,48,.8))'}}><div className="relative">
+      <div className="flex items-center mb-5"><h2 className="font-serif text-xl font-semibold text-white">Settings</h2><button className="btn icon ml-auto" aria-label="Close" onClick=${close}><${I} n="X" s=${18}/></button></div>
+      <form className="grid grid-cols-2 gap-3" onSubmit=${e=>{e.preventDefault();act('settings',v);setMsg('Goals saved.')}}>
+        ${F.map(f=>html`<label key=${f[0]}><span className="lbl">${f[1]}</span><input className="inp" inputMode=${f[0]==='cur'||f[0]==='startDate'?'text':/W$/.test(f[0])||f[0]==='water'?'decimal':'numeric'} value=${v[f[0]]} onInput=${e=>setV(o=>({...o,[f[0]]:e.target.value}))}/></label>`)}
+        <button className="btn pri col-span-2">Save goals</button></form>
+      <div className="h-px bg-white/15 my-6"></div>
+      <h3 className="font-semibold text-white mb-1">Save data</h3><p className="text-sm sub mb-3">A backup holds every log, your goals, your character image and your banner.</p>
+      <div className="grid sm:grid-cols-2 gap-2"><button className="btn" onClick=${exp}><${I} n=${dl?'Download':'Copy'} s=${16}/>Export backup (JSON)</button><button className="btn" onClick=${()=>fr.current.click()}><${I} n="FileUp" s=${16}/>Import backup (JSON)</button></div>
+      <input ref=${fr} type="file" accept="application/json,.json" className="hidden" onChange=${imp}/>
+      ${msg&&html`<p className="text-sm text-white mt-3" role="status">${msg}</p>`}
+      <p className="text-xs faint mt-5">Sync: ${syncMsg}</p>
+    </div></div></div>`}
+
+/* ---------- app ---------- */
+function App(){
+  const[,setV]=useState(0),[tab,setTab]=useState('dash'),[toasts,setToasts]=useState([]),[open,setOpen]=useState(false),[cal,setCal]=useState(false),prev=useRef(null);
+  bump=()=>setV(x=>x+1);
+  const toast=(t,sub='',k='info')=>{const id=rid();setToasts(a=>[...a.slice(-3),{id,t,sub,k}]);setTimeout(()=>setToasts(a=>a.filter(x=>x.id!==id)),3600)};
+  if(ensureWeeks()){saveLocal();pushS()}
+  const g=stats();
+  useEffect(()=>{const p=prev.current,w=g.ws[g.ws.length-1],td=peek(today()),now={ach:g.ach.filter(a=>a.on).map(a=>a.id),water:waterDone(td),steps:stepsDone(td),prot:protDone(td),read:readDone(td),lang:langDone(td),gym:!!(w&&w.gymHit),def:!!(w&&w.defHit),wk:w&&w.st,trees:g.trees+g.saplings};
+    if(p&&!window.__quiet){{const nu=now.ach.filter(x=>!(p.ach||[]).includes(x));if(p.ach&&nu.length){const a=g.ach.find(x=>x.id===nu[0]);toast('Achievement unlocked',a.n+(nu.length>1?' and '+(nu.length-1)+' more':''),'ok')}}if(now.water&&!p.water)toast('Water goal hit',Lit(waterML(td))+' today','ok');if(now.steps&&!p.steps)toast('Step goal hit',nf(td.steps)+' steps','ok');if(now.read&&!p.read)toast('Reading done','Streak: '+g.rs.cur+' day'+(g.rs.cur===1?'':'s'),'ok');if(now.prot&&!p.prot)toast('Protein goal hit',nf(protG(td))+' g today','ok');if(now.lang&&!p.lang)toast('Language study done','Streak: '+g.ls.cur+' day'+(g.ls.cur===1?'':'s'),'ok');
+      if(now.wk===p.wk&&now.gym&&!p.gym)toast('Gym week complete','Your seedling grew','ok');if(now.wk===p.wk&&now.def&&!p.def)toast('Deficit target reached','Your seedling grew','ok');if(now.trees>p.trees)toast('A new tree was planted','Your forest is growing','tree')}
+    window.__quiet=false;prev.current=now});
+  const commit=(k,fn)=>{const d=day(k);fn(d);d.u=Date.now();saveLocal();pushDay(k);bump()};
+  const commitS=()=>{S.u=Date.now();saveLocal();pushS();bump()};
+  const act=(a,p)=>{const t=today();
+    if(a==='check')commit(t,d=>{if(p.on)d.checks[p.id]=true;else{delete d.checks[p.id];if(p.id==='read')d.reads=[];if(p.id==='lang')d.lang=[]}});
+    else if(a==='push')commit(t,d=>{d[p.list].push(p.v)});
+    else if(a==='del')commit(p.k,d=>{d[p.list].splice(p.i,1)});
+    else if(a==='newDay')commit(t,d=>{d.checks={};d.reads=[];d.lang=[];d.water=[];d.steps=0});
+    else if(a==='set')commit(t,d=>{d[p.f]=p.v});
+    else if(a==='gym'){if(p>0){commit(t,d=>{d.workouts.push({type:'Gym',min:0,note:''})});toast('Gym session logged')}
+      else{const w=g.ws[g.ws.length-1];for(let k=t;k>=w.st;k=add(k,-1)){if(!D[k])continue;const d=peek(k);if(gymCount(d)){let idx=-1;d.workouts.forEach((x,i)=>{if(!CARDIO.includes(x.type))idx=i});commit(k,dd=>{dd.workouts.splice(idx,1)});break}}}}
+    else if(a==='def'){commit(t,d=>{d.defs.push({kcal:p})});toast('Deficit logged',nf(p)+' kcal added to this week')}
+    else if(a==='income'){commit(p.k,d=>{d.money.push(p.v)});toast('Income added',fmt(p.v.amt))}
+    else if(a==='newWeek'){const last=S.weeks[S.weeks.length-1];if(last===t){toast('A new week already began today');return}S.weeks=[...S.weeks,t];commitS();toast('New week started','Last week is saved in History')}
+    else if(a==='weight'){commit(p.k,d=>{d.weight=p.v});if(p.v)toast('Weight logged',p.v+' kg on '+short(p.k))}
+    else if(a==='banner'){setBanner(p);bump();toast(p?'Banner updated':'Default banner restored')}
+    else if(a==='avatar'){if(p)S.avatar=p;else delete S.avatar;commitS()}
+    else if(a==='profile'){Object.assign(S,p);commitS()}
+    else if(a==='toast')toast(p.t);
+    else if(a==='settings'){for(const k in p){const x=String(p[k]).trim();S[k]=k==='cur'?(/^[A-Za-z]{3}$/.test(x)?x.toUpperCase():S.cur):k==='startDate'?(/^\d{4}-\d\d-\d\d$/.test(x)?x:S.startDate):(num(x)>0?num(x):DEF[k])}if(S.weeks[0]!==S.startDate)S.weeks=[];ensureWeeks();S.gymWk=Math.max(1,Math.min(14,Math.round(S.gymWk)));if(S.defMax<S.defMin)S.defMax=S.defMin;if(S.kcalMax<S.kcalMin)S.kcalMax=S.kcalMin;commitS()}
+    else if(a==='art'){setArt(p.id,p.img);bump()}
+    else if(a==='restore'){window.__quiet=true;if('head' in p)setBanner(p.head);if(p.art&&typeof p.art==='object')for(const id in p.art)setArt(id,p.art[id]);S={...DEF,v:0,...p.S};migrate();D=p.D;const n=Date.now();for(const k in D){D[k].u=n;pushDay(k)}ensureWeeks();commitS()}};
+  useEffect(()=>{initDb()},[]);
+  return html`<div className="max-w-[1240px] mx-auto px-3 sm:px-6 py-3 sm:py-6 grid gap-5">
+    <${Banner} g=${g} tab=${tab} setTab=${setTab} open=${()=>setOpen(true)} openCal=${()=>setCal(true)} act=${act}/>
+    <div className="grid gap-5 lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)] items-start">
+      <div className="grid gap-5 order-2 lg:order-1"><${Forest} g=${g}/></div>
+      <div className="order-1 lg:order-2 min-w-0">${tab==='dash'?html`<div className="grid gap-5"><${DayHeader} g=${g} act=${act}/><${Quests} g=${g} act=${act}/><div className=${"grid gap-5 items-start"+(incomeOn()?" xl:grid-cols-2":"")}><${Weekly} g=${g} act=${act}/>${incomeOn()&&html`<${Income} act=${act}/>`}</div></div>`:tab==='weight'?html`<${WeightView} act=${act}/>`:tab==='ach'?html`<${Achievements} g=${g}/>`:html`<${History} g=${g}/>`}</div>
+    </div>
+    ${open&&html`<${SettingsModal} close=${()=>setOpen(false)} act=${act}/>`}
+    ${cal&&html`<${CalendarModal} close=${()=>setCal(false)}/>`}
+    <div className="fixed z-50 right-4 bottom-4 left-4 sm:left-auto flex flex-col items-end gap-2 pointer-events-none" aria-live="polite">
+      ${toasts.map(x=>html`<div key=${x.id} className="toast glass px-4 py-3 w-full sm:w-80 flex items-center gap-3" style=${{background:'linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.07))',borderColor:x.k==='info'?'rgba(255,255,255,.25)':'rgba(134,239,172,.6)'}}>
+        <span className="relative text-green-200"><${I} n=${x.k==='tree'?'TreePine':x.k==='ok'?'Check':'Leaf'} s=${18}/></span>
+        <div className="relative"><div className="text-sm font-bold text-white">${x.t}</div>${x.sub&&html`<div className="text-xs sub">${x.sub}</div>`}</div></div>`)}
+    </div>
+  </div>`}
+
+async function initDb(){
+  const off=()=>{syncMsg='Saved on this device only';bump()};
+  try{if(!window.claude||!claude.use)return off();
+    const d=await claude.use('db'),u=await claude.use('user');if(!d||!u)return off();
+    uidv=await u.id();if(!uidv)return off();
+    const tm=setTimeout(()=>{syncMsg='Cloud is slow, saving on this device';bump()},10000);
+    const snap=await d.collection('data/users/'+uidv).get();clearTimeout(tm);db=d;
+    const rD={};let rS=null;
+    snap.docs.forEach(s=>{const v=s.data();if(!v)return;if(v.kind==='settings')rS=v;else if(v.kind==='head'){if(okImg(v.img)||v.img==='')setBanner(v.img,false)}else if(v.kind==='art'&&typeof v.id==='string'){if(okImg(v.img)||v.img==='')setArt(v.id,v.img,false)}else if(v.date)rD[v.date]=JSON.parse(JSON.stringify(v))});
+    for(const k in rD)if(!D[k]||(rD[k].u||0)>=(D[k].u||0))D[k]=rD[k];
+    if(rS&&(rS.u||0)>=(S.u||0)){const{kind,...r}=JSON.parse(JSON.stringify(rS));S={...DEF,v:0,...r};if(migrate())pushS()}
+    if(!(snap.metadata&&snap.metadata.fromCache)){for(const k in D)if(!rD[k]||(D[k].u||0)>(rD[k].u||0))pushDay(k);if(S.u&&(!rS||S.u>(rS.u||0)))pushS()}
+    if(ensureWeeks())pushS();
+    saveLocal();syncMsg='Synced to your account';window.__quiet=true;bump()
+  }catch(e){off()}}
+
+ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
+if(!window.claude&&'serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}}
+</script>
+</body></html>
