@@ -12,7 +12,7 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <meta name="claude:search" content="A calm personal dashboard with transparent frosted glass cards, soft ripples and a hand-painted style landscape banner of clouds and green hills. Track daily reading and language study, a weekly gym quota and calorie deficit, and monthly income; each completed week plants a tree in a growing forest. Includes weekly history, a monthly income chart, lifetime totals and JSON backups.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" crossorigin media="print" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap">
 <script src="https://cdn.tailwindcss.com/3.4.16"></script>
 <script>tailwind.config={theme:{extend:{fontFamily:{sans:['Manrope','system-ui','sans-serif'],serif:['Fraunces','Georgia','serif']}}}}</script>
 <style>
@@ -21,7 +21,7 @@
    PICTURE: the hand-painted style banner of sky, cumulus clouds and hills with a small figure, and the forest that grows below
    COLOUR and TYPE: sky blues and meadow greens behind clear glass, white text, emerald for done; Fraunces titles, Manrope body
    LAYOUT: banner across the top; phone: stacked cards; desktop: profile and forest left, trackers right */
-/*ICONS:Utensils,Beef,Info,Scale,CalendarDays,ChevronLeft,ChevronRight,TrendingDown,Upload,Pencil,Check,BookOpen,Languages,Dumbbell,Flame,Wallet,Plus,Trash2,RotateCcw,CalendarPlus,Settings,X,Download,FileUp,Sprout,TreePine,Minus,LayoutDashboard,ChartColumn,Image,Copy,Trees,Leaf,Flower,House,Rabbit,Mountain,Droplet,Footprints,Zap,ChevronDown,ChevronUp,Trophy,Maximize,Waves,Sun*/
+/*ICONS:Utensils,Beef,Info,Scale,CalendarDays,ChevronLeft,ChevronRight,TrendingDown,Upload,Pencil,Check,BookOpen,Languages,Dumbbell,Flame,Wallet,Plus,Trash2,RotateCcw,CalendarPlus,Settings,X,Download,FileUp,Sprout,TreePine,Minus,LayoutDashboard,ChartColumn,Image,Copy,Trees,Leaf,Flower,House,Rabbit,Mountain,Droplet,Footprints,Zap,ChevronDown,ChevronUp,Trophy,Maximize,Waves,Sun,Eye*/
 :root{color-scheme:dark}
 *{min-width:0}
 html,body{background:#0e1a24;color:#eef4f8}
@@ -52,15 +52,17 @@ body{font-family:Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased
 .glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.14) 0%,transparent 28%,transparent 70%,rgba(255,255,255,.05) 100%)}
 .glass.done{border-color:rgba(134,239,172,.55);box-shadow:0 12px 40px -14px rgba(0,0,0,.45),0 0 30px -10px rgba(134,239,172,.5),inset 0 1px 0 rgba(255,255,255,.2)}
 .rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.35);transform:scale(0);opacity:.6;pointer-events:none}
-.btn:not(.absolute){position:relative}.btn{overflow:hidden;min-height:44px;padding:0 16px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#f1f5f9;cursor:pointer;transition:background .15s}
+.btn:not(.absolute){position:relative}.btn{overflow:hidden;min-height:44px;padding:0 16px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#f1f5f9;cursor:pointer;transition:background .15s,scale .12s ease-out}
 .btn:hover{background:rgba(255,255,255,.16)}
+.btn:active:not(:disabled),.tick:active,.qcheck:active{scale:.96}
+@media(prefers-reduced-motion:reduce){.btn:active:not(:disabled),.tick:active,.qcheck:active{scale:1}}
 .btn.pri{background:rgba(255,255,255,.85);color:#0f2a2a;border-color:transparent}.btn.pri:hover{background:#fff}
 .btn.sm{min-height:40px;padding:0 12px;font-size:13px;border-radius:12px}
-.btn.icon{width:44px;min-height:44px;padding:0}
+.btn.icon{width:44px;min-width:44px;min-height:44px;padding:0}
 .btn.warn{border-color:rgba(253,224,71,.6);color:#fef08a}
 .btn:disabled{opacity:.4;cursor:default}
 .inp{width:100%;min-height:44px;padding:8px 12px;border-radius:14px;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.16);color:#f8fafc;font-size:16px;font-family:inherit}
-.inp::placeholder{color:rgba(226,232,240,.5)}
+.inp::placeholder{color:rgba(226,232,240,.66)}
 .btn:focus-visible,.inp:focus-visible,.seg button:focus-visible,.tick:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .chip{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:12px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.14);font-weight:800;font-size:14px;color:#fff}.acc{color:#f5a35c}
 .quest{position:relative;overflow:hidden;border-radius:1.25rem;border:1px solid rgba(255,255,255,.14);background:rgba(12,16,20,.55);box-shadow:0 12px 34px -16px rgba(0,0,0,.7);transition:border-color .25s,box-shadow .25s}
@@ -70,7 +72,7 @@ body{font-family:Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased
 .qtitle{font-weight:800;font-size:clamp(21px,5.4vw,27px);line-height:1.12;color:#fff;letter-spacing:-.01em;text-shadow:0 2px 12px rgba(0,0,0,.55)}
 .qmeta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px;font-size:13px;font-weight:700;color:rgba(241,245,249,.85)}.qsep{width:1px;height:14px;background:rgba(255,255,255,.3)}
 .qlog{position:relative;min-height:30px;display:inline-flex;align-items:center;gap:2px;margin-left:4px;padding:2px 8px;border-radius:8px;font-size:12px;font-weight:700;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2)}
-.qcheck{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:58px;height:58px;border-radius:16px;display:grid;place-items:center;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.42);color:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);overflow:hidden;cursor:pointer;transition:all .25s}
+.qcheck{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:58px;height:58px;border-radius:16px;display:grid;place-items:center;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.42);color:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);overflow:hidden;cursor:pointer;transition:background .25s,border-color .25s,color .25s,box-shadow .25s,scale .12s ease-out}
 .qcheck:hover{background:rgba(255,255,255,.2)}.qcheck.on{background:rgba(134,239,172,.32);border-color:#86efac;color:#fff;box-shadow:0 0 22px -4px #86efac}.qcheck:focus-visible,.qlog:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .qlog::after{content:"";position:absolute;inset:-8px}
 .del{width:44px;height:44px;margin:-10px -12px -10px -6px;flex:none;display:grid;place-items:center;border-radius:12px;opacity:.7;cursor:pointer}.del:hover{opacity:1}.del:focus-visible,.edit:focus-visible{outline:2px solid #fff;outline-offset:-2px}
@@ -84,7 +86,7 @@ body{font-family:Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased
 @media(max-width:420px){.seg button{padding:0 7px;font-size:12px}}
 .hshade{background:linear-gradient(90deg,rgba(8,10,14,.9) 0%,rgba(8,10,14,.7) 45%,rgba(8,10,14,.15) 85%)}@media(max-width:640px){.hshade{background:linear-gradient(180deg,rgba(8,10,14,.6),rgba(8,10,14,.82))}}
 .lbl{display:block;font-size:12px;color:rgba(226,232,240,.75);margin-bottom:4px}
-.tick{position:relative;overflow:hidden;width:44px;height:44px;flex:none;border-radius:14px;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.12);display:grid;place-items:center;cursor:pointer;transition:all .25s}
+.tick{position:relative;overflow:hidden;width:44px;height:44px;flex:none;border-radius:14px;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.12);display:grid;place-items:center;cursor:pointer;transition:background .25s,border-color .25s,scale .12s ease-out}
 .tick.on{background:rgba(134,239,172,.25);border-color:rgba(134,239,172,.75);color:#bbf7d0;box-shadow:0 0 18px -6px #86efac}
 .pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:#e2e8f0;white-space:nowrap}
 .pill.on{border-color:rgba(134,239,172,.6);background:rgba(134,239,172,.16);color:#dcfce7}
@@ -92,18 +94,28 @@ body{font-family:Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased
 .track{height:7px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
 .track>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#bae6fd,#fff);transition:width .7s cubic-bezier(.2,.8,.2,1)}
 .track.ok>i{background:linear-gradient(90deg,#4ade80,#bbf7d0)}
-.slot{flex:1;height:40px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.12);transition:all .3s;display:grid;place-items:center;color:transparent}
+.slot{flex:1;height:40px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.12);transition:background .3s,border-color .3s,color .3s;display:grid;place-items:center;color:transparent}
 .slot.on{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.55);color:#fff}
 .done .slot.on{background:rgba(134,239,172,.25);border-color:rgba(134,239,172,.7);color:#dcfce7}
 .seg{display:inline-flex;padding:2px;border-radius:16px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
-.seg button{position:relative;overflow:hidden;min-height:44px;padding:0 10px;border-radius:13px;font-size:13px;font-weight:600;color:rgba(255,255,255,.8);display:inline-flex;align-items:center;gap:6px}
+.seg button{position:relative;overflow:hidden;min-height:44px;min-width:44px;justify-content:center;padding:0 10px;border-radius:13px;font-size:13px;font-weight:600;color:rgba(255,255,255,.8);display:inline-flex;align-items:center;gap:6px}
 .seg button.on{background:rgba(255,255,255,.85);color:#0f2a2a}
-@media(max-width:600px){.seg svg{display:none}}
 .num{font-variant-numeric:tabular-nums}
+.sheet{overscroll-behavior:contain;outline:none}
+.toasts{bottom:16px}
+.tabbar{display:none}
+@media(max-width:639px){
+  .tabbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:fixed;z-index:30;left:0;right:0;bottom:0;padding:6px max(8px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));background:rgba(13,22,29,.9);border-top:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+  .tabbar button{min-height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:12px;font-size:12px;font-weight:700;color:rgba(226,232,240,.75);cursor:pointer}
+  .tabbar button.on{color:#f5a35c}
+  .tabbar button:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+  .page{padding-bottom:84px}
+  .toasts{bottom:calc(max(6px,env(safe-area-inset-bottom)) + 68px)}}
 .list{max-height:260px;overflow-y:auto;scrollbar-width:thin}
 .dot{width:7px;height:7px;border-radius:50%;border:1px solid rgba(255,255,255,.5);display:block}.dot.on{background:#fff}
 .nowrap{white-space:nowrap}
-.sub{color:rgba(226,232,240,.72)}.faint{color:rgba(226,232,240,.55)}
+.sub{color:rgba(226,232,240,.72)}.faint{color:rgba(226,232,240,.68)}
+h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 table{border-collapse:collapse;width:100%}
 th{font-size:12px;font-weight:600;color:rgba(226,232,240,.7);text-align:left;padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.12)}
 td{padding:10px;border-bottom:1px solid rgba(255,255,255,.07);font-size:14px}
@@ -122,7 +134,8 @@ td.r,th.r{text-align:right}
 {
 if(!window.React||!window.ReactDOM||!window.htm){document.getElementById('root').innerHTML='<p style="padding:28px;font-family:system-ui;color:#fca5a5">The dashboard could not load. Check your connection and reopen it.</p>'}
 else{
-const {useState,useEffect,useRef,useMemo}=React;const html=htm.bind(React.createElement);const RC=window.Recharts||null;
+const {useState,useEffect,useRef,useMemo}=React;const html=htm.bind(React.createElement);let RC=window.Recharts||null;
+document.querySelectorAll('link[media=print]').forEach(l=>{l.media='all'});/* fonts never hold up the first screen */
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- helpers ---------- */
@@ -133,22 +146,28 @@ const add=(k,n)=>{const d=parse(k);d.setDate(d.getDate()+n);return key(d)};
 const today=()=>key(new Date());
 const between=(a,b)=>Math.round((parse(b)-parse(a))/864e5);
 const monday=k=>add(k,-((parse(k).getDay()+6)%7));
-const num=v=>{const n=parseFloat(String(v).replace(/\s/g,'').replace(',','.'));return isFinite(n)?n:0};
+/* "1,500" and "1 500" are fifteen hundred, "89,5" is eighty-nine and a half */
+const num=v=>{let s=String(v).replace(/\s/g,'');s=/^[1-9]\d{0,2}([.,]\d{3})+$/.test(s)?s.replace(/[.,]/g,''):s.replace(',','.');const n=parseFloat(s);return isFinite(n)?n:0};
 const sum=(a,f)=>(a||[]).reduce((s,x)=>s+(+x[f]||0),0);
 const nf=n=>new Intl.NumberFormat(undefined,{maximumFractionDigits:0}).format(n);
 const rid=()=>Math.random().toString(36).slice(2,9);
+/* charts are only needed on Weight and History, so their code loads there */
+let chartsP=null,chartsErr=false;
+const loadCharts=()=>{if(RC||chartsP)return;chartsErr=false;chartsP=new Promise((ok,no)=>{const s=document.createElement('script');s.src='charts.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)}).then(()=>{RC=window.Recharts||null;chartsErr=!RC}).catch(()=>{chartsErr=true}).then(()=>{chartsP=null;bump()})};
+const useCharts=()=>useEffect(loadCharts,[]);
+const ChartWait=()=>html`<div className="grid place-items-center text-sm faint" style=${{height:270}}>${chartsErr?html`<button className="btn sm" onClick=${loadCharts}>The chart could not load. Try again</button>`:'Loading chart…'}</div>`;
 const short=k=>parse(k).toLocaleDateString(undefined,{day:'numeric',month:'short'});
 
 /* ---------- store (same storage as before, so every log carries over) ---------- */
 const CARDIO=['Run','Walk','Cycling','Cardio','Swim','Sport'];
 const DEF={name:'Felogic',title:'One page, one rep, one day at a time',pages:20,gymWk:4,defMin:5000,defMax:7000,moneyM:100000,cur:'CZK',maint:2950,startW:'',goalW:'',protein:160,kcalMin:1500,kcalMax:2200,water:2.5,steps:10000,startDate:'2026-12-21',weeks:[],v:11};
 const LS='ascension.v1';
-let S={...DEF},D={};
+let S={...DEF},D={},BROKEN=false,KEEP=false;/* KEEP: no room for the copy, so the unreadable original is never written over */
 function migrate(){if(S.v===10){S.v=11;if(+S.moneyM===75000)S.moneyM=100000;S.u=Date.now();return true}if(S.v===9){S.v=11;if(+S.moneyM===75000)S.moneyM=100000;if(!S.water||+S.water===3.7)S.water=2.5;S.u=Date.now();return true}if(S.v===8){S.v=11;if(+S.moneyM===75000)S.moneyM=100000;if(+S.startW===88)S.startW=90;if(!S.water||+S.water===3.7)S.water=2.5;S.u=Date.now();return true}if(S.v===7){S.v=8;S.startDate=DEF.startDate;S.protein=160;S.weeks=[];S.u=Date.now();return true}if(S.v>=11)return false;if(S.v===6){S.v=7;if(!S.title||S.title==='Awakened')S.title=DEF.title;S.u=Date.now();return true}const old={...S};S={...DEF};['name','avatar','moneyM','cur','maint','pages'].forEach(k=>{if(old[k]!=null&&old[k]!=='')S[k]=old[k]});if(S.name==='Hunter')S.name=DEF.name;S.u=Date.now();return true}
-try{const j=JSON.parse(localStorage.getItem(LS)||'null');if(j){S={...DEF,v:0,...j.S};D=j.D||{};migrate()}}catch(e){}
+try{const j=JSON.parse(localStorage.getItem(LS)||'null');if(j){S={...DEF,v:0,...j.S};D=j.D||{};migrate()}}catch(e){BROKEN=true;/* keep unreadable data instead of saving an empty app over it */try{localStorage.setItem(LS+'.broken',localStorage.getItem(LS)||'')}catch(_){KEEP=true}}
 /* SAVEERR is shown as a warning: a full phone storage must never lose a log silently */
 let SAVEERR=false;
-const saveLocal=()=>{try{localStorage.setItem(LS,JSON.stringify({S,D}));SAVEERR=false}catch(e){SAVEERR=true}return !SAVEERR};
+const saveLocal=()=>{if(KEEP){SAVEERR=true;return false}try{localStorage.setItem(LS,JSON.stringify({S,D}));SAVEERR=false}catch(e){SAVEERR=true}return !SAVEERR};
 let BANNER='';try{BANNER=localStorage.getItem('ascension.head')||''}catch(e){}
 const okImg=v=>typeof v==='string'&&/^data:image\/(jpeg|png|webp);base64,/.test(v);
 let CARDART={};try{CARDART=JSON.parse(localStorage.getItem('ascension.art')||'{}')||{}}catch(e){}
@@ -221,44 +240,20 @@ const Card=({title,icon,right,done,className='',children})=>html`<section classN
 function Confirm({label,armed,onGo,icon}){const[a,setA]=useState(false);useEffect(()=>{if(!a)return;const t=setTimeout(()=>setA(false),4000);return()=>clearTimeout(t)},[a]);
   return html`<button className=${'btn sm nowrap '+(a?'warn':'')} onClick=${()=>{if(a){setA(false);onGo()}else setA(true)}}><${I} n=${icon} s=${15}/>${a?armed:label}</button>`}
 
-/* ---------- painted banner (original scene) ---------- */
+/* ---------- dialogs: focus moves in and back, the page behind is locked, Escape closes ---------- */
+function useDialog(close){const ref=useRef(null),fn=useRef(close);fn.current=close;
+  useEffect(()=>{const from=document.activeElement,root=document.getElementById('root'),de=document.documentElement,gap=innerWidth-de.clientWidth,esc=e=>{if(e.key==='Escape')fn.current()};
+    root.inert=true;de.style.overflow='hidden';if(gap>0)document.body.style.paddingRight=gap+'px';ref.current&&ref.current.focus({preventScroll:true});addEventListener('keydown',esc);
+    return()=>{removeEventListener('keydown',esc);root.inert=false;de.style.overflow='';document.body.style.paddingRight='';if(from&&from.isConnected&&from.focus)from.focus({preventScroll:true})}},[]);return ref}
+
+/* ---------- top bar and tabs ---------- */
 function phase(){const h=new Date().getHours();return h>=6&&h<17?'day':h>=17&&h<20?'dusk':'night'}
-const SKY={day:['#7fb8e6','#b9dcf2','#f4e6cf'],dusk:['#5c6fa8','#e7a98c','#f7d7a8'],night:['#0f1d3d','#24396a','#3d4f7a']};
-function Banner({g,tab,setTab,open,openCal,act}){
-  const bf=useRef(null);
-  const pickB=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const z=1800,c=document.createElement('canvas'),r=Math.min(1,z/im.width);c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);act('banner',c.toDataURL('image/jpeg',.82))};im.onerror=()=>act('toast',{t:'That image could not be read'});im.src=u};
-  const p=phase(),[s0,s1,s2]=SKY[p],night=p==='night',t=today();
-  const hr=new Date().getHours(),greet=hr<5?'Good night':hr<12?'Good morning':hr<18?'Good afternoon':'Good evening';
-  const cloud=(x,y,sc,cls)=>`<g class="cloud ${cls}" transform="translate(${x} ${y}) scale(${sc})" opacity="${night?.28:.95}"><ellipse cx="0" cy="40" rx="120" ry="34" fill="url(#cl)"/><circle cx="-60" cy="20" r="44" fill="url(#cl)"/><circle cx="-10" cy="-6" r="62" fill="url(#cl)"/><circle cx="55" cy="10" r="50" fill="url(#cl)"/><circle cx="100" cy="32" r="30" fill="url(#cl)"/><ellipse cx="-5" cy="52" rx="110" ry="16" fill="${night?'#3a4c78':'#d7e3ef'}" opacity="${night?.25:.7}"/></g>`;
-  const tree=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-3" y="-6" width="6" height="22" rx="2" fill="#4a3a2a"/><circle cx="0" cy="-22" r="20" fill="${c}"/><circle cx="-14" cy="-10" r="14" fill="${c}"/><circle cx="14" cy="-12" r="15" fill="${c}"/><circle cx="-4" cy="-32" r="10" fill="#ffffff" opacity=".12"/></g>`;
-  const svg=`<svg viewBox="0 0 1200 380" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" role="img" aria-label="Painted landscape of clouds and green hills">
-<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s0}"/><stop offset=".6" stop-color="${s1}"/><stop offset="1" stop-color="${s2}"/></linearGradient>
-<radialGradient id="cl" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="${night?'#5a6a92':'#e4ecf6'}"/></radialGradient>
-<radialGradient id="sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="${night?'#f4f1de':'#fff7df'}" stop-opacity=".95"/><stop offset="1" stop-color="${night?'#f4f1de':'#fff7df'}" stop-opacity="0"/></radialGradient>
-<linearGradient id="h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${night?'#2e4d5a':'#8cc583'}"/><stop offset="1" stop-color="${night?'#1d3440':'#5f9f63'}"/></linearGradient>
-<linearGradient id="h2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${night?'#223f3f':'#6fae62'}"/><stop offset="1" stop-color="${night?'#152a2c':'#3f7f48'}"/></linearGradient>
-<linearGradient id="h3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${night?'#183232':'#4f9150'}"/><stop offset="1" stop-color="${night?'#0e1f20':'#2c6438'}"/></linearGradient></defs>
-<rect width="1200" height="380" fill="url(#sk)"/>
-${night?[...Array(40)].map((_,i)=>`<circle cx="${(i*263)%1200}" cy="${(i*97)%200}" r="${i%5?1:1.8}" fill="#fff" opacity="${.4+(i%3)*.2}"/>`).join(''):''}
-<circle cx="${night?980:p==='dusk'?260:900}" cy="${night?70:p==='dusk'?210:80}" r="${night?90:130}" fill="url(#sun)"/>${night?'<circle cx="980" cy="70" r="22" fill="#f4f1de"/>':''}
-${cloud(300,110,1.25,'')}${cloud(860,150,.9,'b')}${cloud(1120,70,.6,'')}${cloud(80,200,.55,'b')}
-<path d="M0 250 C150 200 260 215 380 230 C520 245 600 190 760 200 C900 210 1000 180 1200 205 L1200 380 L0 380Z" fill="${night?'#2a4257':'#9ec3cf'}" opacity=".75"/>
-<path d="M0 285 C180 240 330 255 470 270 C640 288 760 240 920 250 C1060 258 1130 240 1200 245 L1200 380 L0 380Z" fill="url(#h1)"/>
-<g>${tree(250,268,.9,night?'#1f4040':'#4f8a4e')}${tree(280,272,.7,night?'#1f4040':'#5a9656')}${tree(760,252,1,night?'#1f4040':'#4a854c')}${tree(1010,252,.8,night?'#1f4040':'#57924f')}</g>
-<g transform="translate(560 268)"><rect x="-26" y="-20" width="52" height="30" fill="${night?'#c9bfa5':'#f3ead6'}"/><path d="M-34 -18 L0 -44 L34 -18Z" fill="${night?'#7a3f37':'#c65b4a'}"/><rect x="-8" y="-6" width="12" height="16" fill="${night?'#f6d77a':'#7a5a40'}"/><rect x="12" y="-12" width="9" height="8" fill="${night?'#f6d77a':'#9cc7e0'}"/></g>
-<path d="M0 320 C200 285 380 300 560 315 C760 332 900 290 1200 300 L1200 380 L0 380Z" fill="url(#h2)"/>
-<path d="M0 352 C260 330 520 342 760 350 C940 356 1080 330 1200 336 L1200 380 L0 380Z" fill="url(#h3)"/>
-<g transform="translate(930 318)"><path d="M-8 22 Q-9 6 -6 -4 L6 -4 Q9 6 8 22Z" fill="${night?'#c7ccd8':'#f7f7f2'}"/><rect x="-6" y="20" width="5" height="14" rx="2" fill="#33414f"/><rect x="1" y="20" width="5" height="14" rx="2" fill="#33414f"/><circle cx="0" cy="-12" r="9" fill="#e6b896"/><path d="M-10 -12 Q-11 -24 0 -24 Q12 -24 10 -10 Q16 -6 18 -2 Q8 -6 4 -10 Q-2 -6 -10 -12Z" fill="#2a2522"/><path d="M-6 -2 Q-16 4 -26 2" stroke="#c84b3c" stroke-width="3" fill="none" stroke-linecap="round"/></g>
-${[...Array(16)].map((_,i)=>`<path class="grass" style="animation-delay:${(i%5)*.4}s" d="M${40+i*72} 382 q3 -8 ${i%2?6:-5} -14" stroke="${night?'#2b5446':'#4f9a52'}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`).join('')}
-${p!=='night'?[0,1,2].map(i=>`<path class="leaf" style="animation-delay:${i*4.5}s" d="M${700+i*180} 40 q6 -6 12 0 q-6 6 -12 0z" fill="#8fc77d" opacity=".8"/>`).join(''):''}
-</svg>`;
+const TABS=[['dash','LayoutDashboard','Today'],['weight','Scale','Weight'],['hist','ChartColumn','History'],['ach','Trophy','Awards']];
+const TabBar=({tab,setTab})=>html`<nav className="tabbar" aria-label="Views">${TABS.map(([id,ic,n])=>html`<button key=${id} className=${tab===id?'on':''} aria-current=${tab===id?'page':undefined} onClick=${()=>setTab(id)}><${I} n=${ic} s=${21}/>${n}</button>`)}</nav>`;
+function TopBar({tab,setTab,open,openCal}){
   return html`<header className="flex items-center gap-2 px-1">
-    <span className="font-extrabold text-white tracking-[.22em] text-base mr-auto hidden sm:inline">ASCENSION</span><span className="sm:hidden mr-auto"></span>
-    <nav className="seg !bg-black/50" aria-label="Views">
-          <button className=${tab==='dash'?'on':''} onClick=${()=>setTab('dash')} aria-pressed=${tab==='dash'}><${I} n="LayoutDashboard" s=${15}/><span className="hidden sm:inline">Dashboard</span><span className="sm:hidden">Today</span></button>
-          <button className=${tab==='weight'?'on':''} onClick=${()=>setTab('weight')} aria-pressed=${tab==='weight'}><${I} n="Scale" s=${15}/>Weight</button>
-          <button className=${tab==='hist'?'on':''} onClick=${()=>setTab('hist')} aria-pressed=${tab==='hist'}><${I} n="ChartColumn" s=${15}/>History</button>
-          <button className=${tab==='ach'?'on':''} onClick=${()=>setTab('ach')} aria-pressed=${tab==='ach'}><${I} n="Trophy" s=${15}/>Awards</button></nav>
+    <h1 className="font-extrabold text-white tracking-[.22em] text-base mr-auto">ASCENSION</h1>
+    <nav className="seg !bg-black/50 !hidden sm:!inline-flex" aria-label="Views">${TABS.map(([id,ic,n])=>html`<button key=${id} className=${tab===id?'on':''} aria-current=${tab===id?'page':undefined} onClick=${()=>setTab(id)}><${I} n=${ic} s=${15}/>${n}</button>`)}</nav>
     <button className="btn icon" aria-label="Open calendar" onClick=${openCal}><${I} n="CalendarDays" s=${18}/></button>
     <button className="btn icon" aria-label="Settings" onClick=${open}><${I} n="Settings" s=${18}/></button>
   </header>`}
@@ -406,18 +401,22 @@ function valleySvg(v,st,ph,newest){
     ${v.items.length===0?`<text x="560" y="872" text-anchor="middle" fill="#f3fbef" font-size="26" font-family="Manrope" font-weight="700" style="paint-order:stroke" stroke="#2f5f36" stroke-width="5">Finish week one to plant your first tree</text>`:''}
   </svg>`}
 const PLACES=[['Whole valley','Mountain',800,450,0],['Village','House',1190,610,290],['Forest','TreePine',330,610,360],['Your trees','Sprout',420,760,460],['Today\u2019s bed','Sun',905,735,200],['Meadow','Flower',1010,790,330],['Waterfall','Waves',880,470,250]];
-function ValleyView({svg}){
+/* where each animal lives, so "Find" can take you to it: x, y, how much of the valley to show */
+const HOMES={butterflies:[1030,780,260],rabbit:[745,820,190],birds:[800,300,700],fox:[330,840,200],owl:[190,645,190],heron:[Math.round(riverX(770)+6),740,190],deer:[470,630,200],fireflies:[330,640,420]};
+function ValleyView({svg,go}){
   const box=useRef(null),V=useRef({x:0,y:0,k:1,w:VW,h:VH}),Pm=useRef(new Map()),G=useRef(null),An=useRef(0),Lt=useRef(0),[tip,setTip]=useState(null),[hint,setHint]=useState(true);
   const base=()=>{const b=box.current.getBoundingClientRect(),a=(b.width||1)/(b.height||1);return a>=VW/VH?[VW,VW/a]:[VH*a,VH]};
   const apply=(cx,cy,k)=>{if(!box.current)return;const[bw,bh]=base();k=Math.max(1,Math.min(6,k));const w=bw/k,h=bh/k,x=Math.max(0,Math.min(VW-w,cx-w/2)),y=Math.max(0,Math.min(VH-h,cy-h/2));
     V.current={x,y,k,w,h};box.current.style.touchAction=k>1.001?'none':'pan-y';const s=box.current.querySelector('svg');if(s)s.setAttribute('viewBox',`${F(x)} ${F(y)} ${F(w)} ${F(h)}`)};
   const center=()=>{const v=V.current;return[v.x+v.w/2,v.y+v.h/2]};
-  const fly=(cx,cy,k)=>{cancelAnimationFrame(An.current);const[ax,ay]=center(),k0=V.current.k,t0=performance.now();
+  const fly=(cx,cy,k)=>{cancelAnimationFrame(An.current);if(RM){apply(cx,cy,k);return}const[ax,ay]=center(),k0=V.current.k,t0=performance.now();
     const step=t=>{const p=Math.min(1,(t-t0)/650),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;apply(ax+(cx-ax)*e,ay+(cy-ay)*e,k0*Math.pow(k/k0,e));if(p<1)An.current=requestAnimationFrame(step)};An.current=requestAnimationFrame(step)};
   const zoomAt=(px,py,f)=>{const b=box.current.getBoundingClientRect(),v=V.current,sx=v.x+(px-b.left)/b.width*v.w,sy=v.y+(py-b.top)/b.height*v.h,k=Math.max(1,Math.min(6,v.k*f)),r=v.k/k,[cx,cy]=center();apply(sx-(sx-cx)*r,sy-(sy-cy)*r,k)};
   useEffect(()=>{const[cx,cy]=center();apply(cx,cy,V.current.k)},[svg]);
   useEffect(()=>{const el=box.current,wh=e=>{if(!(e.ctrlKey||e.metaKey))return;e.preventDefault();setHint(false);zoomAt(e.clientX,e.clientY,Math.exp(-e.deltaY*(e.ctrlKey?.01:.0018)))},rs=()=>{const[cx,cy]=center();apply(cx,cy,V.current.k)};
     el.addEventListener('wheel',wh,{passive:false});addEventListener('resize',rs);return()=>{el.removeEventListener('wheel',wh);removeEventListener('resize',rs);cancelAnimationFrame(An.current)}},[]);
+  /* the parent asks for a place through this ref */
+  go.current=([x,y,k],t)=>{const[bw,bh]=base();setHint(false);setTip(t);box.current.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'});fly(x,y,Math.min(bw,bh)/k)};
   const down=e=>{try{box.current.setPointerCapture(e.pointerId)}catch(_){}Pm.current.set(e.pointerId,{x:e.clientX,y:e.clientY});cancelAnimationFrame(An.current);setHint(false);
     if(Pm.current.size===1)G.current={x:e.clientX,y:e.clientY,moved:false};else if(G.current)G.current.moved=true};
   const move=e=>{const m=Pm.current,prev=m.get(e.pointerId);if(!prev)return;
@@ -437,7 +436,7 @@ function ValleyView({svg}){
         <button className="btn icon !bg-black/55" aria-label="Zoom out" onClick=${()=>zb(1/1.7)}><${I} n="Minus" s=${18}/></button>
         <button className="btn icon !bg-black/55" aria-label="Show the whole valley" onClick=${()=>{setTip(null);fly(VW/2,VH/2,1)}}><${I} n="Maximize" s=${16}/></button></div>
       ${hint&&html`<div className="pointer-events-none absolute left-2 right-14 sm:right-auto top-2 rounded-xl bg-black/55 px-3 py-1.5 text-xs text-white/90">${matchMedia('(pointer:coarse)').matches?'Pinch or double-tap to zoom, drag to look around, tap anything to see what it is':'Ctrl + scroll or double-click to zoom, drag to look around, click anything to see what it is'}</div>`}
-      ${tip&&html`<div className="absolute left-2 right-14 bottom-2 flex items-start gap-2 rounded-xl bg-black/70 border border-white/15 px-3 py-2 text-sm text-white"><span className="text-green-200 mt-0.5"><${I} n="Info" s=${15}/></span><span className="flex-1">${tip}</span><button className="text-white/60" aria-label="Hide" onClick=${()=>setTip(null)}><${I} n="X" s=${15}/></button></div>`}
+      ${tip&&html`<div className="absolute left-2 right-14 bottom-2 flex items-start gap-2 rounded-xl bg-black/70 border border-white/15 px-3 py-2 text-sm text-white"><span className="text-green-200 mt-0.5"><${I} n="Info" s=${15}/></span><span className="flex-1">${tip}</span><button className="text-white/70 grid place-items-center w-11 h-11 -my-3 -mr-3" aria-label="Hide" onClick=${()=>setTip(null)}><${I} n="X" s=${15}/></button></div>`}
     </div>
     <div className="flex gap-2 overflow-x-auto mt-3 pb-1">${PLACES.map(([n,ic,x,y,k])=>html`<button key=${n} className="btn sm shrink-0" onClick=${()=>{setTip(null);setHint(false);const[bw,bh]=base();fly(x,y,k?Math.min(bw,bh)/k:1)}}><${I} n=${ic} s=${14}/>${n}</button>`)}</div>
   </div>`}
@@ -453,21 +452,20 @@ function valley(past){
   const trees=items.filter(t=>t.kind!=='sapling').length,vals=[perfect,trees,streaks(protDone).best,trees,rd,ld,trees,best],need=[5,1,7,4,30,30,8,4];
   return{items,trees,sap:items.length-trees,perfect,homes,M:WILD.map(([id,n,u],i)=>({id,n,u,v:vals[i],t:need[i],on:vals[i]>=need[i]}))}}
 function ValleyModal({g,v,st,close}){
-  const svgBig=useMemo(()=>valleySvg(v,st,phase(),null),[v,st]);
-  useEffect(()=>{const k=e=>{if(e.key==='Escape')close()};addEventListener('keydown',k);return()=>removeEventListener('keydown',k)},[]);
+  const svgBig=useMemo(()=>valleySvg(v,st,phase(),null),[v,st]),dlg=useDialog(close),go=useRef(null);
   const R=[['TreePine','Full tree','Hit the gym quota and at least '+nf(S.defMin)+' kcal deficit in a week.'],['Flower','Blossom tree','A full-tree week where the deficit reaches '+nf(S.defMax)+' kcal.'],['Sprout','Sapling','Hit one of the two. It grows into a full tree after two more weeks that grow something, so a near miss is never wasted.'],
     ['Leaf','Wildflowers','Each daily task opens a flower in today\u2019s bed by the river. A perfect day (every daily task done) plants a patch of wildflowers in the meadow.'],['House','Village','A new house for every month you reach '+fmt(S.moneyM)+'. Half of it builds a small cottage.'],['Rabbit','Wildlife','Animals move in as you hit milestones. Nothing is ever taken away: a missed week just means nothing new grows.']];
   return ReactDOM.createPortal(html`<div className="fixed inset-0 z-40 grid place-items-center p-3 sm:p-4 bg-black/50" role="dialog" aria-modal="true" aria-label="Your valley" onClick=${e=>{if(e.target===e.currentTarget)close()}}>
-    <div className="glass w-full max-w-5xl max-h-[94vh] overflow-y-auto p-4 sm:p-6" style=${{background:'linear-gradient(145deg,rgba(40,70,85,.82),rgba(20,38,48,.9))'}}><div className="relative">
+    <div ref=${dlg} tabIndex="-1" className="sheet glass w-full max-w-5xl max-h-[94vh] overflow-y-auto p-4 sm:p-6" style=${{background:'linear-gradient(145deg,rgba(40,70,85,.82),rgba(20,38,48,.9))'}}><div className="relative">
       <div className="flex items-center gap-3 mb-4"><h2 className="flex-1 font-serif text-xl sm:text-2xl font-semibold text-white">Your valley</h2><button className="btn icon" aria-label="Close" onClick=${close}><${I} n="X" s=${18}/></button></div>
-      <${ValleyView} svg=${svgBig}/>
+      <${ValleyView} svg=${svgBig} go=${go}/>
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-4">${[['Trees',v.trees],['Saplings',v.sap],['Flower patches',Math.min(v.perfect,FLOWERS.length)],['Homes',2+v.homes.length]].map(([l,n])=>html`<div key=${l} className="rounded-2xl border border-white/15 bg-white/[.06] p-3"><div className="text-xs sub">${l}</div><div className="font-serif text-2xl font-semibold text-white num">${n}</div></div>`)}</div>
       <h3 className="font-serif text-lg font-semibold text-white mt-6 mb-3">How it grows</h3>
       <div className="grid sm:grid-cols-2 gap-2.5">${R.map(([ic,t,d])=>html`<div key=${t} className="flex gap-3 items-start rounded-2xl border border-white/10 bg-white/[.05] p-3"><span className="text-green-200 mt-0.5"><${I} n=${ic} s=${17}/></span><div><div className="text-sm font-semibold text-white">${t}</div><div className="text-xs sub mt-0.5">${d}</div></div></div>`)}</div>
       <h3 className="font-serif text-lg font-semibold text-white mt-6 mb-3">Wildlife</h3>
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">${v.M.map(m=>html`<div key=${m.id} className=${'rounded-2xl border p-3 '+(m.on?'border-green-300/50 bg-green-300/10':'border-white/10 bg-white/[.04]')}>
         <div className="flex items-center gap-1.5 text-sm font-semibold text-white">${m.on?html`<span className="text-green-200"><${I} n="Check" s=${14}/></span>`:null}${m.n}</div>
-        <div className="text-xs sub mt-0.5">${m.t} ${m.u}</div>${m.on?html`<div className="text-xs text-green-200 mt-2">Living in your valley${m.id==='fireflies'?' (out at dusk)':''}</div>`:html`<div className="mt-2"><${Track} v=${Math.min(m.v,m.t)} t=${m.t}/></div><div className="text-[11px] faint mt-1 num">${Math.min(m.v,m.t)} / ${m.t}</div>`}</div>`)}</div>
+        <div className="text-xs sub mt-0.5">${m.t} ${m.u}</div>${m.on?html`<div className="text-xs text-green-200 mt-2">Living in your valley${m.id==='fireflies'?' (out at dusk)':''}</div><button className="btn sm w-full mt-2" aria-label=${'Find: '+m.n} onClick=${()=>go.current(HOMES[m.id],m.n+', living in your valley')}><${I} n="Eye" s=${14}/>Find</button>`:html`<div className="mt-2"><${Track} v=${Math.min(m.v,m.t)} t=${m.t}/></div><div className="text-[11px] faint mt-1 num">${Math.min(m.v,m.t)} / ${m.t}</div>`}</div>`)}</div>
     </div></div></div>`,document.body)}
 function Forest({g}){
   const[big,setBig]=useState(false),v=g.valley,cur=g.ws[g.ws.length-1],st=cur?stage(cur):0,newest=v.items.length?v.items[v.items.length-1].w.st:null;
@@ -484,23 +482,15 @@ function Forest({g}){
   <//>`}
 /* ---------- profile card ---------- */
 const DEFAULT_PORTRAIT=`<svg viewBox="0 0 400 500" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="ps" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ec3ea"/><stop offset=".7" stop-color="#cfe6f4"/><stop offset="1" stop-color="#f3e7cf"/></linearGradient><radialGradient id="pc" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e2ebf5"/></radialGradient></defs><rect width="400" height="500" fill="url(#ps)"/><g opacity=".95"><circle cx="120" cy="130" r="50" fill="url(#pc)"/><circle cx="175" cy="105" r="62" fill="url(#pc)"/><circle cx="240" cy="128" r="48" fill="url(#pc)"/><ellipse cx="180" cy="160" rx="120" ry="30" fill="url(#pc)"/></g><path d="M0 360 C110 320 220 340 400 330 L400 500 L0 500Z" fill="#79b874"/><path d="M0 410 C140 380 260 400 400 392 L400 500 L0 500Z" fill="#4f9150"/><g transform="translate(205 400)"><path d="M-22 70 Q-26 20 -16 -8 L16 -8 Q26 20 22 70Z" fill="#f7f7f2"/><circle cx="0" cy="-30" r="24" fill="#e6b896"/><path d="M-27 -30 Q-30 -64 0 -64 Q32 -64 27 -26 Q42 -16 48 -6 Q22 -16 12 -26 Q-4 -14 -27 -30Z" fill="#2a2522"/><path d="M-16 -4 Q-46 10 -74 4" stroke="#c84b3c" stroke-width="7" fill="none" stroke-linecap="round"/></g></svg>`;
-function Profile({g,act,hero}){
+function Profile({act}){
   const[ed,setEd]=useState(null),[val,setVal]=useState(''),fileRef=useRef(null);
   const ph=typeof S.avatar==='string'&&/^data:image\/(jpeg|png|webp);base64,/.test(S.avatar)?S.avatar:'';
-  const td=peek(today()),w=g.ws[g.ws.length-1]||{gym:0};
   const pick=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const z=640,c=document.createElement('canvas'),r=Math.min(1,z/Math.max(im.width,im.height));c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);act('avatar',c.toDataURL('image/jpeg',.86))};im.onerror=()=>act('toast',{t:'That image could not be read'});im.src=u};
   const save=()=>{if(ed){act('profile',{[ed]:val.trim()||DEF[ed]});setEd(null)}};
   const edit=(f,cls)=>ed===f?html`<form onSubmit=${e=>{e.preventDefault();save()}}><input className="inp !min-h-[38px] !text-[15px]" autoFocus value=${val} maxLength="60" onInput=${e=>setVal(e.target.value)} onBlur=${save} aria-label=${'Edit '+(f==='title'?'motto':f)}/></form>`
     :html`<button className=${'edit group inline-flex items-center gap-2 text-left max-w-full min-h-[44px] rounded-lg '+cls} onClick=${()=>{setVal(S[f]||'');setEd(f)}} aria-label=${'Edit '+(f==='title'?'motto':f)}><span>${S[f]||DEF[f]}</span><span className="opacity-50 group-hover:opacity-100 shrink-0"><${I} n="Pencil" s=${13}/></span></button>`;
-  const pills=html`
-      <span className=${'pill'+(protDone(td)?' on':'')} title="Protein streak"><${I} n="Beef" s=${13}/>${g.ps.cur} day${g.ps.cur===1?'':'s'}</span>
-      <span className=${'pill'+(readDone(td)?' on':'')} title="Reading streak"><${I} n="BookOpen" s=${13}/>${g.rs.cur} day${g.rs.cur===1?'':'s'}</span>
-      <span className=${'pill'+(langDone(td)?' on':'')} title="Language streak"><${I} n="Languages" s=${13}/>${g.ls.cur} day${g.ls.cur===1?'':'s'}</span>
-      <span className=${'pill'+(w.gym>=S.gymWk?' on':'')} title="Gym sessions this week"><${I} n="Dumbbell" s=${13}/><span className="flex gap-1 items-center">${Array.from({length:S.gymWk},(_,i)=>html`<i key=${i} className=${'dot'+(i<w.gym?' on':'')}></i>`)}</span></span>
-      <span className=${'pill'+(g.defWeeks?' on':'')} title="Weeks on the deficit target"><${I} n="Flame" s=${13}/>${g.defWeeks} wk</span>
-    `;
   const hr=new Date().getHours(),greet=hr<5?'Good night':hr<12?'Good morning':hr<18?'Good afternoon':'Good evening';
-  if(hero)return html`<div className="flex items-end gap-3 sm:gap-5 min-w-0">
+  return html`<div className="flex items-end gap-3 sm:gap-5 min-w-0">
     <div className="relative shrink-0 w-[78px] sm:w-[112px] aspect-[4/5] rounded-2xl overflow-hidden border border-white/20 pframe shadow-xl">
       ${ph?html`<img src=${ph} alt="Your character" className="absolute inset-0 w-full h-full object-cover"/>`:html`<img src="img/portrait.jpg" alt="Your character" className="absolute inset-0 w-full h-full object-cover"/>`}
       <button className="edit absolute inset-0" onClick=${()=>fileRef.current.click()} aria-label=${ph?'Change character image':'Upload character image'}><span className="absolute bottom-1.5 right-1.5 grid place-items-center w-8 h-8 rounded-xl bg-black/50 border border-white/30 text-white"><${I} n="Upload" s=${13}/></span></button>
@@ -511,20 +501,7 @@ function Profile({g,act,hero}){
       <div className="-my-1.5">${edit('name','font-extrabold text-[clamp(22px,4vw,32px)] leading-[1.05] text-white tracking-tight')}</div>
       <div className="-my-2">${edit('title','text-xs sm:text-sm text-white/80 italic')}</div>
       ${ph&&html`<button className="edit text-[11px] text-white/70 underline underline-offset-2 inline-flex items-center min-h-[44px] -mb-3" onClick=${()=>act('avatar',null)}>Use the default picture</button>`}
-    </div></div></div>`;
-  return html`<section className="glass p-4 sm:p-5" aria-label="Profile">
-    <div className="relative grid grid-cols-[minmax(0,120px)_minmax(0,1fr)] lg:grid-cols-1 gap-4 items-center">
-      <div className="relative rounded-2xl overflow-hidden border border-white/20 aspect-[4/5] w-full pframe">
-        ${ph?html`<img src=${ph} alt="Your character" className="absolute inset-0 w-full h-full object-cover"/>`:html`<img src="img/portrait.jpg" alt="Your character" className="absolute inset-0 w-full h-full object-cover"/>`}
-        <button className="btn sm absolute bottom-2 right-2 !bg-black/35 backdrop-blur !border-white/30 !min-h-[34px] !px-2.5" onClick=${()=>fileRef.current.click()} aria-label=${ph?'Change character image':'Upload character image'}><${I} n="Upload" s=${14}/><span className="hidden lg:inline">${ph?'Change':'Upload image'}</span></button>
-        <input ref=${fileRef} type="file" accept="image/*" className="hidden" onChange=${pick}/>
-        <span className="pvert hidden lg:block" aria-hidden="true">ASCENSION</span>
-      </div>
-      <div>${edit('name','font-serif text-2xl font-semibold text-white')}
-        <div className="mt-1">${edit('title','text-sm sub italic')}</div>
-        ${ph&&html`<button className="text-xs faint underline underline-offset-2 mt-2" onClick=${()=>act('avatar',null)}>Use the default picture instead</button>`}</div>
-    </div>
-    <div className="relative flex flex-wrap items-center gap-2 mt-4 pt-4 border-t border-white/10">${pills}</div></section>`}
+    </div></div></div>`;}
 
 /* ---------- task card paintings (original) ---------- */
 const svgA=(id,body)=>`<svg viewBox="0 0 600 240" preserveAspectRatio="xMaxYMid slice" width="100%" height="100%" aria-hidden="true">${body}</svg>`;
@@ -587,9 +564,9 @@ function DayHeader({g,act}){
       <input ref=${bf} type="file" accept="image/*" className="hidden" onChange=${pickB}/>
       <span className="ml-auto flex gap-1.5">${own&&html`<button className="btn icon !bg-black/45" aria-label="Use the default banner" title="Use the default banner" onClick=${()=>act('banner',null)}><${I} n="RotateCcw" s=${16}/></button>`}<button className="btn icon !bg-black/45" aria-label="Change banner" title="Change banner" onClick=${()=>bf.current.click()}><${I} n="Image" s=${16}/></button></span>
     </div>
-    <div className="mt-5"><${Profile} g=${g} act=${act} hero=${true}/></div>
-    <div className="flex items-end justify-between gap-4 mt-5">
-      <div><div className="font-extrabold text-white leading-none tracking-tight" style=${{fontSize:'clamp(42px,9vw,58px)'}}>DAY ${dn}<span className="text-white/40 font-bold ml-2" style=${{fontSize:'.45em'}}>/ 7</span></div>
+    <div className="mt-5"><${Profile} act=${act}/></div>
+    <div className="flex flex-wrap items-end justify-between gap-4 mt-5">
+      <div><div className="font-extrabold text-white leading-none tracking-tight nowrap" style=${{fontSize:'clamp(42px,9vw,58px)'}}>DAY ${dn}<span className="text-white/40 font-bold ml-2" style=${{fontSize:'.45em'}}>/ 7</span></div>
         <div className="mt-2 text-[13px] sm:text-sm font-bold tracking-wide uppercase text-white/80">${parse(t).toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'})}</div></div>
       <div className="text-right rounded-xl bg-black/60 backdrop-blur-sm px-3 py-2"><div className="font-extrabold text-white uppercase tracking-wide">${pre?'Warm-up':'Week '+g.ws.length}</div><div className="text-[11px] font-extrabold uppercase tracking-wider acc mt-1 nowrap">Gym ${w.gym}/${S.gymWk} · ${nf(Math.max(0,w.def))} kcal</div></div>
     </div>
@@ -682,7 +659,7 @@ function Weekly({g}){
       <div className="relative h-4 text-[11px] faint mt-1 num"><span className="absolute left-0">0</span><span className="absolute -translate-x-1/2" style=${{left:mk+'%'}}>${nf(S.defMin)}</span><span className="absolute right-0">${nf(S.defMax)}</span></div>
       
       <ul className="mt-3 grid grid-cols-7 gap-1 text-center">${Array.from({length:7},(_,i)=>{const k=add(w.st,i);if(k>w.en)return null;const d=D[k]&&peek(k),has=d&&((d.meals||[]).length||(d.defs||[]).length),v=has?dayDef(d):null,fut=k>today();
-        return html`<li key=${k} className=${'rounded-xl border px-0.5 py-2 '+(k===today()?'border-white/40':'border-white/10')+' bg-white/[.05]'}><div className="text-[10px] faint">${parse(k).toLocaleDateString(undefined,{weekday:'narrow'})}</div><div className=${'text-[12px] font-semibold num '+(v==null||partDay(d)?'faint':v>=0?'text-green-200':'text-amber-200')}>${v==null?(fut?'':'–'):partDay(d)?'part':(v<0?'−':'')+(Math.abs(v)>=1000?(Math.abs(v)/1000).toFixed(1)+'k':nf(Math.abs(v)))}</div></li>`})}</ul>
+        return html`<li key=${k} className=${'rounded-xl border px-0.5 py-2 '+(k===today()?'border-white/40':'border-white/10')+' bg-white/[.05]'}><div className="text-[11px] faint">${parse(k).toLocaleDateString(undefined,{weekday:'narrow'})}</div><div className=${'text-[12px] font-semibold num '+(v==null||partDay(d)?'faint':v>=0?'text-green-200':'text-amber-200')}>${v==null?(fut?'':'–'):partDay(d)?'part':(v<0?'−':'')+(Math.abs(v)>=1000?(Math.abs(v)/1000).toFixed(1)+'k':nf(Math.abs(v)))}</div></li>`})}</ul>
       ${part&&html`<div className="text-xs faint mt-3">Days marked "part" are half logged and count once they reach ${nf(kLo())} kcal.</div>`}
     <//>`}
 function WeekFoot({g,act}){
@@ -766,7 +743,7 @@ function Achievements({g}){
       <div className="mt-5 rounded-2xl border border-white/10 bg-black/20 p-4">
         <div className="flex items-baseline justify-between gap-3 flex-wrap"><span className="text-[11px] font-extrabold uppercase tracking-wider acc">Weight milestones</span><span className="text-xs sub num">${cur?'Latest '+cur.toFixed(1)+' kg · ':''}3-weigh-in average ${best==null?'needs 3 weigh-ins':best.toFixed(1)+' kg'}</span></div>
         <div className="relative mt-5 mb-7 mx-2"><div className="h-2 rounded-full bg-white/10"></div><div className="absolute left-0 top-0 h-2 rounded-full" style=${{width:pct*100+'%',background:'linear-gradient(90deg,#f5a35c,#86efac)'}}></div>
-          ${ms.map(m=>{const x=Math.min(1,m.t/(start-goal));return html`<div key=${m.id} className="absolute -top-1.5 -translate-x-1/2 text-center" style=${{left:x*100+'%'}}><div className=${'w-5 h-5 rounded-full border-2 '+(m.on?'bg-green-300 border-green-200':'bg-[#1b242b] border-white/30')}></div><div className="text-[10px] faint mt-1 num nowrap">${(start-m.t).toFixed((start-m.t)%1?1:0)}</div></div>`})}</div>
+          ${ms.map(m=>{const x=Math.min(1,m.t/(start-goal));return html`<div key=${m.id} className="absolute -top-1.5 -translate-x-1/2 text-center" style=${{left:x*100+'%'}}><div className=${'w-5 h-5 rounded-full border-2 '+(m.on?'bg-green-300 border-green-200':'bg-[#1b242b] border-white/30')}></div><div className="text-[11px] faint mt-1 num nowrap">${(start-m.t).toFixed((start-m.t)%1?1:0)}</div></div>`})}</div>
         <div className="text-xs faint">Milestones use the average of three weigh-ins in a row, so one light morning doesn't count and one heavy one doesn't take anything away.</div>
       </div>
       ${s&&html`<div className="mt-5 grid grid-cols-[96px_minmax(0,1fr)] sm:grid-cols-[120px_minmax(0,1fr)] gap-4 items-center rounded-2xl border border-white/15 bg-white/[.06] p-3">
@@ -779,11 +756,12 @@ function Achievements({g}){
 
 /* ---------- history ---------- */
 function IncomeChart(){
+  useCharts();
   const by={};for(const k of keys()){const m=sum(peek(k).money,'amt');if(m)by[k.slice(0,7)]=(by[k.slice(0,7)]||0)+m}
   const cm=today().slice(0,7),ms=Object.keys(by).sort(),start=ms[0]&&ms[0]<cm?ms[0]:cm,out=[];let y=+start.slice(0,4),m=+start.slice(5,7);
   while(`${y}-${pad(m)}`<=cm){const k=`${y}-${pad(m)}`;out.push({k,label:new Date(y,m-1,1).toLocaleDateString(undefined,{month:'short'})+(m===1?' '+String(y).slice(2):''),v:Math.round(by[k]||0)});m++;if(m>12){m=1;y++}}
   const data=out.slice(-12);
-  if(!RC)return html`<div className="text-sm faint">The chart could not load.</div>`;
+  if(!RC)return html`<${ChartWait}/>`;
   const {ResponsiveContainer,BarChart,Bar,XAxis,YAxis,Tooltip,ReferenceLine,CartesianGrid,Cell}=RC;
   return html`<div style=${{width:'100%',height:260}}><${ResponsiveContainer} width="100%" height="100%"><${BarChart} data=${data} margin=${{top:18,right:8,left:0,bottom:0}}>
     <${CartesianGrid} vertical=${false} stroke="rgba(255,255,255,.1)"/>
@@ -809,7 +787,7 @@ function History({g}){
 
 /* ---------- weight ---------- */
 function WeightView({act}){
-  const t=today(),[kg,setKg]=useState(''),[dt,setDt]=useState(t),[range,setRange]=useState(90);
+  useCharts();const t=today(),[kg,setKg]=useState(''),[dt,setDt]=useState(t),[range,setRange]=useState(90);
   const all=keys().sort().filter(k=>D[k].weight>0).map(k=>({k,w:+D[k].weight}));
   const cur=all.length?all[all.length-1]:null,start=num(S.startW)||(all[0]&&all[0].w)||0,goal=num(S.goalW);
   const lost=cur?start-cur.w:0,toGo=cur?cur.w-goal:0,pct=cur&&start>goal?Math.max(0,Math.min(1,(start-cur.w)/(start-goal))):0;
@@ -821,6 +799,7 @@ function WeightView({act}){
   const f1=v=>v==null?'–':(Math.round(v*10)/10).toLocaleString(undefined,{minimumFractionDigits:1,maximumFractionDigits:1});
   const Stat=({l,v,s})=>html`<div className="rounded-2xl border border-white/10 bg-white/[.06] p-4"><div className="text-xs sub">${l}</div><div className="font-serif text-2xl font-semibold text-white num mt-1 nowrap">${v}</div>${s&&html`<div className="text-xs faint mt-0.5">${s}</div>`}</div>`;
   let chart=html`<div className="text-sm faint py-10 text-center">Log a few weigh-ins to see your trend.</div>`;
+  if(!RC&&data.length>=2)chart=html`<${ChartWait}/>`;
   if(RC&&data.length>=2){const {ResponsiveContainer,LineChart,Line,XAxis,YAxis,Tooltip,ReferenceLine,CartesianGrid}=RC;
     chart=html`<div style=${{width:'100%',height:280}}><${ResponsiveContainer} width="100%" height="100%"><${LineChart} data=${data} margin=${{top:16,right:12,left:0,bottom:0}}>
       <${CartesianGrid} vertical=${false} stroke="rgba(255,255,255,.1)"/>
@@ -857,23 +836,24 @@ function WeightView({act}){
 const TASKS=[['Nutrition',d=>protDone(d)&&defDone(d)],['Hydration',waterDone],['Movement',stepsDone],['Reading',readDone],['Language',langDone]];
 function firstDay(){return S.startDate}
 function score(k){if(k>today()||k<firstDay())return null;const d=peek(k);return TASKS.filter(x=>x[1](d)).length/TASKS.length}
+const amount=(n,d)=>n==='Nutrition'?nf(protG(d))+' g · '+nf(sum(d.meals,'kcal'))+' kcal':n==='Hydration'?Lit(waterML(d))+' of '+Lit(waterGoal()):n==='Movement'?nf(d.steps)+' of '+nf(stepGoal()):n==='Reading'?(sum(d.reads,'pages')||!d.checks.read?nf(sum(d.reads,'pages'))+' of '+S.pages+' pages':'Ticked'):sum(d.lang,'min')?nf(sum(d.lang,'min'))+' min':langDone(d)?'Ticked':'0 min';
 const hue=s=>Math.round(s*125);
 function CalendarModal({close,edit}){
   const t=today(),[m,setM]=useState(t.slice(0,7)),[sel,setSel]=useState(t);
-  useEffect(()=>{const k=e=>{if(e.key==='Escape')close()};addEventListener('keydown',k);return()=>removeEventListener('keydown',k)},[]);
+  const dlg=useDialog(close);
   const y=+m.slice(0,4),mo=+m.slice(5,7),first=`${m}-01`,dim=new Date(y,mo,0).getDate(),lead=(parse(first).getDay()+6)%7;
   const cells=[...Array(lead).fill(null),...Array.from({length:dim},(_,i)=>`${m}-${pad(i+1)}`)];
   const shift=n=>{const d=new Date(y,mo-1+n,1);setM(d.getFullYear()+'-'+pad(d.getMonth()+1))};
   const sc=cells.filter(Boolean).map(score).filter(v=>v!=null),perfect=sc.filter(v=>v===1).length,avg=sc.length?sc.reduce((a,b)=>a+b,0)/sc.length:null;
   const dn=[...Array(7)].map((_,i)=>new Date(2024,0,1+i).toLocaleDateString(undefined,{weekday:'narrow'}));
   const sd=peek(sel),ss=score(sel);
-  return html`<div className="fixed inset-0 z-40 grid place-items-center p-3 sm:p-4 bg-black/40" role="dialog" aria-modal="true" aria-label="Calendar" onClick=${e=>{if(e.target===e.currentTarget)close()}}>
-    <div className="glass w-full max-w-md max-h-[92vh] overflow-y-auto p-5 sm:p-6" style=${{background:'linear-gradient(145deg,rgba(40,70,85,.78),rgba(20,38,48,.85))'}}><div className="relative">
+  return ReactDOM.createPortal(html`<div className="fixed inset-0 z-40 grid place-items-center p-3 sm:p-4 bg-black/40" role="dialog" aria-modal="true" aria-label="Calendar" onClick=${e=>{if(e.target===e.currentTarget)close()}}>
+    <div ref=${dlg} tabIndex="-1" className="sheet glass w-full max-w-md max-h-[92vh] overflow-y-auto p-5 sm:p-6" style=${{background:'linear-gradient(145deg,rgba(40,70,85,.78),rgba(20,38,48,.85))'}}><div className="relative">
       <div className="flex items-center gap-2 mb-4"><button className="btn icon" aria-label="Previous month" onClick=${()=>shift(-1)}><${I} n="ChevronLeft" s=${18}/></button>
-        <h2 className="flex-1 text-center font-serif text-xl font-semibold text-white">${new Date(y,mo-1,1).toLocaleDateString(undefined,{month:'long',year:'numeric'})}</h2>
+        <h2 className="flex-1 text-center font-serif text-xl font-semibold text-white">${new Date(y,mo-1,1).toLocaleDateString(undefined,{month:innerWidth<380?'short':'long',year:'numeric'})}</h2>
         <button className="btn icon" aria-label="Next month" disabled=${m>=t.slice(0,7)} onClick=${()=>shift(1)}><${I} n="ChevronRight" s=${18}/></button><button className="btn icon" aria-label="Close" onClick=${close}><${I} n="X" s=${18}/></button></div>
-      <div className="grid grid-cols-7 gap-1.5 text-center text-xs faint mb-1.5">${dn.map((d,i)=>html`<div key=${i}>${d}</div>`)}</div>
-      <div className="grid grid-cols-7 gap-1.5">${cells.map((k,i)=>{if(!k)return html`<div key=${'e'+i}></div>`;const v=score(k),h=v==null?null:hue(v),isSel=k===sel,isT=k===t;
+      <div className="grid grid-cols-7 gap-1 sm:gap-1.5 text-center text-xs faint mb-1.5">${dn.map((d,i)=>html`<div key=${i}>${d}</div>`)}</div>
+      <div className="grid grid-cols-7 gap-1 sm:gap-1.5">${cells.map((k,i)=>{if(!k)return html`<div key=${'e'+i}></div>`;const v=score(k),h=v==null?null:hue(v),isSel=k===sel,isT=k===t;
         return html`<button key=${k} onClick=${()=>setSel(k)} aria-label=${parse(k).toLocaleDateString(undefined,{day:'numeric',month:'long'})+(v==null?'':', '+Math.round(v*TASKS.length)+' of '+TASKS.length+' done')} aria-pressed=${isSel}
           className="relative aspect-square rounded-xl text-sm font-semibold num grid place-items-center transition"
           style=${{background:v==null?'rgba(255,255,255,.04)':`hsla(${h},70%,55%,${.28+v*.3})`,border:'1px solid '+(isSel?'#fff':v==null?'rgba(255,255,255,.08)':`hsla(${h},80%,70%,.6)`),color:v==null?'rgba(226,232,240,.4)':'#fff',boxShadow:isSel?'0 0 0 2px rgba(255,255,255,.35)':v===1?`0 0 14px -4px hsl(${h},80%,60%)`:'none'}}>
@@ -884,43 +864,52 @@ function CalendarModal({close,edit}){
       <div className="rounded-2xl border border-white/10 bg-white/[.06] p-4 mt-4">
         <div className="flex items-center justify-between"><div className="font-semibold text-white">${parse(sel).toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'})}</div>${ss!=null&&html`<span className="text-xs sub">${Math.round(ss*TASKS.length)} of ${TASKS.length}</span>`}</div>
         ${ss==null?html`<div className="text-sm faint mt-2">${sel>t?'This day has not happened yet.':'Before you started tracking.'}</div>`:html`<ul className="grid gap-1.5 mt-3 text-sm">
-          ${TASKS.map(x=>{const ok=x[1](sd);return html`<li key=${x[0]} className="flex items-center gap-2"><span className=${ok?'text-green-300':'text-red-300/80'}><${I} n=${ok?'Check':'X'} s=${16}/></span><span className=${ok?'text-white':'sub'}>${x[0]==='Read pages'?'Read '+S.pages+' pages':x[0]==='Nutrition'?S.protein+' g protein, '+nf(kLo())+'–'+nf(kHi())+' kcal':x[0]==='Water'?Lit(waterGoal())+' water':x[0]==='Steps'?nf(stepGoal())+' steps':x[0]}${x[0]==='Water'&&waterML(sd)?html`<span className="ml-auto faint num">${Lit(waterML(sd))}</span>`:''}${x[0]==='Steps'&&sd.steps?html`<span className="ml-auto faint num">${nf(sd.steps)}</span>`:''}</span>${x[0]==='Nutrition'&&(protG(sd)||sum(sd.meals,'kcal'))?html`<span className="ml-auto faint num">${nf(protG(sd))} g · ${nf(sum(sd.meals,'kcal'))} kcal</span>`:''}${x[0]==='Calories in range'&&ok?html`<span className="ml-auto faint num">${nf(dayDef(sd))} kcal</span>`:x[0]==='Read pages'&&sum(sd.reads,'pages')?html`<span className="ml-auto faint num">${nf(sum(sd.reads,'pages'))} pages</span>`:''}</li>`})}
+          ${TASKS.map(x=>{const ok=x[1](sd);return html`<li key=${x[0]} className="flex items-center gap-2"><span className=${ok?'text-green-300':'text-red-300'}><${I} n=${ok?'Check':'X'} s=${16}/></span><span className=${ok?'text-white':'sub'}>${x[0]}<span className="sr-only">${ok?', done':', not done'}</span></span><span className="ml-auto faint num text-right">${amount(x[0],sd)}</span></li>`})}
           <li className="flex items-center gap-2 pt-1.5 mt-1 border-t border-white/10"><span className="text-sky-200"><${I} n="Dumbbell" s=${16}/></span><span className="sub">Gym</span><span className="ml-auto text-white">${gymCount(sd)?gymCount(sd)+' session'+(gymCount(sd)>1?'s':''):'Rest day'}</span></li>
           ${sd.weight>0&&html`<li className="flex items-center gap-2"><span className="text-sky-200"><${I} n="Scale" s=${16}/></span><span className="sub">Weight</span><span className="ml-auto text-white num">${sd.weight} kg</span></li>`}
           ${sum(sd.money,'amt')?html`<li className="flex items-center gap-2"><span className="text-sky-200"><${I} n="Wallet" s=${16}/></span><span className="sub">Income</span><span className="ml-auto text-white num">${fmt(sum(sd.money,'amt'))}</span></li>`:''}
         </ul>
         <button className="btn pri w-full mt-4" onClick=${()=>edit(sel)}><${I} n="Pencil" s=${15}/>${sel===t?'Log for today':'Add or fix logs for this day'}</button>`}</div>
-    </div></div></div>`}
+    </div></div></div>`,document.body)}
 /* ---------- settings ---------- */
+/* days that hold something the user logged */
+const logged=o=>Object.keys(o).filter(k=>{const d=o[k];return d.weight>0||+d.steps>0||Object.keys(d.checks||{}).length>0||['meals','prot','water','reads','lang','workouts','money','defs'].some(l=>(d[l]||[]).length)}).sort();
 function SettingsModal({close,act}){
-  const F=[['startDate','Plan start date (YYYY-MM-DD)'],['protein','Protein g a day (minimum)'],['kcalMin','Calories a day from'],['kcalMax','Calories a day to'],['water','Water litres a day'],['steps','Steps a day'],['startW','Start weight kg'],['goalW','Goal weight kg'],['pages','Pages a day'],['gymWk','Gym sessions a week'],['defMin','Weekly deficit from (kcal)'],['defMax','Weekly deficit to (kcal)'],['moneyM','Monthly income goal'],['cur','Currency code']];
-  const[v,setV]=useState(()=>Object.fromEntries(F.map(f=>[f[0],String(S[f[0]]??'')]))),[msg,setMsg]=useState(''),[dl,setDl]=useState(null),fr=useRef(null);
-  useEffect(()=>{let ok=true;(async()=>{try{const x=window.claude&&claude.use?await claude.use('downloads'):null;if(ok)setDl(x)}catch(e){}})();const k=e=>{if(e.key==='Escape')close()};addEventListener('keydown',k);return()=>{ok=false;removeEventListener('keydown',k)}},[]);
-  const exp=async()=>setMsg(await exportBackup(dl));
-  const imp=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!j||typeof j!=='object'||!j.D||typeof j.D!=='object')throw 0;const fit=act('restore',j);setMsg('Backup restored: '+Object.keys(j.D).length+' days.'+(fit?'':' Some pictures did not fit on this phone.'))}catch(er){setMsg('That file is not an Ascension backup.')}};r.readAsText(f)};
-  return html`<div className="fixed inset-0 z-40 grid place-items-center p-4 bg-black/40" role="dialog" aria-modal="true" aria-label="Settings" onClick=${e=>{if(e.target===e.currentTarget)close()}}>
-    <div className="glass w-full max-w-lg max-h-[90vh] overflow-y-auto p-6" style=${{background:'linear-gradient(145deg,rgba(40,70,85,.75),rgba(20,38,48,.8))'}}><div className="relative">
+  const F=[['startDate','Plan start date'],['protein','Protein g a day (minimum)'],['kcalMin','Calories a day from'],['kcalMax','Calories a day to'],['maint','Calories you burn a day'],['water','Water litres a day'],['steps','Steps a day'],['startW','Start weight kg'],['goalW','Goal weight kg'],['pages','Pages a day'],['gymWk','Gym sessions a week'],['defMin','Weekly deficit from (kcal)'],['defMax','Weekly deficit to (kcal)'],['moneyM','Monthly income goal'],['cur','Currency code']];
+  const goals=()=>Object.fromEntries(F.map(f=>[f[0],String(S[f[0]]??'')]));
+  const[v,setV]=useState(goals),[msg,setMsg]=useState(''),[pend,setPend]=useState(null),[dl,setDl]=useState(null),fr=useRef(null),dlg=useDialog(close);
+  useEffect(()=>{let ok=true;(async()=>{try{const x=window.claude&&claude.use?await claude.use('downloads'):null;if(ok)setDl(x)}catch(e){}})();return()=>{ok=false}},[]);
+  const exp=async()=>setMsg(await exportBackup(dl)),here=logged(D),inB=pend?logged(pend.D):[];
+  const doImp=()=>{const fit=act('restore',pend);setPend(null);setV(goals());setMsg('Backup restored: '+inB.length+' days.'+(fit?'':' Some pictures did not fit on this phone.'))};
+  const imp=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const r=new FileReader();r.onload=()=>{setMsg('');setPend(null);try{const j=JSON.parse(r.result);if(!j||typeof j!=='object'||!j.D||typeof j.D!=='object')throw 0;j.D=Object.fromEntries(Object.entries(j.D).filter(([k,d])=>/^\d{4}-\d\d-\d\d$/.test(k)&&d&&typeof d==='object').map(([k,d])=>[k,{...d,date:k}]));if(logged(j.D).length)setPend(j);else throw 0}catch(er){setMsg('That file is not an Ascension backup.')}};r.readAsText(f)};
+  return ReactDOM.createPortal(html`<div className="fixed inset-0 z-40 grid place-items-center p-4 bg-black/40" role="dialog" aria-modal="true" aria-label="Settings" onClick=${e=>{if(e.target===e.currentTarget)close()}}>
+    <div ref=${dlg} tabIndex="-1" className="sheet glass w-full max-w-lg max-h-[90vh] overflow-y-auto p-6" style=${{background:'linear-gradient(145deg,rgba(40,70,85,.75),rgba(20,38,48,.8))'}}><div className="relative">
       <div className="flex items-center mb-5"><h2 className="font-serif text-xl font-semibold text-white">Settings</h2><button className="btn icon ml-auto" aria-label="Close" onClick=${close}><${I} n="X" s=${18}/></button></div>
-      <form className="grid grid-cols-2 gap-3" onSubmit=${e=>{e.preventDefault();act('settings',v);setMsg('Goals saved.')}}>
-        ${F.map(f=>html`<label key=${f[0]}><span className="lbl">${f[1]}</span><input className="inp" inputMode=${f[0]==='cur'||f[0]==='startDate'?'text':/W$/.test(f[0])||f[0]==='water'?'decimal':'numeric'} value=${v[f[0]]} onInput=${e=>setV(o=>({...o,[f[0]]:e.target.value}))}/></label>`)}
+      <form className="grid grid-cols-2 gap-3 items-end" onSubmit=${e=>{e.preventDefault();act('settings',v);setMsg('Goals saved.')}}>
+        ${F.map(f=>html`<label key=${f[0]}><span className="lbl">${f[1]}</span><input className="inp" type=${f[0]==='startDate'?'date':'text'} inputMode=${f[0]==='cur'||f[0]==='startDate'?'text':/W$/.test(f[0])||f[0]==='water'?'decimal':'numeric'} value=${v[f[0]]} onInput=${e=>setV(o=>({...o,[f[0]]:e.target.value}))}/></label>`)}
         <button className="btn pri col-span-2">Save goals</button></form>
       <div className="h-px bg-white/15 my-6"></div>
       <h3 className="font-semibold text-white mb-1">Save data</h3><p className="text-sm sub mb-3">A backup holds every log, your goals, your character image and your banner.${window.claude?'':BK.at?' Last backup: '+new Date(BK.at).toLocaleDateString(undefined,{day:'numeric',month:'long'})+'.':' You have not made one on this device yet.'}</p>
       <div className="grid sm:grid-cols-2 gap-2"><button className="btn" onClick=${exp}><${I} n=${dl?'Download':'Copy'} s=${16}/>Export backup (JSON)</button><button className="btn" onClick=${()=>fr.current.click()}><${I} n="FileUp" s=${16}/>Import backup (JSON)</button></div>
       <input ref=${fr} type="file" accept="application/json,.json" className="hidden" onChange=${imp}/>
+      ${pend&&html`<div className="rounded-2xl border border-amber-200/50 bg-amber-200/10 p-4 mt-3" role="alert"><div className="font-bold text-white">Replace what is on this device?</div><p className="text-sm mt-1">The backup has ${inB.length} logged day${inB.length===1?'':'s'}, the last one ${short(inB[inB.length-1])}. ${here.length?'It replaces the '+here.length+' here, the last one '+short(here[here.length-1])+'.':'There are no logs here yet.'}</p><div className="flex flex-wrap gap-2 mt-3"><button className="btn sm pri" onClick=${doImp}>Replace with backup</button><button className="btn sm" onClick=${()=>setPend(null)}>Keep what is here</button></div></div>`}
       ${msg&&html`<p className="text-sm text-white mt-3" role="status">${msg}</p>`}
       <p className="text-xs faint mt-5">Sync: ${syncMsg}</p>
-    </div></div></div>`}
+    </div></div></div>`,document.body)}
 
 /* ---------- app ---------- */
 const NOFIT='That picture does not fit in this phone\u2019s storage';
 function App(){
-  const[,setV]=useState(0),[tab,setTab]=useState('dash'),[toasts,setToasts]=useState([]),[open,setOpen]=useState(false),[cal,setCal]=useState(false),[ed,setEd]=useState(null),prev=useRef(null);
+  const[rev,setV]=useState(0),[tab,setTab]=useState('dash'),[toasts,setToasts]=useState([]),[open,setOpen]=useState(false),[cal,setCal]=useState(false),[ed,setEd]=useState(null),prev=useRef(null);
   const dk=ed&&ed<today()?ed:today(),past=dk!==today();
   bump=()=>setV(x=>x+1);
-  const toast=(t,sub='',k='info')=>{const id=rid();setToasts(a=>[...a.slice(-3),{id,t,sub,k}]);setTimeout(()=>setToasts(a=>a.filter(x=>x.id!==id)),3600)};
+  const drop=id=>setToasts(a=>a.filter(x=>x.id!==id));
+  /* go = [button label, what it does]; those stay longer so there is time to tap */
+  const toast=(t,sub='',k='info',go=null,ms=go?8000:3600)=>{const id=rid();setToasts(a=>[...a.slice(-3),{id,t,sub,k,go}]);if(ms)setTimeout(()=>drop(id),ms)};
+  const undo=(t,fn,sub='')=>toast(t,sub,'info',['Undo',()=>{window.__quiet=true;fn()}]);
   if(ensureWeeks()){saveLocal();pushS()}
-  const g=stats();
+  /* only worked out again when the data or the day changes, not for every message on screen */
+  const g=useMemo(stats,[rev,today()]);
   useEffect(()=>{const p=prev.current,w=g.ws[g.ws.length-1],td=peek(today()),now={ach:g.ach.filter(a=>a.on).map(a=>a.id),water:waterDone(td),steps:stepsDone(td),prot:protDone(td),read:readDone(td),lang:langDone(td),gym:!!(w&&w.gymHit),def:!!(w&&w.defHit),wk:w&&w.st,trees:g.trees+g.saplings};
     if(p&&!window.__quiet){{const nu=now.ach.filter(x=>!(p.ach||[]).includes(x));if(p.ach&&nu.length){const a=g.ach.find(x=>x.id===nu[0]);toast('Achievement unlocked',a.n+(nu.length>1?' and '+(nu.length-1)+' more':''),'ok')}}if(now.water&&!p.water)toast('Water goal hit',Lit(waterML(td))+' today','ok');if(now.steps&&!p.steps)toast('Step goal hit',nf(td.steps)+' steps','ok');if(now.read&&!p.read)toast('Reading done','Streak: '+g.rs.cur+' day'+(g.rs.cur===1?'':'s'),'ok');if(now.prot&&!p.prot)toast('Protein goal hit',nf(protG(td))+' g today','ok');if(now.lang&&!p.lang)toast('Language study done','Streak: '+g.ls.cur+' day'+(g.ls.cur===1?'':'s'),'ok');
       if(now.wk===p.wk&&now.gym&&!p.gym)toast('Gym week complete','Your seedling grew','ok');if(now.wk===p.wk&&now.def&&!p.def)toast('Deficit target reached','Your seedling grew','ok');if(now.trees>p.trees)toast('A new tree was planted','Your forest is growing','tree')}
@@ -930,44 +919,50 @@ function App(){
   const act=(a,p)=>{const t=dk;
     if(a==='check')commit(t,d=>{if(p.on)d.checks[p.id]=true;else delete d.checks[p.id]}),!p.on&&((p.id==='read'&&readDone(peek(t)))||(p.id==='lang'&&langDone(peek(t))))&&toast('Still done from what you logged','Remove an entry on the card to change it');
     else if(a==='push')commit(t,d=>{d[p.list].push(p.v)});
-    else if(a==='del')commit(p.k,d=>{d[p.list].splice(p.i,1)});
-    else if(a==='newDay')commit(t,d=>{d.checks={};d.reads=[];d.lang=[];d.water=[];d.steps=0});
+    else if(a==='del'){const x=peek(p.k)[p.list][p.i];if(!x)return;commit(p.k,d=>{d[p.list].splice(p.i,1)});undo('Entry removed',()=>commit(p.k,d=>{d[p.list].splice(p.i,0,x)}))}
+    else if(a==='newDay'){const{checks,reads,lang,water,steps}=peek(t),old={checks,reads,lang,water,steps};commit(t,d=>{d.checks={};d.reads=[];d.lang=[];d.water=[];d.steps=0});undo('Today cleared',()=>commit(t,d=>{for(const f of['reads','lang','water'])d[f]=[...old[f],...d[f]];d.checks={...old.checks,...d.checks};d.steps=d.steps||old.steps}),'Meals, protein and gym were kept')}
     else if(a==='set')commit(t,d=>{d[p.f]=p.v});
     else if(a==='gym'){if(p>0){commit(t,d=>{d.workouts.push({type:'Gym',min:0,note:''})});toast('Gym session logged')}
-      else{const w=[...g.ws].reverse().find(x=>x.st<=t)||g.ws[0];for(let k=t;k>=w.st;k=add(k,-1)){if(!D[k])continue;const d=peek(k);if(gymCount(d)){let idx=-1;d.workouts.forEach((x,i)=>{if(!CARDIO.includes(x.type))idx=i});commit(k,dd=>{dd.workouts.splice(idx,1)});break}}}}
+      else{const w=[...g.ws].reverse().find(x=>x.st<=t)||g.ws[0];for(let k=t;k>=w.st;k=add(k,-1)){if(!D[k])continue;const d=peek(k);if(gymCount(d)){let idx=-1;d.workouts.forEach((x,i)=>{if(!CARDIO.includes(x.type))idx=i});const x=d.workouts[idx];commit(k,dd=>{dd.workouts.splice(idx,1)});undo('Gym session removed',()=>commit(k,dd=>{dd.workouts.splice(idx,0,x)}),k===today()?'':'From '+short(k));break}}}}
     else if(a==='def'){commit(t,d=>{d.defs.push({kcal:p})});toast('Deficit logged',nf(p)+' kcal added to this week')}
     else if(a==='income'){commit(p.k,d=>{d.money.push(p.v)});toast('Income added',fmt(p.v.amt))}
-    else if(a==='newWeek'){const last=S.weeks[S.weeks.length-1];if(last===today()){toast('A new week already began today');return}S.weeks=[...S.weeks,today()];commitS();toast('New week started','Last week is saved in History')}
-    else if(a==='weight'){commit(p.k,d=>{d.weight=p.v});if(p.v)toast('Weight logged',p.v+' kg on '+short(p.k))}
+    else if(a==='newWeek'){const last=S.weeks[S.weeks.length-1];if(last===today()){toast('A new week already began today');return}const old=S.weeks;S.weeks=[...old,today()];commitS();undo('New week started',()=>{S.weeks=old;commitS()},'Last week is saved in History')}
+    else if(a==='weight'){const old=peek(p.k).weight;commit(p.k,d=>{d.weight=p.v});const back=()=>commit(p.k,d=>{d.weight=old});if(!p.v)undo('Weigh-in removed',back,old+' kg on '+short(p.k));else if(old>0&&old!==p.v)undo('Weight changed',back,p.v+' kg on '+short(p.k)+', was '+old);else toast('Weight logged',p.v+' kg on '+short(p.k))}
     else if(a==='banner'){const ok=setBanner(p);if(SAVEERR)saveLocal();bump();toast(ok?(p?'Banner updated':'Default banner restored'):NOFIT,ok?'':'Your old picture is still there')}
     else if(a==='avatar'){const old=S.avatar;if(p)S.avatar=p;else delete S.avatar;commitS();if(p&&SAVEERR&&!db){if(old)S.avatar=old;else delete S.avatar;commitS();toast(NOFIT,'Your old picture is still there')}}
     else if(a==='profile'){Object.assign(S,p);commitS()}
     else if(a==='toast')toast(p.t);
     else if(a==='settings'){for(const k in p){const x=String(p[k]).trim();S[k]=k==='cur'?(/^[A-Za-z]{3}$/.test(x)?x.toUpperCase():S.cur):k==='startDate'?(/^\d{4}-\d\d-\d\d$/.test(x)?x:S.startDate):(num(x)>0?num(x):DEF[k])}if(S.weeks[0]!==S.startDate)S.weeks=[];ensureWeeks();S.gymWk=Math.max(1,Math.min(14,Math.round(S.gymWk)));if(S.defMax<S.defMin)S.defMax=S.defMin;if(S.kcalMax<S.kcalMin)S.kcalMax=S.kcalMin;commitS()}
     else if(a==='art'){if(!setArt(p.id,p.img))toast(NOFIT,'Your old picture is still there');if(SAVEERR)saveLocal();bump()}
-    else if(a==='restore'){window.__quiet=true;let fit=true;S={...DEF,v:0,...p.S};migrate();D=p.D;const n=Date.now();for(const k in D){D[k].u=n;pushDay(k)}ensureWeeks();commitS();/* logs first, then pictures, so pictures can never crowd out the logs */if('head' in p)fit=setBanner(p.head)&&fit;if(p.art&&typeof p.art==='object')for(const id in p.art)fit=setArt(id,p.art[id])&&fit;setBK({at:Date.now()});bump();return fit}};
+    else if(a==='restore'){KEEP=BROKEN=false;window.__quiet=true;let fit=true;S={...DEF,v:0,...p.S};migrate();D=p.D;const n=Date.now();for(const k in D){D[k].u=n;pushDay(k)}ensureWeeks();commitS();/* logs first, then pictures, so pictures can never crowd out the logs */if('head' in p)fit=setBanner(p.head)&&fit;if(p.art&&typeof p.art==='object')for(const id in p.art)fit=setArt(id,p.art[id])&&fit;setBK({at:Date.now()});bump();return fit}};
   useEffect(()=>{initDb();if(!window.claude&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})},[]);
   /* roll over to the new day while the app stays open, and when the phone wakes it up */
   useEffect(()=>{let t=today();const f=()=>{if(today()!==t){t=today();setEd(null);bump()}},i=setInterval(f,10000);document.addEventListener('visibilitychange',f);addEventListener('pageshow',f);addEventListener('focus',f);return()=>{clearInterval(i);document.removeEventListener('visibilitychange',f);removeEventListener('pageshow',f);removeEventListener('focus',f)}},[]);
-  const goTab=x=>{setEd(null);setTab(x)},editDay=k=>{setCal(false);setTab('dash');setEd(k<today()?k:null);scrollTo(0,0)},backup=async()=>{toast(await exportBackup(null));bump()};
-  return html`<div className="max-w-[1240px] mx-auto px-3 sm:px-6 py-3 sm:py-6 grid gap-5">
-    <${Banner} g=${g} tab=${tab} setTab=${goTab} open=${()=>setOpen(true)} openCal=${()=>setCal(true)} act=${act}/>
-    ${SAVEERR&&!db&&html`<div className="alert" role="alert"><div className="font-bold text-white">Your latest logs are not saved</div><p className="text-sm mt-1">This phone's storage for the app is full. Keep the app open, export a backup, then remove a picture you added to a card, the banner or your profile.</p><div className="flex flex-wrap gap-2 mt-3"><button className="btn sm pri" onClick=${backup}>Export backup</button><button className="btn sm" onClick=${()=>{toast(saveLocal()?'Saved':'Still not enough space');bump()}}>Try saving again</button></div></div>`}
-    <div className="grid gap-5 lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)] items-start">
-      <div className="grid gap-5 order-2 lg:order-1"><${Forest} g=${g}/></div>
+  /* another open tab saved: take its data instead of overwriting it later */
+  useEffect(()=>{const f=e=>{if(db||e.key!==LS||!e.newValue)return;try{const j=JSON.parse(e.newValue);S={...DEF,v:0,...j.S};D=j.D||{};migrate();window.__quiet=true;bump()}catch(_){}};addEventListener('storage',f);return()=>removeEventListener('storage',f)},[]);
+  useEffect(()=>{onUpdate=()=>toast('A new version is ready','Your logs stay as they are','ok',['Reload',()=>location.reload()],0);return()=>{onUpdate=null}},[]);
+  const goTab=x=>{setEd(null);setTab(x);scrollTo(0,0)},editDay=k=>{setCal(false);setTab('dash');setEd(k<today()?k:null);scrollTo(0,0)},backup=async()=>{toast(await exportBackup(null));bump()};
+  return html`<div className="page max-w-[1240px] mx-auto px-3 sm:px-6 py-3 sm:py-6 grid gap-5">
+    <${TopBar} tab=${tab} setTab=${goTab} open=${()=>setOpen(true)} openCal=${()=>setCal(true)}/>
+    ${BROKEN&&html`<div className="alert" role="alert"><div className="font-bold text-white">Your saved logs could not be read</div><p className="text-sm mt-1">${KEEP?'They are left untouched, and new logs are not saved until you restore a backup.':'The app kept a copy and started empty.'} Restore your last backup from Settings.</p></div>`}
+    ${SAVEERR&&!KEEP&&!db&&html`<div className="alert" role="alert"><div className="font-bold text-white">Your latest logs are not saved</div><p className="text-sm mt-1">This phone's storage for the app is full. Keep the app open, export a backup, then remove a picture you added to a card, the banner or your profile.</p><div className="flex flex-wrap gap-2 mt-3"><button className="btn sm pri" onClick=${backup}>Export backup</button><button className="btn sm" onClick=${()=>{toast(saveLocal()?'Saved':'Still not enough space');bump()}}>Try saving again</button></div></div>`}
+    <main className="grid gap-5 lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)] items-start">
+      <div className=${'gap-5 order-2 lg:order-1 lg:grid '+(tab==='dash'?'grid':'hidden')}><${Forest} g=${g}/></div>
       <div className="order-1 lg:order-2 min-w-0">${tab==='dash'?html`<div className="grid gap-5">
         ${past?html`<section className="note flex items-center gap-3 flex-wrap" aria-label="Editing a past day"><div className="flex-1 min-w-[180px]"><div className="text-lg font-extrabold text-white">${parse(dk).toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'})}</div><div className="text-sm sub">You are logging for this past day.</div></div><button className="btn pri" onClick=${()=>setEd(null)}>Back to today</button></section>`
-          :html`${backupDue()&&html`<section className="note" aria-label="Backup reminder"><div className="font-bold text-white">Back up your logs</div><p className="text-sm sub mt-1">They live only on this device. ${BK.at?'Your last backup was '+new Date(BK.at).toLocaleDateString(undefined,{day:'numeric',month:'long'})+'.':'You have not made a backup here yet.'}</p><div className="flex gap-2 mt-3"><button className="btn sm pri" onClick=${backup}>Export backup</button><button className="btn sm" onClick=${()=>{setBK({snooze:Date.now()+2*864e5});bump()}}>Remind me in 2 days</button></div></section>`}<${DayHeader} g=${g} act=${act}/><${Weekly} g=${g}/>`}
+          :html`${backupDue()&&html`<section className="note" aria-label="Backup reminder"><div className="font-bold text-white">Back up your logs</div><p className="text-sm sub mt-1">They live only on this device. ${BK.at?'Your last backup was '+new Date(BK.at).toLocaleDateString(undefined,{day:'numeric',month:'long'})+'.':'You have not made a backup here yet.'}</p><div className="flex flex-wrap gap-2 mt-3"><button className="btn sm pri" onClick=${backup}>Export backup</button><button className="btn sm" onClick=${()=>{setBK({snooze:Date.now()+2*864e5});bump()}}>Remind me in 2 days</button></div></section>`}<${DayHeader} g=${g} act=${act}/><${Weekly} g=${g}/>`}
         <${Quests} key=${dk} k=${dk} g=${g} act=${act}/>
         ${!past&&html`<${WeekFoot} g=${g} act=${act}/>${incomeOn()&&html`<${Income} act=${act}/>`}`}</div>`:tab==='weight'?html`<${WeightView} key=${today()} act=${act}/>`:tab==='ach'?html`<${Achievements} g=${g}/>`:html`<${History} g=${g}/>`}</div>
-    </div>
+    </main>
+    <${TabBar} tab=${tab} setTab=${goTab}/>
     ${open&&html`<${SettingsModal} close=${()=>setOpen(false)} act=${act}/>`}
     ${cal&&html`<${CalendarModal} close=${()=>setCal(false)} edit=${editDay}/>`}
-    <div className="fixed z-50 right-4 bottom-4 left-4 sm:left-auto flex flex-col items-end gap-2 pointer-events-none" aria-live="polite">
-      ${toasts.map(x=>html`<div key=${x.id} className="toast glass px-4 py-3 w-full sm:w-80 flex items-center gap-3" style=${{background:'linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.07))',borderColor:x.k==='info'?'rgba(255,255,255,.25)':'rgba(134,239,172,.6)'}}>
+    ${ReactDOM.createPortal(html`<div className="toasts fixed z-50 right-4 left-4 sm:left-auto flex flex-col items-end gap-2 pointer-events-none" aria-live="polite">
+      ${toasts.map(x=>html`<div key=${x.id} className="toast glass px-4 py-3 w-full sm:w-80 flex items-center gap-3" style=${{background:'rgba(28,48,60,.94)',borderColor:x.k==='info'?'rgba(255,255,255,.25)':'rgba(134,239,172,.6)'}}>
         <span className="relative text-green-200"><${I} n=${x.k==='tree'?'TreePine':x.k==='ok'?'Check':'Leaf'} s=${18}/></span>
-        <div className="relative"><div className="text-sm font-bold text-white">${x.t}</div>${x.sub&&html`<div className="text-xs sub">${x.sub}</div>`}</div></div>`)}
-    </div>
+        <div className="relative flex-1"><div className="text-sm font-bold text-white">${x.t}</div>${x.sub&&html`<div className="text-xs sub">${x.sub}</div>`}</div>
+        ${x.go&&html`<button className="btn sm pri pointer-events-auto shrink-0" onClick=${()=>{drop(x.id);x.go[1]()}}>${x.go[0]}</button>`}</div>`)}
+    </div>`,document.body)}
   </div>`}
 
 async function initDb(){
@@ -986,8 +981,14 @@ async function initDb(){
     saveLocal();syncMsg='Synced to your account';window.__quiet=true;bump()
   }catch(e){off()}}
 
-ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
-if(!window.claude&&'serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+/* a broken screen must still let the user save their logs */
+class Guard extends React.Component{constructor(p){super(p);this.state={bad:false,msg:''}}static getDerivedStateFromError(){return{bad:true}}
+  render(){if(!this.state.bad)return this.props.children;return html`<main className="p-7 max-w-md mx-auto"><h1 className="text-xl font-bold text-white">Something went wrong on this screen</h1><p className="sub mt-2">Your logs are still on this device. Save a backup, then reload.</p><div className="flex flex-wrap gap-2 mt-4"><button className="btn pri" onClick=${async()=>this.setState({msg:await exportBackup(null)})}>Export backup</button><button className="btn" onClick=${()=>location.reload()}>Reload</button></div><p className="text-sm mt-3" role="status">${this.state.msg}</p></main>`}}
+let onUpdate=null;
+ReactDOM.createRoot(document.getElementById('root')).render(html`<${Guard}><${App}/><//>`);
+if(!window.claude&&'serviceWorker' in navigator&&location.protocol==='https:'){const sw=navigator.serviceWorker;let had=!!sw.controller;
+  sw.addEventListener('controllerchange',()=>{if(had&&onUpdate)onUpdate();had=true});
+  sw.register('sw.js').then(reg=>{let at=Date.now();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-at>36e5){at=Date.now();reg.update().catch(()=>{})}})}).catch(()=>{})}
 }}
 </script>
 </body></html>
