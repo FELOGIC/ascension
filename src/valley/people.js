@@ -1,6 +1,11 @@
 /* Characters: the two that come with the valley, and the ones the person adds (3D file or picture). */
 'use strict';
 const {GLTFLoader,SkeletonUtils,VRMLoaderPlugin,VRMUtils}=LIB3D;
+// fine strands on animals; the people keep their clean anime look
+function furry(o){o.geometry.computeBoundingBox();const b=o.geometry.boundingBox,k=(1/Math.max(b.max.x-b.min.x,b.max.y-b.min.y,b.max.z-b.min.z)).toFixed(5);
+  o.material.onBeforeCompile=s=>{s.vertexShader='varying vec3 vF;\n'+s.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>\nvF=position*${k};`);
+    s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vF;'+NOISE_GL).replace('#include <color_fragment>',`#include <color_fragment>
+     {vec2 q=vec2(vF.x*1.3+vF.y,vF.z+vF.y*.35);q+=vn(q*9.)*.03;float near=smoothstep(26.,5.,1./gl_FragCoord.w),f=vn(q*vec2(150.,42.))*.6+vn(q*vec2(310.,80.)+7.)*.4;diffuseColor.rgb*=1.+((f-.5)*.62+(vn(q*13.)-.5)*.22)*near;}`)};o.material.customProgramCacheKey=()=>'fur'+k}
 /* ---------- saved on this device only ---------- */
 const store={mem:new Map(),db:null,
   async open(){try{this.db=await new Promise((ok,no)=>{const r=indexedDB.open('ascension-valley',1);r.onupgradeneeded=()=>r.result.createObjectStore('chars',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);setTimeout(()=>no(new Error('slow')),4000)})}catch(e){this.db=null}},
@@ -16,7 +21,7 @@ function parseGLB(buf){const l=new GLTFLoader();
   l.register(p=>{p.textureLoader=new THREE.TextureLoader(p.options.manager);return{name:'plain_images'}}); // image tags work where fetch() of a blob is not allowed
   l.register(p=>new VRMLoaderPlugin(p));return new Promise((ok,no)=>l.parse(buf,'',ok,no))}
 const models={};const getModel=n=>models[n]||(models[n]=fetch('models/'+n+'.json').then(r=>{if(!r.ok)throw new Error(n+' '+r.status);return r.json()}).then(j=>parseGLB(fromB64(j[0].b64))).then(g=>{
-  g.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.frustumCulled=false;o.material=new THREE.MeshBasicMaterial({vertexColors:true,side:o.material.side,color:HOURS[hour].tint});TINT.push(o.material)}});return g}).catch(e=>{delete models[n];throw e}));
+  g.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.frustumCulled=false;o.material=new THREE.MeshBasicMaterial({vertexColors:true,side:o.material.side,color:HOURS[hour].tint});if(n!=='hero'&&n!=='girl')furry(o);TINT.push(o.material)}});return g}).catch(e=>{delete models[n];throw e}));
 const shrink=(t,max)=>{const i=t&&t.image;if(!i||!i.width||Math.max(i.width,i.height)<=max)return;const k=max/Math.max(i.width,i.height),c=document.createElement('canvas');c.width=Math.max(1,i.width*k|0);c.height=Math.max(1,i.height*k|0);c.getContext('2d').drawImage(i,0,0,c.width,c.height);t.image=c;t.needsUpdate=true};
 
 /* ---------- a walk for models that bring no animation of their own ---------- */

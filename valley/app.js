@@ -9,7 +9,7 @@ const P=prefs.get();let state=null,view=P.view||'year',jumpAsked=0;
 const rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)),PRESET={start:{items:[],patches:0,homes:[],wild:{},bed:2,bedOf:5,week:1},months:{items:rep(12,i=>i%5===4?'sapling':i%4===2?'blossom':'tree'),patches:34,homes:['hut','house','house'],wild:{butterflies:1,rabbit:1,birds:1,fox:1,deer:1,heron:1},bed:3,bedOf:5,week:2},
   year:{items:rep(46,i=>i%3===1?'blossom':'tree'),patches:100,homes:rep(9,i=>i%4===1?'hut':'house'),wild:{butterflies:1,rabbit:1,birds:1,fox:1,owl:1,heron:1,deer:1,fireflies:1},bed:5,bedOf:5,week:4}};
 const grownNow=()=>view==='mine'&&state||PRESET[view]||PRESET.year;
-let toastT;const toast=(s,ms=3800)=>{const t=$('#toast');t.textContent=s;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),ms)};
+let toastT;const toast=(s,ms=3800)=>{const t=$('#toast');t.textContent=s;t.style.top=$('.bar').getBoundingClientRect().bottom+12+'px';t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),ms)};
 
 /* ---------- inside the Ascension app: it sends what has grown, and closes this page ---------- */
 const inApp=parent!==window,tell=m=>{if(inApp)parent.postMessage(m,location.origin==='null'?'*':location.origin)};
@@ -144,15 +144,16 @@ function size(){const w=innerWidth,h=innerHeight;renderer.setPixelRatio(ratio);r
 let last=0,slow=0,quick=0,ticks=0,T=0;
 function step(dt){T+=dt;U.time.value=T;walk(dt);tickNpcs(dt);tickAnimals(dt,T);tickGrass(look.fly?look.fly.x:me.x,look.fly?look.fly.z:me.z);tickMist(T);tickButterflies(T);for(const m of MIST)if(m.userData.house)m.visible=m.userData.house.visible;moveCam(dt)}
 function frame(now){if(!window.__hold)requestAnimationFrame(frame);const raw=(now-last)/1000;last=now;if(raw<=0||raw>1)return;step(Math.min(raw,.06));renderer.render(scene,cam);
-  // a slower phone gets fewer pixels, then lighter shadows
-  if(++ticks>50){if(raw>1/33)slow++;else quick++;if(slow+quick>=70){if(slow>40){if(ratio>1.1){ratio=Math.max(1,ratio-.35);size()}else if(sun.shadow.mapSize.x>1024){sun.shadow.mapSize.set(1024,1024);sun.shadow.map?.dispose();sun.shadow.map=null}else if(grass.count===GN)grass.count=GN>>1}slow=quick=0}}}
+  // a slower phone gets fewer pixels, then plainer ground, lighter shadows and less grass
+  if(++ticks>50){if(raw>1/33)slow++;else quick++;if(slow+quick>=70){if(slow>40){if(ratio>1.1){ratio=Math.max(1,ratio-.35);size()}else if(!U.lite.value){U.lite.value=1;for(const t of Object.values(TEX))if(t.anisotropy>1){t.anisotropy=1;t.needsUpdate=true}}else if(sun.shadow.mapSize.x>1024){sun.shadow.mapSize.set(1024,1024);sun.shadow.map?.dispose();sun.shadow.map=null}else if(grass.count===GN)grass.count=GN>>1}slow=quick=0}}}
+for(const b of document.querySelectorAll('.reload'))b.onclick=()=>location.reload();
 const paintNow=()=>new Promise(r=>setTimeout(r,30));
 (async()=>{const say=s=>$('#load p').textContent=s;if(!renderer){say('This browser cannot show 3D. Try the newest Safari or Chrome.');return}
   try{renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.02;size();addEventListener('resize',size);
-  say('Raising the mountains…');await paintNow();buildWorld();await talk;setGrowth(grownNow());setHour(HOURS[P.hour]?P.hour:'dusk');mark();
+  $('#view').addEventListener('webglcontextlost',e=>{e.preventDefault();$('#lost').hidden=false});say('Unpacking the textures…');await loadTextures(k=>say('Unpacking the textures… '+Math.round(k*100)+'%'));say('Raising the mountains…');await paintNow();buildWorld();await talk;setGrowth(grownNow());setHour(HOURS[P.hour]?P.hour:'dusk');mark();
   say('Waking the villagers…');await paintNow();await store.open();const saved=(await store.all()).sort((a,b)=>a.id<b.id?-1:1);chars=[...BUILTIN.map(c=>({...c,...((P.builtin||{})[c.id]||{})})),...saved];
   goTo('start');try{await become(chars.some(c=>c.id===P.me)?P.me:'hero',true)}catch(e){console.warn(e);await become('hero',true)}
   tickGrass(me.x,me.z);moveCam(.016,true);window.__ready=true;last=performance.now();requestAnimationFrame(frame);$('#load').classList.add('done');setTimeout(()=>$('#load')?.remove(),900);
   if(!P.seen){toast(coarse?'Left thumb walks, right thumb jumps. Drag to look, pinch to get closer.':'Walk with W A S D or the arrows, Shift to run, Space to jump. Drag to look, scroll to get closer.',7000);prefs.set({seen:1})}
   addAnimals().then(()=>window.__animals=true)}
-  catch(e){console.error(e);say('The valley could not load. Check your connection and open it again.')}})();
+  catch(e){console.error(e);say('The valley could not load. Check your connection, then try again.');$('#again').hidden=false}})();

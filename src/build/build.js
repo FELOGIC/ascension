@@ -18,8 +18,8 @@ execFileSync(process.execPath,[path.join(here,'node_modules/tailwindcss/lib/cli.
 const vs=path.join(src,'valley'),vo=path.join(out,'valley'),vh=crypto.createHash('sha256');fs.mkdirSync(vo,{recursive:true});
 require('esbuild').buildSync({entryPoints:[path.join(here,'lib3d-entry.js')],bundle:true,format:'iife',globalName:'LIB3D',minify:true,legalComments:'inline',outfile:path.join(vo,'lib3d.js')});
 for(const f of fs.readdirSync(vs))fs.copyFileSync(path.join(vs,f),path.join(vo,f));
-const models=path.join(src,'..','valley','models');
-for(const f of [...fs.readdirSync(vs).sort(),'lib3d.js'])vh.update(fs.readFileSync(path.join(vo,f)));for(const f of fs.readdirSync(models).sort())vh.update(fs.readFileSync(path.join(models,f)));
+const kept=['models','tex'].map(d=>path.join(src,'..','valley',d));
+for(const f of [...fs.readdirSync(vs).sort(),'lib3d.js'])vh.update(fs.readFileSync(path.join(vo,f)));for(const d of kept)for(const f of fs.readdirSync(d).sort())vh.update(fs.readFileSync(path.join(d,f)));
 const sw=fs.readFileSync(path.join(src,'sw.js'),'utf8').replace('__VALLEY__',vh.digest('hex').slice(0,10)),hash=crypto.createHash('sha256').update(sw),root=path.join(src,'..');
 for(const f of ['index.html','app.css','vendor.js','charts.js'])hash.update(fs.readFileSync(path.join(out,f)));
 for(const f of ['manifest.webmanifest','icon-180.png','icon-192.png',...fs.readdirSync(path.join(root,'img')).sort().map(f=>'img/'+f)])hash.update(fs.readFileSync(path.join(root,f)));
