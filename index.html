@@ -20,7 +20,7 @@
    PICTURE: the hand-painted style banner of sky, cumulus clouds and hills with a small figure, and the forest that grows below
    COLOUR and TYPE: sky blues and meadow greens behind clear glass, white text, emerald for done; Fraunces titles, Manrope body
    LAYOUT: banner across the top; phone: stacked cards; desktop: profile and forest left, trackers right */
-/*ICONS:Utensils,Beef,Info,Scale,CalendarDays,ChevronLeft,ChevronRight,TrendingDown,Upload,Pencil,Check,BookOpen,Languages,Dumbbell,Flame,Wallet,Plus,Trash2,RotateCcw,CalendarPlus,Settings,X,Download,FileUp,Sprout,TreePine,Minus,LayoutDashboard,ChartColumn,Image,Copy,Trees,Leaf,Flower,House,Rabbit,Mountain,Droplet,Footprints,Zap,ChevronDown,ChevronUp,Trophy,Maximize,Waves*/
+/*ICONS:Utensils,Beef,Info,Scale,CalendarDays,ChevronLeft,ChevronRight,TrendingDown,Upload,Pencil,Check,BookOpen,Languages,Dumbbell,Flame,Wallet,Plus,Trash2,RotateCcw,CalendarPlus,Settings,X,Download,FileUp,Sprout,TreePine,Minus,LayoutDashboard,ChartColumn,Image,Copy,Trees,Leaf,Flower,House,Rabbit,Mountain,Droplet,Footprints,Zap,ChevronDown,ChevronUp,Trophy,Maximize,Waves,Sun*/
 :root{color-scheme:dark}
 *{min-width:0}
 html,body{background:#0e1a24;color:#eef4f8}
@@ -268,11 +268,12 @@ const riverX=y=>{const t=(y-525)/375;return 880-250*t+40*Math.sin(t*4.5)};
 const riverW=y=>3+(y-525)*.1;
 const leftBot=x=>600+(700-x)/740*60;
 const inMeadow=(x,y)=>x>860&&x<1250&&y>720;
+const BED=[905,742];
 const inVillage=(x,y)=>x>925&&x<1460&&y<695;
 const SPOTS=(()=>{const c=[];for(let i=1;c.length<170&&i<9000;i++){const x=30+rnd(i*3+1)*1530,y=600+rnd(i*3+2)*285;
   if(Math.abs(x-riverX(y))<riverW(y)+34||inVillage(x,y)||inMeadow(x,y)||y<leftBot(x)+14||(x>1420&&y<735))continue;const s=persp(y);
   if(c.some(p=>Math.hypot(p.x-x,(p.y-y)*1.8)<64*Math.max(s,p.s)))continue;c.push({x,y,s,o:Math.hypot(x-260,(y-690)*1.4)+rnd(i+7)*260,h:rnd(i+31)})}return c.sort((a,b)=>a.o-b.o)})();
-const FLOWERS=(()=>{const c=[];for(let i=1;c.length<90&&i<6000;i++){const x=40+rnd(i*5+3)*1520,y=660+rnd(i*5+4)*225;if(Math.abs(x-riverX(y))<riverW(y)+20||inVillage(x,y)||y<leftBot(x)+10)continue;
+const FLOWERS=(()=>{const c=[];for(let i=1;c.length<90&&i<6000;i++){const x=40+rnd(i*5+3)*1520,y=660+rnd(i*5+4)*225;if(Math.abs(x-riverX(y))<riverW(y)+20||inVillage(x,y)||y<leftBot(x)+10||Math.hypot(x-BED[0],(y-BED[1])*1.6)<70)continue;
   if(!inMeadow(x,y)&&rnd(i*7)>.3)continue;c.push({x,y,s:persp(y),h:rnd(i*11)})}return c.sort((a,b)=>(inMeadow(b.x,b.y)-inMeadow(a.x,a.y))||a.x-b.x)})();
 const HOUSES=[[1060,588],[1125,575],[1250,578],[1000,612],[1310,596],[1090,636],[1370,612],[1185,650],[1290,646],[965,646],[1405,650],[1235,612],[1150,612],[1030,668]];
 /* static scenery geometry, made once */
@@ -357,7 +358,13 @@ function valleySvg(v,st,ph,newest){
     `<ellipse cx="0" cy="4" rx="20" ry="5" fill="#6b4f36"/><rect x="-3" y="-30" width="6" height="34" fill="#5b4330"/><circle cx="0" cy="-42" r="17" fill="#6db35f"/><circle cx="-12" cy="-32" r="11" fill="#6db35f"/><circle cx="12" cy="-34" r="12" fill="#7cc46c"/>`,
     `<ellipse cx="0" cy="4" rx="22" ry="5" fill="#6b4f36"/><rect x="-4" y="-34" width="8" height="38" fill="#5b4330"/><circle cx="0" cy="-54" r="24" fill="#4c9a4f"/><circle cx="-18" cy="-38" r="15" fill="#4c9a4f"/><circle cx="18" cy="-40" r="16" fill="#5aa85a"/><circle cx="-6" cy="-64" r="10" fill="#fff" opacity=".16"/>`];
   const fc=['#ffffff','#ffd84d','#f59bb5','#c7a6f2','#ff9c6b'];
-  const flowers=FLOWERS.slice(0,v.perfect).map(f=>{const c=fc[Math.floor(f.h*5)];return `<g transform="translate(${F(f.x)} ${F(f.y)}) scale(${F(f.s*1.6)})" ${tip('Wildflowers from a perfect day')}><path d="M-4 0 L-4 -5 M0 0 L0 -7 M4 0 L4 -4" stroke="#3f7d3f" stroke-width="1.2"/><circle cx="-4" cy="-6" r="2.4" fill="${c}"/><circle cx="0" cy="-8" r="2.6" fill="${c}"/><circle cx="4" cy="-5" r="2.2" fill="${c}"/></g>`}).join('');
+  const td=peek(today()),tdone=TASKS.map(t=>!!t[1](td)),tn=tdone.filter(Boolean).length,tperf=tn===TASKS.length,newF=tperf?Math.min(v.perfect,FLOWERS.length)-1:-1;
+  const flowers=FLOWERS.slice(0,v.perfect).map((f,i)=>{const c=fc[Math.floor(f.h*5)];return `<g transform="translate(${F(f.x)} ${F(f.y)}) scale(${F(f.s*1.9)})" ${tip(i===newF?'Planted today for your perfect day':'Wildflowers from a perfect day')}><g class="${i===newF?'grow':''}">${i===newF?'<circle cx="0" cy="-5" r="11" fill="#fff6b0" opacity=".35" class="glow"/>':''}<path d="M-4 0 L-4 -5 M0 0 L0 -7 M4 0 L4 -4" stroke="#3f7d3f" stroke-width="1.2"/><circle cx="-4" cy="-6" r="2.4" fill="${c}"/><circle cx="0" cy="-8" r="2.6" fill="${c}"/><circle cx="4" cy="-5" r="2.2" fill="${c}"/></g></g>`}).join('');
+  const bed=(()=>{const s=persp(BED[1])*1.8,n=TASKS.length;return `<g transform="translate(${BED[0]} ${BED[1]}) scale(${F(s)})" ${tip(tperf?'Perfect day! Today\u2019s bed is in full bloom and a new flower patch was planted in the meadow.':'Today\u2019s flower bed: '+tn+' of '+n+' daily tasks done. Each task opens a flower; finish all '+n+' to plant a new patch in the meadow.')}>
+    <ellipse cx="2" cy="3" rx="36" ry="8" fill="#000" opacity=".18"/><ellipse cx="0" cy="0" rx="34" ry="8" fill="#7a5638"/><ellipse cx="0" cy="-1" rx="30" ry="6" fill="#5b3f28"/>
+    ${tdone.map((d,i)=>{const x=-24+i*12,y=(i%2?-1:1)*1.5,c=fc[i%fc.length];return d?`<g transform="translate(${x} ${y})"><path d="M0 0 V-14" stroke="#3f7d3f" stroke-width="1.6"/><path d="M0 -7 q-5 -2 -6 -6 q5 1 6 4" fill="#5aa35a"/><g class="${tperf?'':'grow'}">${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-19" rx="3" ry="4.6" fill="${c}" transform="rotate(${a} 0 -15)"/>`).join('')}<circle cx="0" cy="-15" r="2.4" fill="#ffd84d"/></g></g>`
+      :`<g transform="translate(${x} ${y})"><path d="M0 0 V-9" stroke="#4f8a45" stroke-width="1.6"/><ellipse cx="0" cy="-11" rx="2.4" ry="3.6" fill="#6fae5c"/></g>`}).join('')}
+    ${tperf?[[-30,-26],[28,-30],[0,-38],[-14,-34],[16,-22]].map(([x,y],i)=>`<g transform="translate(${x} ${y})"><g class="glow" style="animation-delay:${-i*.5}s"><path d="M0 -4 L1 -1 L4 0 L1 1 L0 4 L-1 1 L-4 0 L-1 -1Z" fill="#fff6b0"/></g></g>`).join(''):''}</g>`})();
   const nextSpot=SPOTS[v.items.length%SPOTS.length];
   const all=[...v.items.map((t,i)=>({y:SPOTS[i%SPOTS.length].y,svg:treeSvg(t,SPOTS[i%SPOTS.length])})),{y:nextSpot.y,svg:`<g transform="translate(${F(nextSpot.x)} ${F(nextSpot.y)}) scale(${F(nextSpot.s*1.45)})" ${tip("This week's seedling. It grows as you hit the gym and deficit goals.")}>${seed[st]}</g>`}];
   /* wildlife */
@@ -389,23 +396,23 @@ function valleySvg(v,st,ph,newest){
     <path d="M-40 575 C300 600 520 570 800 578 C1100 588 1320 566 1640 576 L1640 940 L-40 940Z" fill="url(#vland)"/>
     ${edge}<g ${tip('The forest around your valley')}>${hills}${pines}</g>${tufts}${rocks}
     ${fields}${road}${river}${bridge}${fence}${chapel}${homes.map(houseSvg).join('')}${well}
-    ${flowers}${all.sort((a,b)=>a.y-b.y).map(o=>o.svg).join('')}${birds}
+    ${flowers}${bed}${all.sort((a,b)=>a.y-b.y).map(o=>o.svg).join('')}${birds}
     ${night?`<rect width="${VW}" height="${VH}" fill="#0a1630" opacity=".38"/>`:ph==='dusk'?`<rect width="${VW}" height="${VH}" fill="#4a2c5a" opacity=".14"/>`:''}
     ${lit?homes.map(glow).join(''):''}${flies}${grass}${leaves}<rect width="${VW}" height="${VH}" fill="url(#vvig)" pointer-events="none"/>
     ${v.items.length===0?`<text x="560" y="872" text-anchor="middle" fill="#f3fbef" font-size="26" font-family="Manrope" font-weight="700" style="paint-order:stroke" stroke="#2f5f36" stroke-width="5">Finish week one to plant your first tree</text>`:''}
   </svg>`}
-const PLACES=[['Whole valley','Mountain',800,450,0],['Village','House',1190,610,290],['Forest','TreePine',330,610,360],['Your trees','Sprout',420,760,460],['Meadow','Flower',1010,790,330],['Waterfall','Waves',880,470,250]];
+const PLACES=[['Whole valley','Mountain',800,450,0],['Village','House',1190,610,290],['Forest','TreePine',330,610,360],['Your trees','Sprout',420,760,460],['Today\u2019s bed','Sun',905,735,200],['Meadow','Flower',1010,790,330],['Waterfall','Waves',880,470,250]];
 function ValleyView({svg}){
   const box=useRef(null),V=useRef({x:0,y:0,k:1,w:VW,h:VH}),Pm=useRef(new Map()),G=useRef(null),An=useRef(0),Lt=useRef(0),[tip,setTip]=useState(null),[hint,setHint]=useState(true);
   const base=()=>{const b=box.current.getBoundingClientRect(),a=(b.width||1)/(b.height||1);return a>=VW/VH?[VW,VW/a]:[VH*a,VH]};
   const apply=(cx,cy,k)=>{if(!box.current)return;const[bw,bh]=base();k=Math.max(1,Math.min(6,k));const w=bw/k,h=bh/k,x=Math.max(0,Math.min(VW-w,cx-w/2)),y=Math.max(0,Math.min(VH-h,cy-h/2));
-    V.current={x,y,k,w,h};const s=box.current.querySelector('svg');if(s)s.setAttribute('viewBox',`${F(x)} ${F(y)} ${F(w)} ${F(h)}`)};
+    V.current={x,y,k,w,h};box.current.style.touchAction=k>1.001?'none':'pan-y';const s=box.current.querySelector('svg');if(s)s.setAttribute('viewBox',`${F(x)} ${F(y)} ${F(w)} ${F(h)}`)};
   const center=()=>{const v=V.current;return[v.x+v.w/2,v.y+v.h/2]};
   const fly=(cx,cy,k)=>{cancelAnimationFrame(An.current);const[ax,ay]=center(),k0=V.current.k,t0=performance.now();
     const step=t=>{const p=Math.min(1,(t-t0)/650),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;apply(ax+(cx-ax)*e,ay+(cy-ay)*e,k0*Math.pow(k/k0,e));if(p<1)An.current=requestAnimationFrame(step)};An.current=requestAnimationFrame(step)};
   const zoomAt=(px,py,f)=>{const b=box.current.getBoundingClientRect(),v=V.current,sx=v.x+(px-b.left)/b.width*v.w,sy=v.y+(py-b.top)/b.height*v.h,k=Math.max(1,Math.min(6,v.k*f)),r=v.k/k,[cx,cy]=center();apply(sx-(sx-cx)*r,sy-(sy-cy)*r,k)};
   useEffect(()=>{const[cx,cy]=center();apply(cx,cy,V.current.k)},[svg]);
-  useEffect(()=>{const el=box.current,wh=e=>{e.preventDefault();setHint(false);zoomAt(e.clientX,e.clientY,Math.exp(-e.deltaY*.0018))},rs=()=>{const[cx,cy]=center();apply(cx,cy,V.current.k)};
+  useEffect(()=>{const el=box.current,wh=e=>{if(!(e.ctrlKey||e.metaKey))return;e.preventDefault();setHint(false);zoomAt(e.clientX,e.clientY,Math.exp(-e.deltaY*(e.ctrlKey?.01:.0018)))},rs=()=>{const[cx,cy]=center();apply(cx,cy,V.current.k)};
     el.addEventListener('wheel',wh,{passive:false});addEventListener('resize',rs);return()=>{el.removeEventListener('wheel',wh);removeEventListener('resize',rs);cancelAnimationFrame(An.current)}},[]);
   const down=e=>{try{box.current.setPointerCapture(e.pointerId)}catch(_){}Pm.current.set(e.pointerId,{x:e.clientX,y:e.clientY});cancelAnimationFrame(An.current);setHint(false);
     if(Pm.current.size===1)G.current={x:e.clientX,y:e.clientY,moved:false};else if(G.current)G.current.moved=true};
@@ -419,13 +426,13 @@ function ValleyView({svg}){
     const el=document.elementFromPoint(e.clientX,e.clientY),t=el&&el.closest?el.closest('[data-tip]'):null;setTip(t?t.getAttribute('data-tip'):null)};
   const zb=f=>{const[cx,cy]=center();fly(cx,cy,Math.max(1,Math.min(6,V.current.k*f)))};
   return html`<div>
-    <div className="relative rounded-2xl overflow-hidden border border-white/15 bg-black h-[58vh] sm:h-auto sm:aspect-video">
-      <div ref=${box} className="absolute inset-0 select-none" style=${{touchAction:'none',cursor:'grab'}} onPointerDown=${down} onPointerMove=${move} onPointerUp=${up} onPointerCancel=${up} dangerouslySetInnerHTML=${{__html:svg}}></div>
+    <div className="relative rounded-2xl overflow-hidden border border-white/15 bg-black h-[48vh] sm:h-auto sm:aspect-video">
+      <div ref=${box} className="absolute inset-0 select-none" style=${{touchAction:'pan-y',cursor:'grab'}} onPointerDown=${down} onPointerMove=${move} onPointerUp=${up} onPointerCancel=${up} dangerouslySetInnerHTML=${{__html:svg}}></div>
       <div className="absolute right-2 top-2 flex flex-col gap-1.5">
         <button className="btn icon !bg-black/55" aria-label="Zoom in" onClick=${()=>zb(1.7)}><${I} n="Plus" s=${18}/></button>
         <button className="btn icon !bg-black/55" aria-label="Zoom out" onClick=${()=>zb(1/1.7)}><${I} n="Minus" s=${18}/></button>
         <button className="btn icon !bg-black/55" aria-label="Show the whole valley" onClick=${()=>{setTip(null);fly(VW/2,VH/2,1)}}><${I} n="Maximize" s=${16}/></button></div>
-      ${hint&&html`<div className="pointer-events-none absolute left-2 right-14 sm:right-auto top-2 rounded-xl bg-black/55 px-3 py-1.5 text-xs text-white/90">Pinch or scroll to zoom, drag to look around, tap anything to see what it is</div>`}
+      ${hint&&html`<div className="pointer-events-none absolute left-2 right-14 sm:right-auto top-2 rounded-xl bg-black/55 px-3 py-1.5 text-xs text-white/90">${matchMedia('(pointer:coarse)').matches?'Pinch or double-tap to zoom, drag to look around, tap anything to see what it is':'Ctrl + scroll or double-click to zoom, drag to look around, click anything to see what it is'}</div>`}
       ${tip&&html`<div className="absolute left-2 right-14 bottom-2 flex items-start gap-2 rounded-xl bg-black/70 border border-white/15 px-3 py-2 text-sm text-white"><span className="text-green-200 mt-0.5"><${I} n="Info" s=${15}/></span><span className="flex-1">${tip}</span><button className="text-white/60" aria-label="Hide" onClick=${()=>setTip(null)}><${I} n="X" s=${15}/></button></div>`}
     </div>
     <div className="flex gap-2 overflow-x-auto mt-3 pb-1">${PLACES.map(([n,ic,x,y,k])=>html`<button key=${n} className="btn sm shrink-0" onClick=${()=>{setTip(null);setHint(false);const[bw,bh]=base();fly(x,y,k?Math.min(bw,bh)/k:1)}}><${I} n=${ic} s=${14}/>${n}</button>`)}</div>
@@ -445,7 +452,7 @@ function ValleyModal({g,v,st,close}){
   const svgBig=useMemo(()=>valleySvg(v,st,phase(),null),[v,st]);
   useEffect(()=>{const k=e=>{if(e.key==='Escape')close()};addEventListener('keydown',k);return()=>removeEventListener('keydown',k)},[]);
   const R=[['TreePine','Full tree','Hit the gym quota and at least '+nf(S.defMin)+' kcal deficit in a week.'],['Flower','Blossom tree','A full-tree week where the deficit reaches '+nf(S.defMax)+' kcal.'],['Sprout','Sapling','Hit one of the two. It grows into a full tree after two more weeks that grow something, so a near miss is never wasted.'],
-    ['Leaf','Wildflowers','Every perfect day (every daily task done) adds a patch of flowers to the meadow.'],['House','Village','A new house for every month you reach '+fmt(S.moneyM)+'. Half of it builds a small cottage.'],['Rabbit','Wildlife','Animals move in as you hit milestones. Nothing is ever taken away: a missed week just means nothing new grows.']];
+    ['Leaf','Wildflowers','Each daily task opens a flower in today\u2019s bed by the river. A perfect day (every daily task done) plants a patch of wildflowers in the meadow.'],['House','Village','A new house for every month you reach '+fmt(S.moneyM)+'. Half of it builds a small cottage.'],['Rabbit','Wildlife','Animals move in as you hit milestones. Nothing is ever taken away: a missed week just means nothing new grows.']];
   return ReactDOM.createPortal(html`<div className="fixed inset-0 z-40 grid place-items-center p-3 sm:p-4 bg-black/50" role="dialog" aria-modal="true" aria-label="Your valley" onClick=${e=>{if(e.target===e.currentTarget)close()}}>
     <div className="glass w-full max-w-5xl max-h-[94vh] overflow-y-auto p-4 sm:p-6" style=${{background:'linear-gradient(145deg,rgba(40,70,85,.82),rgba(20,38,48,.9))'}}><div className="relative">
       <div className="flex items-center gap-3 mb-4"><h2 className="flex-1 font-serif text-xl sm:text-2xl font-semibold text-white">Your valley</h2><button className="btn icon" aria-label="Close" onClick=${close}><${I} n="X" s=${18}/></button></div>
@@ -464,6 +471,7 @@ function Forest({g}){
   const lbl=['A seed, waiting','A sprout','A young sapling','Almost a tree','Ready to plant'][st],nx=v.M.filter(m=>!m.on).sort((a,b)=>(b.v/b.t)-(a.v/a.t))[0];
   return html`<${Card} title="Your valley" icon="Trees" right=${html`<span className="pill"><${I} n="TreePine" s=${13}/>${v.trees}<span className="faint">·</span><${I} n="Sprout" s=${13}/>${v.sap}</span>`}>
     <button className="block w-full rounded-2xl overflow-hidden border border-white/15 p-0" style=${{aspectRatio:'16/9'}} aria-label="Open your valley" onClick=${()=>setBig(true)} dangerouslySetInnerHTML=${{__html:mini}}></button>
+    ${(()=>{const td=peek(today()),n=TASKS.filter(t=>t[1](td)).length,T=TASKS.length,ok=n===T;return html`<div className=${'flex items-center gap-3 mt-4 rounded-2xl border p-3 '+(ok?'border-amber-200/40 bg-amber-200/10':'border-white/10 bg-white/[.04]')}><span className=${ok?'text-amber-200':'text-pink-200'}><${I} n="Flower" s=${18}/></span><div className="flex-1 min-w-0"><div className="text-sm font-semibold text-white">${ok?'Perfect day! A new flower patch bloomed':'Today: '+n+' of '+T+' flowers open'}</div><div className="text-xs sub">${ok?'Find it glowing in the meadow, next to today\u2019s flower bed.':'Each daily task opens a flower in today\u2019s bed. All '+T+' plant a patch in the meadow.'}</div><div className="mt-2"><${Track} v=${n} t=${T} ok=${ok}/></div></div></div>`})()}
     <div className="flex items-center gap-3 mt-4"><span className="text-green-200"><${I} n="Sprout" s=${18}/></span><div className="flex-1"><div className="text-sm font-semibold text-white">This week: ${lbl}</div><div className="text-xs sub">Gym quota and deficit target plant a tree. One of them plants a sapling.</div></div></div>
     <div className="mt-3"><${Track} v=${st} t=${4} ok=${st>=4}/></div>
     ${nx&&html`<div className="text-xs sub mt-3 flex items-center gap-1.5"><${I} n="Rabbit" s=${14}/>Next to move in: <b className="text-white font-semibold">${nx.n}</b> at ${nx.t} ${nx.u} (${Math.min(nx.v,nx.t)}/${nx.t})</div>`}
