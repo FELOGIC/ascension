@@ -447,6 +447,20 @@ function valley(past){
   let run=0,best=0;for(const w of past){run=w.tree===2?run+1:0;best=Math.max(best,run)}
   const trees=items.filter(t=>t.kind!=='sapling').length,vals=[perfect,trees,streaks(protDone).best,trees,rd,ld,trees,best],need=[5,1,7,4,30,30,8,4];
   return{items,trees,sap:items.length-trees,perfect,homes,M:WILD.map(([id,n,u],i)=>({id,n,u,v:vals[i],t:need[i],on:vals[i]>=need[i]}))}}
+/* the walkable 3D valley: its own page (valley/), loaded only when opened, and told what has grown */
+function Valley3D({v,st,close}){
+  const ref=useRef(null),box=useRef(null),fn=useRef(close);fn.current=close;
+  useEffect(()=>{const back=document.activeElement,old=document.body.style.overflow;document.body.style.overflow='hidden';
+    const on=e=>{const w=ref.current&&ref.current.contentWindow;if(!w||e.source!==w||!e.data)return;
+      if(e.data.type==='valley-close')fn.current();
+      if(e.data.type==='valley-ready'){const c=getComputedStyle(box.current),td=peek(today()),px=k=>parseFloat(c['padding'+k])||0;
+        w.postMessage({type:'valley-state',insets:{top:px('Top'),right:px('Right'),bottom:px('Bottom'),left:px('Left')},
+          state:{items:v.items.map(t=>t.kind),patches:v.perfect,homes:v.homes,wild:Object.fromEntries(v.M.filter(m=>m.on).map(m=>[m.id,true])),bed:TASKS.filter(t=>t[1](td)).length,bedOf:TASKS.length,week:st}},location.origin==='null'?'*':location.origin);ref.current.focus()}};
+    const esc=e=>{if(e.key==='Escape'){e.stopImmediatePropagation();fn.current()}};
+    addEventListener('message',on);addEventListener('keydown',esc,true);return()=>{removeEventListener('message',on);removeEventListener('keydown',esc,true);document.body.style.overflow=old;if(back&&back.focus)back.focus()}},[]);
+  return ReactDOM.createPortal(html`<div className="fixed inset-0" role="dialog" aria-modal="true" aria-label="Your valley in 3D" style=${{zIndex:70,background:'#2c3a4c'}}>
+    <div ref=${box} aria-hidden="true" style=${{position:'absolute',visibility:'hidden',padding:'env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)'}}></div>
+    <iframe ref=${ref} src="valley/index.html" title="Your valley in 3D" style=${{position:'absolute',inset:0,width:'100%',height:'100%',border:0}}></iframe></div>`,document.body)}
 function ValleyModal({g,v,st,close}){
   const svgBig=useMemo(()=>valleySvg(v,st,phase(),null),[v,st]),dlg=useDialog(close),go=useRef(null);
   const R=[['TreePine','Full tree','Hit the gym quota and at least '+nf(S.defMin)+' kcal deficit in a week.'],['Flower','Blossom tree','A full-tree week where the deficit reaches '+nf(S.defMax)+' kcal.'],['Sprout','Sapling','Hit one of the two. It grows into a full tree after two more weeks that grow something, so a near miss is never wasted.'],
@@ -464,7 +478,7 @@ function ValleyModal({g,v,st,close}){
         <div className="text-xs sub mt-0.5">${m.t} ${m.u}</div>${m.on?html`<div className="text-xs text-green-200 mt-2">Living in your valley${m.id==='fireflies'?' (out at dusk)':''}</div><button className="btn sm w-full mt-2" aria-label=${'Find: '+m.n} onClick=${()=>go.current(HOMES[m.id],m.n+', living in your valley')}><${I} n="Eye" s=${14}/>Find</button>`:html`<div className="mt-2"><${Track} v=${Math.min(m.v,m.t)} t=${m.t}/></div><div className="text-[11px] faint mt-1 num">${Math.min(m.v,m.t)} / ${m.t}</div>`}</div>`)}</div>
     </div></div></div>`,document.body)}
 function Forest({g}){
-  const[big,setBig]=useState(false),v=g.valley,cur=g.ws[g.ws.length-1],st=cur?stage(cur):0,newest=v.items.length?v.items[v.items.length-1].w.st:null;
+  const[big,setBig]=useState(false),[walk,setWalk]=useState(false),v=g.valley,cur=g.ws[g.ws.length-1],st=cur?stage(cur):0,newest=v.items.length?v.items[v.items.length-1].w.st:null;
   const mini=useMemo(()=>valleySvg(v,st,phase(),newest),[v,st,newest]);
   const lbl=['A seed, waiting','A sprout','A young sapling','Almost a tree','Ready to plant'][st],nx=v.M.filter(m=>!m.on).sort((a,b)=>(b.v/b.t)-(a.v/a.t))[0];
   return html`<${Card} title="Your valley" icon="Trees" right=${html`<span className="pill"><${I} n="TreePine" s=${13}/>${v.trees}<span className="faint">·</span><${I} n="Sprout" s=${13}/>${v.sap}</span>`}>
@@ -473,7 +487,8 @@ function Forest({g}){
     <div className="flex items-center gap-3 mt-4"><span className="text-green-200"><${I} n="Sprout" s=${18}/></span><div className="flex-1"><div className="text-sm font-semibold text-white">This week: ${lbl}</div><div className="text-xs sub">Gym quota and deficit target plant a tree. One of them plants a sapling.</div></div></div>
     <div className="mt-3"><${Track} v=${st} t=${4} ok=${st>=4}/></div>
     ${nx&&html`<div className="text-xs sub mt-3 flex items-center gap-1.5"><${I} n="Rabbit" s=${14}/>Next to move in: <b className="text-white font-semibold">${nx.n}</b> at ${nx.t} ${nx.u} (${Math.min(nx.v,nx.t)}/${nx.t})</div>`}
-    <button className="btn w-full mt-3" onClick=${()=>setBig(true)}><${I} n="Mountain" s=${16}/>Explore your valley</button>
+    <div className="grid grid-cols-2 gap-2 mt-3"><button className="btn" onClick=${()=>setWalk(true)}><${I} n="Footprints" s=${16}/>Walk in 3D</button><button className="btn" onClick=${()=>setBig(true)}><${I} n="Mountain" s=${16}/>See details</button></div>
+    ${walk&&html`<${Valley3D} v=${v} st=${st} close=${()=>setWalk(false)}/>`}
     ${big&&html`<${ValleyModal} g=${g} v=${v} st=${st} close=${()=>setBig(false)}/>`}
   <//>`}
 /* ---------- profile card ---------- */

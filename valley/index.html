@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Your valley in 3D</title>
+<meta name="claude:search" content="A 3D mountain valley you walk through in the browser: a village, river, waterfall, lake, pine forest and animals. You walk as an anime-style character, change the time of day, and add your own characters from a VRM or GLB file or from a picture. Part of the Ascension dashboard.">
+<style>
+:root{color-scheme:dark;--ink:#f4f1ea;--soft:#b9bfc8;--acc:#f5a35c;--glass:rgba(16,20,28,.72);--line:rgba(255,255,255,.16)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-font-smoothing:antialiased}h1,h2{text-wrap:balance}p{text-wrap:pretty}output{font-variant-numeric:tabular-nums;min-width:4em;text-align:right}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#2c3a4c;color:var(--ink);font:16px/1.5 -apple-system,"Segoe UI",Roboto,sans-serif}
+#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none}
+button,.pick{font-family:inherit;font-size:15px;font-weight:600;line-height:1.2;color:var(--ink);background:rgba(255,255,255,.1);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:10px 14px;cursor:pointer;touch-action:manipulation;transition:transform .16s cubic-bezier(.2,0,0,1),background-color .16s}
+button:active,.pick:active{transform:scale(.96)}#walk:active{transform:translateX(-50%) scale(.96)}
+@media(hover:hover){button:not(.go):not([aria-pressed=true]):not(#walk):hover,.pick:hover{background-color:rgba(255,255,255,.2)}}
+button:focus-visible,input:focus-visible,.pick:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+.bar{position:fixed;top:calc(var(--st,env(safe-area-inset-top)) + 12px);right:calc(var(--sr,env(safe-area-inset-right)) + 12px);display:flex;gap:8px}
+.bar button,#walk{background:var(--glass)}
+#walk{position:fixed;left:50%;bottom:calc(var(--sb,env(safe-area-inset-bottom)) + 28px);transform:translateX(-50%);background:var(--acc);color:#24160a;border:0;padding:13px 22px}
+#stick{position:fixed;left:calc(var(--sl,env(safe-area-inset-left)) + 22px);bottom:calc(var(--sb,env(safe-area-inset-bottom)) + 26px);width:128px;height:128px;border-radius:50%;background:rgba(16,20,28,.34);border:1px solid rgba(255,255,255,.28);touch-action:none;display:none;place-items:center}
+#nub{width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.72);pointer-events:none}
+#back{position:fixed;top:calc(var(--st,env(safe-area-inset-top)) + 12px);left:calc(var(--sl,env(safe-area-inset-left)) + 12px);background:var(--glass)}
+#jump{position:fixed;right:calc(var(--sr,env(safe-area-inset-right)) + 24px);bottom:calc(var(--sb,env(safe-area-inset-bottom)) + 44px);width:84px;height:84px;border-radius:50%;background:rgba(16,20,28,.42);border-color:rgba(255,255,255,.28);display:none;touch-action:none;user-select:none;-webkit-user-select:none}
+.flying #stick,.flying #jump{visibility:hidden}
+@media(pointer:coarse){#stick{display:grid}#jump{display:block}}
+#toast{position:fixed;left:50%;top:calc(var(--st,env(safe-area-inset-top)) + 70px);transform:translate(-50%,-8px);width:max-content;max-width:min(430px,calc(100vw - 32px));background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:11px 16px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+dialog{color:inherit;background:#171c26;border:1px solid var(--line);border-radius:20px;padding:20px;width:min(460px,calc(100vw - 24px));max-height:min(82dvh,720px);overflow:auto;overscroll-behavior:contain}
+dialog{box-shadow:0 0 0 1px rgba(255,255,255,.04),0 18px 50px rgba(0,0,0,.45);transition:opacity .2s,transform .26s cubic-bezier(.2,0,0,1),display .26s allow-discrete,overlay .26s allow-discrete;opacity:0;transform:translateY(12px)}dialog[open]{opacity:1;transform:none}
+@starting-style{dialog[open]{opacity:0;transform:translateY(24px)}}dialog::backdrop{background:rgba(6,9,14,.45)}
+@media(max-width:600px){dialog{margin:auto auto 0;width:100%;max-width:100%;border-radius:20px 20px 0 0;padding-bottom:calc(var(--sb,env(safe-area-inset-bottom)) + 20px)}}
+header{display:flex;align-items:center;gap:12px;margin-bottom:12px}h1{font:600 24px/1.15 Georgia,"Times New Roman",serif;margin:0;flex:1}h2{font-size:16px;font-weight:600;line-height:1.3;margin:20px 0 8px}
+p{margin:0 0 10px;color:var(--soft);font-size:15px}
+ul{list-style:none;margin:0;padding:0}li{border-top:1px solid var(--line);padding:12px 0;display:flex;flex-wrap:wrap;align-items:center;gap:10px}.who{flex:1 1 130px}.who b,.who span{display:block;overflow-wrap:anywhere}.who span{color:var(--soft);font-size:14px}li.on .who span{color:var(--acc)}
+.acts{display:flex;flex-wrap:wrap;gap:8px}.go,[aria-pressed=true]{background:var(--acc);color:#24160a;border-color:transparent}.del{color:#ffb3a6}
+.edit{flex:1 0 100%;display:grid;gap:10px}label{display:flex;align-items:center;gap:10px;font-size:15px}label input{flex:1}input{font-family:inherit;font-size:16px;color:inherit;accent-color:var(--acc)}input:not([type]){background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:10px;padding:10px;min-height:44px}input[type=range]{min-height:44px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.three button{padding-inline:6px}
+.pick{display:grid;place-items:center;text-align:center;position:relative;min-height:58px}.pick input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.note{border-radius:12px;background:rgba(255,255,255,.08);padding:10px 12px;margin-top:10px;color:var(--ink)}.bad{background:rgba(190,60,40,.3)}[hidden]{display:none!important}
+details{margin-top:12px;font-size:15px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}summary::after{content:"+";margin-left:auto;font-size:20px;color:var(--soft)}details[open] summary::after{content:"–"}a{color:var(--acc)}
+#load{position:fixed;inset:0;display:grid;place-content:end start;padding:28px calc(24px) calc(var(--sb,env(safe-area-inset-bottom)) + 40px);background:linear-gradient(#4a6aa6,#f7bd80 62%,#46503a 62.2%,#20281f);transition:opacity .8s}#load.done{opacity:0;pointer-events:none}#load h1{font-size:44px}#load p{color:#fff;font-size:17px;margin:8px 0 0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<canvas id="view" aria-label="A 3D valley with a village, a river and mountains"></canvas>
+<button id="back" hidden>Back</button>
+<nav class="bar"><button data-open="#places">Places</button><button data-open="#time">Look</button><button data-open="#chars">Characters</button></nav>
+<div id="stick" aria-hidden="true"><div id="nub"></div></div>
+<button id="jump">Jump</button>
+<button id="walk" hidden>Back to walking</button>
+<div id="toast" role="status"></div>
+<dialog id="places" aria-label="Places"><header><h1>Places</h1><button class="x">Close</button></header><div class="two">
+<button data-go="valley">See it all</button><button data-go="village">Village</button><button data-go="bridge">Bridge</button><button data-go="fall">Waterfall</button><button data-go="lake">Lake</button><button data-go="forest">Forest edge</button><button data-go="trees">Your trees</button><button data-go="start">Start</button></div></dialog>
+<dialog id="time" aria-label="Look"><header><h1>Look</h1><button class="x">Close</button></header>
+<h2>Time of day</h2><div class="two"><button data-hour="dawn">Dawn</button><button data-hour="day">Day</button><button data-hour="dusk">Golden hour</button><button data-hour="night">Night</button></div>
+<h2>How much has grown</h2><div class="three"><button id="mine" data-grow="mine" hidden>My valley</button><button data-grow="months">3 months</button><button data-grow="year">A year</button></div>
+<p id="note" style="margin-top:10px">These are previews. Open the valley from the Ascension app to see the one you have grown.</p></dialog>
+<dialog id="chars" aria-label="Characters"><header><h1>Characters</h1><button class="x">Close</button></header>
+<h2 style="margin-top:4px">Add your own</h2><div class="two"><label class="pick">3D file (.vrm, .glb)<input type="file" id="file3d"></label><label class="pick">Picture<input type="file" id="filepic" accept="image/*"></label></div>
+<div id="status" class="note" role="status" hidden></div>
+<p style="margin-top:12px">They stay in this browser on this device and are not uploaded anywhere.</p>
+<details><summary>Getting a clean picture on iPhone</summary><p>In Photos, press and hold on the character until it lights up, tap Share, then Save Image. That saves it without the background. Choose that new picture here. A plain, single-colour background is also removed for you.</p></details>
+<details><summary>Getting a 3D anime character</summary><p><a href="https://vroid.com/en/studio">VRoid Studio</a> is a character maker for Windows, Mac and iPad that is free to download. Export your character as VRM and choose the file here. Any GLB model works too, and it walks if it has a skeleton.</p></details>
+<h2>In the valley</h2><ul id="list"></ul>
+</dialog>
+<div id="load"><h1>Your valley</h1><p>Opening…</p></div>
+<script src="lib3d.js"></script><script src="world.js"></script><script src="people.js"></script><script src="app.js"></script>
+</body></html>
