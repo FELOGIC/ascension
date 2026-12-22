@@ -156,13 +156,15 @@ const short=k=>parse(k).toLocaleDateString(undefined,{day:'numeric',month:'short
 
 /* ---------- store (same storage as before, so every log carries over) ---------- */
 const CARDIO=['Run','Walk','Cycling','Cardio','Swim','Sport'];
-const DEF={name:'Felogic',title:'One page, one rep, one day at a time',pages:20,gymWk:4,defMin:5000,defMax:7000,moneyM:100000,cur:'CZK',base:2460,stepK:35,gymK:250,startW:'',goalW:'',protein:160,kcalMin:1500,kcalMax:2200,water:2.5,steps:10000,startDate:'2026-12-21',weeks:[],v:12};
+const DEF={name:'Felogic',title:'One page, one rep, one day at a time',pages:20,gymWk:4,defMin:5000,defMax:7000,moneyM:100000,cur:'CZK',base:2200,stepK:35,gymK:250,startW:'',goalW:'',protein:160,kcalMin:1500,kcalMax:2200,water:2.5,steps:10000,startDate:'2026-12-21',weeks:[],v:13};
 const LS='ascension.v1';
 let S={...DEF},D={},BROKEN=false,KEEP=false;/* KEEP: no room for the copy, so the unreadable original is never written over */
 function migrateOld(){if(S.v===10){S.v=11;if(+S.moneyM===75000)S.moneyM=100000;S.u=Date.now();return true}if(S.v===9){S.v=11;if(+S.moneyM===75000)S.moneyM=100000;if(!S.water||+S.water===3.7)S.water=2.5;S.u=Date.now();return true}if(S.v===8){S.v=11;if(+S.moneyM===75000)S.moneyM=100000;if(+S.startW===88)S.startW=90;if(!S.water||+S.water===3.7)S.water=2.5;S.u=Date.now();return true}if(S.v===7){S.v=8;S.startDate=DEF.startDate;S.protein=160;S.weeks=[];S.u=Date.now();return true}if(S.v>=11)return false;if(S.v===6){S.v=7;if(!S.title||S.title==='Awakened')S.title=DEF.title;S.u=Date.now();return true}const old={...S};S={...DEF,v:11};['name','avatar','moneyM','cur','maint','pages'].forEach(k=>{if(old[k]!=null&&old[k]!=='')S[k]=old[k]});if(S.name==='Hunter')S.name=DEF.name;S.u=Date.now();return true}
 /* v12: the single "calories burned" number was an average that already held the step goal and the gym quota, so both are taken out of it here and then added back per day from the logs */
 function migrate(){let ch=false;while(S.v<11&&migrateOld())ch=true;
-  if(S.v<12){S.base=Math.max(1000,Math.round(((+S.maint||2950)-(+S.steps||DEF.steps)/1000*DEF.stepK-(+S.gymWk||DEF.gymWk)/7*DEF.gymK)/10)*10);S.stepK=DEF.stepK;S.gymK=DEF.gymK;delete S.maint;S.v=12;S.u=Date.now();ch=true}return ch}
+  if(S.v<12){S.base=!S.maint||+S.maint===2950?DEF.base:Math.max(1000,Math.round((+S.maint-(+S.steps||DEF.steps)/1000*DEF.stepK-(+S.gymWk||DEF.gymWk)/7*DEF.gymK)/10)*10);S.stepK=DEF.stepK;S.gymK=DEF.gymK;delete S.maint;S.v=12;S.u=Date.now();ch=true}
+  /* v13: the first default base was too high; a number the user typed stays */
+  if(S.v<13){if(+S.base===2460)S.base=DEF.base;S.v=13;S.u=Date.now();ch=true}return ch}
 try{const j=JSON.parse(localStorage.getItem(LS)||'null');if(j){S={...DEF,v:0,...j.S};D=j.D||{};migrate()}}catch(e){BROKEN=true;/* keep unreadable data instead of saving an empty app over it */try{localStorage.setItem(LS+'.broken',localStorage.getItem(LS)||'')}catch(_){KEEP=true}}
 /* SAVEERR is shown as a warning: a full phone storage must never lose a log silently */
 let SAVEERR=false;
