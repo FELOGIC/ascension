@@ -160,10 +160,13 @@ const short=k=>parse(k).toLocaleDateString(undefined,{day:'numeric',month:'short
 
 /* ---------- store (same storage as before, so every log carries over) ---------- */
 const CARDIO=['Run','Walk','Cycling','Cardio','Swim','Sport'];
-const DEF={name:'Felogic',title:'One page, one rep, one day at a time',pages:20,gymWk:4,defMin:5000,defMax:7000,moneyM:100000,cur:'CZK',maint:2950,startW:'',goalW:'',protein:160,kcalMin:1500,kcalMax:2200,water:2.5,steps:10000,startDate:'2026-12-21',weeks:[],v:11};
+const DEF={name:'Felogic',title:'One page, one rep, one day at a time',pages:20,gymWk:4,defMin:5000,defMax:7000,moneyM:100000,cur:'CZK',base:2460,stepK:35,gymK:250,startW:'',goalW:'',protein:160,kcalMin:1500,kcalMax:2200,water:2.5,steps:10000,startDate:'2026-12-21',weeks:[],v:12};
 const LS='ascension.v1';
 let S={...DEF},D={},BROKEN=false,KEEP=false;/* KEEP: no room for the copy, so the unreadable original is never written over */
-function migrate(){if(S.v===10){S.v=11;if(+S.moneyM===75000)S.moneyM=100000;S.u=Date.now();return true}if(S.v===9){S.v=11;if(+S.moneyM===75000)S.moneyM=100000;if(!S.water||+S.water===3.7)S.water=2.5;S.u=Date.now();return true}if(S.v===8){S.v=11;if(+S.moneyM===75000)S.moneyM=100000;if(+S.startW===88)S.startW=90;if(!S.water||+S.water===3.7)S.water=2.5;S.u=Date.now();return true}if(S.v===7){S.v=8;S.startDate=DEF.startDate;S.protein=160;S.weeks=[];S.u=Date.now();return true}if(S.v>=11)return false;if(S.v===6){S.v=7;if(!S.title||S.title==='Awakened')S.title=DEF.title;S.u=Date.now();return true}const old={...S};S={...DEF};['name','avatar','moneyM','cur','maint','pages'].forEach(k=>{if(old[k]!=null&&old[k]!=='')S[k]=old[k]});if(S.name==='Hunter')S.name=DEF.name;S.u=Date.now();return true}
+function migrateOld(){if(S.v===10){S.v=11;if(+S.moneyM===75000)S.moneyM=100000;S.u=Date.now();return true}if(S.v===9){S.v=11;if(+S.moneyM===75000)S.moneyM=100000;if(!S.water||+S.water===3.7)S.water=2.5;S.u=Date.now();return true}if(S.v===8){S.v=11;if(+S.moneyM===75000)S.moneyM=100000;if(+S.startW===88)S.startW=90;if(!S.water||+S.water===3.7)S.water=2.5;S.u=Date.now();return true}if(S.v===7){S.v=8;S.startDate=DEF.startDate;S.protein=160;S.weeks=[];S.u=Date.now();return true}if(S.v>=11)return false;if(S.v===6){S.v=7;if(!S.title||S.title==='Awakened')S.title=DEF.title;S.u=Date.now();return true}const old={...S};S={...DEF,v:11};['name','avatar','moneyM','cur','maint','pages'].forEach(k=>{if(old[k]!=null&&old[k]!=='')S[k]=old[k]});if(S.name==='Hunter')S.name=DEF.name;S.u=Date.now();return true}
+/* v12: the single "calories burned" number was an average that already held the step goal and the gym quota, so both are taken out of it here and then added back per day from the logs */
+function migrate(){let ch=false;while(S.v<11&&migrateOld())ch=true;
+  if(S.v<12){S.base=Math.max(1000,Math.round(((+S.maint||2950)-(+S.steps||DEF.steps)/1000*DEF.stepK-(+S.gymWk||DEF.gymWk)/7*DEF.gymK)/10)*10);S.stepK=DEF.stepK;S.gymK=DEF.gymK;delete S.maint;S.v=12;S.u=Date.now();ch=true}return ch}
 try{const j=JSON.parse(localStorage.getItem(LS)||'null');if(j){S={...DEF,v:0,...j.S};D=j.D||{};migrate()}}catch(e){BROKEN=true;/* keep unreadable data instead of saving an empty app over it */try{localStorage.setItem(LS+'.broken',localStorage.getItem(LS)||'')}catch(_){KEEP=true}}
 /* SAVEERR is shown as a warning: a full phone storage must never lose a log silently */
 let SAVEERR=false;
@@ -204,9 +207,11 @@ async function exportBackup(dl){const name='ascension-backup-'+today()+'.json',o
 
 /* ---------- rules ---------- */
 const gymCount=d=>(d.workouts||[]).filter(w=>!CARDIO.includes(w.type)).length;
+/* What a day burns: a base for living and eating, plus the steps and gym sessions logged that day. Walks and runs are already in the steps. */
+const stepBurn=d=>Math.round((+d.steps||0)/1000*S.stepK),gymBurn=d=>gymCount(d)*S.gymK,burned=d=>S.base+stepBurn(d)+gymBurn(d);
 /* A day with meals counts toward the deficit once it reaches the daily minimum, or when it is marked as fully logged. */
 const partDay=d=>{const e=sum(d.meals,'kcal');return e>0&&e<(+S.kcalMin||1500)&&!d.checks.fed};
-const dayDef=d=>sum(d.meals,'kcal')>0?(partDay(d)?0:S.maint-sum(d.meals,'kcal')):sum(d.defs,'kcal');
+const dayDef=d=>sum(d.meals,'kcal')>0?(partDay(d)?0:burned(d)-sum(d.meals,'kcal')):sum(d.defs,'kcal');
 const keys=()=>Object.keys(D).filter(k=>k>=S.startDate);
 const protG=d=>sum(d.prot,'g')+sum(d.meals,'p');
 const protDone=d=>protG(d)>=S.protein;
@@ -629,7 +634,7 @@ function Quests({g,act,k:t}){
       body:html`<div className="flex flex-wrap gap-2">${[250,500,750,1000].map(ml=>html`<button key=${ml} className="btn sm" onClick=${()=>act('push',{list:'water',v:{ml}})}><${I} n="Plus" s=${14}/>${ml>=1000?'1 L':ml+' ml'}</button>`)}</div>${chips('water','ml',x=>x.ml>=1000?Lit(x.ml):x.ml+' ml')}<div className="text-xs faint mt-3">The tick adds a 250 ml glass. You can change the ${Lit(wg)} goal in Settings.</div>`},
     {id:'steps',art:ART.steps,tag:'Daily',tagIc:'Zap',ic:'Footprints',kind:nf(sg)+' steps',title:'Movement',meta:nf(st)+' / '+nf(sg),v:st,t:sg,done:stepsDone(d),check:'Log steps',onCheck:()=>setOpen('steps'),
       body:html`<form className="flex gap-2" onSubmit=${e=>{e.preventDefault();const v=Math.round(num(sv));if(v>=0&&sv!==''){act('set',{f:'steps',v});setSv('')}}}><input className="inp" inputMode="numeric" placeholder=${now?'Steps so far today, e.g. 6400':'Steps that day, e.g. 6400'} aria-label=${now?'Steps so far today':'Steps that day'} value=${sv} onInput=${e=>setSv(e.target.value)}/><button className="btn pri nowrap">Save</button></form>
-        <div className="flex flex-wrap gap-2 mt-3">${[1000,2500,5000].map(n=>html`<button key=${n} className="btn sm" onClick=${()=>act('set',{f:'steps',v:st+n})}><${I} n="Plus" s=${14}/>${nf(n)}</button>`)}</div><div className="text-xs faint mt-3">Type the number your phone or watch shows. It replaces the count for ${now?'today':'this day'}.</div>`},
+        <div className="flex flex-wrap gap-2 mt-3">${[1000,2500,5000].map(n=>html`<button key=${n} className="btn sm" onClick=${()=>act('set',{f:'steps',v:st+n})}><${I} n="Plus" s=${14}/>${nf(n)}</button>`)}</div><div className="text-xs faint mt-3">Type the number your phone or watch shows. It replaces the count for ${now?'today':'this day'}. ${st?nf(st)+' steps burned about '+nf(stepBurn(d))+' kcal.':'Every 1,000 steps adds about '+nf(S.stepK)+' kcal to the deficit.'}</div>`},
     {id:'read',art:ART.read,tag:'Daily',tagIc:'Zap',ic:'BookOpen',kind:S.pages+' pages',title:'Reading',meta:rd&&!pages?'Done':nf(pages)+' / '+S.pages+' pages',v:rd?Math.max(pages,S.pages):pages,t:S.pages,done:rd,check:rd?'Mark reading not done':'Mark reading done',onCheck:()=>{act('check',{id:'read',on:!rd});if(rd&&pages>=S.pages)setOpen('read')},
       body:html`${form(pgv,setPgv,'Pages read','Add pages',v=>act('push',{list:'reads',v:{book:'',pages:v}}))}${chips('reads','pages',x=>nf(x.pages)+' pages')}<div className="text-xs faint mt-3">${g.rs.cur} day reading streak.</div>`},
     {id:'lang',art:ART.lang,tag:'Daily',tagIc:'Zap',ic:'Languages',kind:'20 min',title:'Language',meta:(lmin?nf(lmin)+' min':ldn?'Done':'0 min')+' / 20 min',v:ldn?20:Math.min(20,lmin),t:20,done:ldn,check:ldn?'Mark language study not done':'Mark language study done',onCheck:()=>{act('check',{id:'lang',on:!ldn});if(ldn&&d.lang.length)setOpen('lang')},
@@ -638,7 +643,7 @@ function Quests({g,act,k:t}){
     {id:'gym',art:ART.gym,tag:'Weekly',tagIc:'CalendarDays',ic:'Dumbbell',kind:S.gymWk+'× a week',title:'Training',meta:w.gym+' / '+S.gymWk+' this week',v:w.gym,t:S.gymWk,done:gt>0,check:gt?'Undo this day\u2019s gym session':'Log a gym session',onCheck:()=>act('gym',gt?-1:1),
       body:html`<div className="flex gap-2">${Array.from({length:S.gymWk},(_,i)=>html`<div key=${i} className=${'slot'+(i<w.gym?' on':'')}><${I} n="Check" s=${16}/></div>`)}</div>
         <div className="flex gap-2 mt-4"><button className="btn pri flex-1" onClick=${()=>act('gym',1)}><${I} n="Plus" s=${16}/>Log gym session</button><button className="btn icon" aria-label="Undo last session" disabled=${!w.gym} onClick=${()=>act('gym',-1)}><${I} n="Minus" s=${16}/></button></div>
-        <div className="text-xs faint mt-3">${w.gym>=S.gymWk?'Quota complete for this week.':(S.gymWk-w.gym)+' more this week. Rest days are fine: this one counts by the week.'}</div>`}];
+        <div className="text-xs faint mt-3">${w.gym>=S.gymWk?'Quota complete for this week.':(S.gymWk-w.gym)+' more this week. Rest days are fine: this one counts by the week.'} Each session adds about ${nf(S.gymK)} kcal to that day's deficit.</div>`}];
   const active=Q.find(q=>q.id!=='gym'&&!q.done);
   return html`<div className="grid gap-4">${Q.map(q=>html`<${Quest} key=${q.id} q=${q} act=${act} active=${active===q} open=${open===q.id} toggle=${()=>setOpen(open===q.id?null:q.id)}/>`)}
     ${now&&html`<div className="flex items-center justify-between gap-3 flex-wrap px-1"><span className="text-xs faint">A new day begins by itself at midnight.</span><${Confirm} label="Clear today" armed="Tap to clear today" icon="RotateCcw" onGo=${()=>act('newDay')}/></div>`}</div>`}
@@ -659,15 +664,16 @@ function Meals({act,k:t}){
     ${d.meals.length?html`<ul className="mt-4 grid gap-1">${d.meals.map((x,i)=>html`<li key=${i} className="flex items-center gap-3 rounded-xl px-3 py-2 bg-white/[.06] border border-white/10 text-sm"><span className="flex-1 truncate text-white/90">${x.n||'Meal'}</span><span className="num nowrap text-white">${nf(x.kcal)} kcal</span>${x.p?html`<span className="num nowrap faint">${nf(x.p)} g P</span>`:''}<button className="del" aria-label="Delete meal" onClick=${()=>act('del',{k:t,list:'meals',i})}><${I} n="X" s=${14}/></button></li>`)}</ul>`:html`<div className="text-sm faint mt-3">No meals logged yet.</div>`}
   </div>`}
 function MealSums({act,k}){
-  const d=peek(k),eaten=sum(d.meals,'kcal'),left=kHi()-eaten,part=partDay(d),def=S.maint-eaten;
-  return html`<div className="mt-3 text-sm sub num">${eaten>0?html`<div><b className=${left>=0?'text-white':'text-amber-200'}>${nf(Math.abs(left))} kcal</b> ${left>=0?'left':'over your limit'}${part?'':html`<span> · <b className=${def>=0?'text-green-200':'text-amber-200'}>${nf(Math.abs(def))} kcal</b> ${def>=0?'deficit':'surplus'}</span>`}</div>`:''}
+  const d=peek(k),eaten=sum(d.meals,'kcal'),left=kHi()-eaten,part=partDay(d),def=burned(d)-eaten;
+  return html`<div className="mt-3 text-sm sub num">${eaten>0?html`<div><b className=${left>=0?'text-white':'text-amber-200'}>${nf(Math.abs(left))} kcal</b> ${left>=0?'left':'over your limit'}${part?'':html`<span> · <b className=${def>=0?'text-green-200':'text-amber-200'}>${nf(Math.abs(def))} kcal</b> ${def>=0?'deficit':'surplus'}</span>`}</div>${part?'':html`<div className="text-xs faint mt-1">Burned ${nf(burned(d))} kcal, with ${nf(+d.steps||0)} steps and ${gymCount(d)?'gym':'no gym'}.</div>`}`:''}
     ${part&&html`<div className="flex items-center gap-3 flex-wrap mt-2 rounded-2xl border border-white/10 bg-white/[.06] p-3"><span className="flex-1 min-w-[180px] text-xs">This day joins your weekly deficit at ${nf(kLo())} kcal, so a half-logged day can't inflate it.</span><button className="btn sm" onClick=${()=>act('check',{id:'fed',on:true})}><${I} n="Check" s=${15}/>That's all I ate</button></div>`}
     ${d.checks.fed&&eaten>0&&eaten<kLo()&&html`<div className="flex items-center gap-3 flex-wrap mt-2"><span className="flex-1 text-xs">Counted as fully logged.</span><button className="btn sm" onClick=${()=>act('check',{id:'fed',on:false})}>Undo</button></div>`}</div>`}
 /* ---------- weekly ---------- */
 function Weekly({g}){
   const w=g.ws[g.ws.length-1]||{gym:0,def:0,st:today(),en:today()};
   const defWin=w.def>=S.defMin,over=w.def>S.defMax,mk=S.defMin/S.defMax*100;
-  let part=false;for(let k=w.st;k<=today()&&k<=w.en;k=add(k,1))if(D[k]&&partDay(peek(k)))part=true;
+  let part=false;const noSteps=[],td=peek(today()),toGo=stepGoal()-(+td.steps||0),more=[toGo>0&&'Reaching '+nf(stepGoal())+' steps adds '+nf(toGo/1000*S.stepK)+' kcal.',!gymCount(td)&&'A gym session adds '+nf(S.gymK)+'.'].filter(Boolean).join(' ');
+  for(let k=w.st;k<=today()&&k<=w.en;k=add(k,1)){if(!D[k])continue;const d=peek(k);if(partDay(d))part=true;else if(k<today()&&sum(d.meals,'kcal')>0&&!(+d.steps>0))noSteps.push(parse(k).toLocaleDateString(undefined,{weekday:'long'}))}
   return html`<${Card} title="Weekly deficit" icon="Flame" done=${defWin} right=${html`<span className=${'pill'+(defWin?' on':'')}>${defWin?(over?'Above range':'Target reached'):'In progress'}</span>`}>
       <div className="flex items-baseline gap-2 flex-wrap"><span className="font-serif text-4xl font-semibold text-white num">${nf(Math.max(0,w.def))}</span><span className="text-sm sub nowrap">of ${nf(S.defMin)}–${nf(S.defMax)} kcal</span></div>
       <div className="relative mt-3"><${Track} v=${Math.max(0,w.def)} t=${S.defMax} ok=${defWin}/><span className="absolute -top-1 w-0.5 h-[15px] rounded bg-white/70" style=${{left:'calc('+mk+'% - 1px)'}} aria-hidden="true"></span></div>
@@ -676,6 +682,10 @@ function Weekly({g}){
       <ul className="mt-3 grid grid-cols-7 gap-1 text-center">${Array.from({length:7},(_,i)=>{const k=add(w.st,i);if(k>w.en)return null;const d=D[k]&&peek(k),has=d&&((d.meals||[]).length||(d.defs||[]).length),v=has?dayDef(d):null,fut=k>today();
         return html`<li key=${k} className=${'rounded-xl border px-0.5 py-2 '+(k===today()?'border-white/40':'border-white/10')+' bg-white/[.05]'}><div className="text-[11px] faint">${parse(k).toLocaleDateString(undefined,{weekday:'narrow'})}</div><div className=${'text-[12px] font-semibold num '+(v==null||partDay(d)?'faint':v>=0?'text-green-200':'text-amber-200')}>${v==null?(fut?'':'–'):partDay(d)?'part':(v<0?'−':'')+(Math.abs(v)>=1000?(Math.abs(v)/1000).toFixed(1)+'k':nf(Math.abs(v)))}</div></li>`})}</ul>
       ${part&&html`<div className="text-xs faint mt-3">Days marked "part" are half logged and count once they reach ${nf(kLo())} kcal.</div>`}
+      <div className="mt-4 pt-4 border-t border-white/10"><div className="flex items-baseline justify-between gap-3 text-sm"><span className="sub">Burned today so far</span><b className="text-white num nowrap">${nf(burned(td))} kcal</b></div>
+        <div className="grid grid-cols-3 gap-1.5 mt-2 text-center">${[['Base',S.base],['Steps',stepBurn(td)],['Gym',gymBurn(td)]].map(x=>html`<div key=${x[0]} className="rounded-xl border border-white/10 bg-white/[.05] px-1 py-2"><div className="text-[11px] faint">${x[0]}</div><div className=${'text-sm font-semibold num '+(x[1]?'text-white':'faint')}>${x[0]==='Base'?'':'+'}${nf(x[1])}</div></div>`)}</div>
+        ${more&&html`<div className="text-xs faint mt-2">${more}</div>`}
+        ${noSteps.length>0&&html`<div className="text-xs text-amber-200 mt-2">No steps logged for ${noSteps.join(', ')}, so ${noSteps.length>1?'those days count':'that day counts'} as 0 steps. Add them from the calendar.</div>`}</div>
     <//>`}
 function WeekFoot({g,act}){
   const w=g.ws[g.ws.length-1]||{st:today(),en:today()};
@@ -881,6 +891,7 @@ function CalendarModal({close,edit}){
         ${ss==null?html`<div className="text-sm faint mt-2">${sel>t?'This day has not happened yet.':'Before you started tracking.'}</div>`:html`<ul className="grid gap-1.5 mt-3 text-sm">
           ${TASKS.map(x=>{const ok=x[1](sd);return html`<li key=${x[0]} className="flex items-center gap-2"><span className=${ok?'text-green-300':'text-red-300'}><${I} n=${ok?'Check':'X'} s=${16}/></span><span className=${ok?'text-white':'sub'}>${x[0]}<span className="sr-only">${ok?', done':', not done'}</span></span><span className="ml-auto faint num text-right">${amount(x[0],sd)}</span></li>`})}
           <li className="flex items-center gap-2 pt-1.5 mt-1 border-t border-white/10"><span className="text-sky-200"><${I} n="Dumbbell" s=${16}/></span><span className="sub">Gym</span><span className="ml-auto text-white">${gymCount(sd)?gymCount(sd)+' session'+(gymCount(sd)>1?'s':''):'Rest day'}</span></li>
+          ${sum(sd.meals,'kcal')>0&&!partDay(sd)&&html`<li className="flex items-center gap-2"><span className="text-sky-200"><${I} n="Flame" s=${16}/></span><span className="sub">${dayDef(sd)>=0?'Deficit':'Surplus'}</span><span className="ml-auto text-white num text-right">${nf(Math.abs(dayDef(sd)))} kcal <span className="faint">of ${nf(burned(sd))} burned</span></span></li>`}
           ${sd.weight>0&&html`<li className="flex items-center gap-2"><span className="text-sky-200"><${I} n="Scale" s=${16}/></span><span className="sub">Weight</span><span className="ml-auto text-white num">${sd.weight} kg</span></li>`}
           ${sum(sd.money,'amt')?html`<li className="flex items-center gap-2"><span className="text-sky-200"><${I} n="Wallet" s=${16}/></span><span className="sub">Income</span><span className="ml-auto text-white num">${fmt(sum(sd.money,'amt'))}</span></li>`:''}
         </ul>
@@ -890,7 +901,7 @@ function CalendarModal({close,edit}){
 /* days that hold something the user logged */
 const logged=o=>Object.keys(o).filter(k=>{const d=o[k];return d.weight>0||+d.steps>0||Object.keys(d.checks||{}).length>0||['meals','prot','water','reads','lang','workouts','money','defs'].some(l=>(d[l]||[]).length)}).sort();
 function SettingsModal({close,act}){
-  const F=[['startDate','Plan start date'],['protein','Protein g a day (minimum)'],['kcalMin','Calories a day from'],['kcalMax','Calories a day to'],['maint','Calories you burn a day'],['water','Water litres a day'],['steps','Steps a day'],['startW','Start weight kg'],['goalW','Goal weight kg'],['pages','Pages a day'],['gymWk','Gym sessions a week'],['defMin','Weekly deficit from (kcal)'],['defMax','Weekly deficit to (kcal)'],['moneyM','Monthly income goal'],['cur','Currency code']];
+  const F=[['startDate','Plan start date'],['protein','Protein g a day (minimum)'],['kcalMin','Calories a day from'],['kcalMax','Calories a day to'],['base','Calories burned before steps and gym'],['stepK','Calories per 1,000 steps'],['gymK','Calories per gym session'],['water','Water litres a day'],['steps','Steps a day'],['startW','Start weight kg'],['goalW','Goal weight kg'],['pages','Pages a day'],['gymWk','Gym sessions a week'],['defMin','Weekly deficit from (kcal)'],['defMax','Weekly deficit to (kcal)'],['moneyM','Monthly income goal'],['cur','Currency code']];
   const goals=()=>Object.fromEntries(F.map(f=>[f[0],String(S[f[0]]??'')]));
   const[v,setV]=useState(goals),[msg,setMsg]=useState(''),[pend,setPend]=useState(null),[dl,setDl]=useState(null),fr=useRef(null),dlg=useDialog(close);
   useEffect(()=>{let ok=true;(async()=>{try{const x=window.claude&&claude.use?await claude.use('downloads'):null;if(ok)setDl(x)}catch(e){}})();return()=>{ok=false}},[]);
