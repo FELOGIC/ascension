@@ -54,7 +54,7 @@ body{font-family:Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased
 .btn:not(.absolute){position:relative}.btn{overflow:hidden;min-height:44px;padding:0 16px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#f1f5f9;cursor:pointer;transition:background .15s}
 .btn:hover{background:rgba(255,255,255,.16)}
 .btn.pri{background:rgba(255,255,255,.85);color:#0f2a2a;border-color:transparent}.btn.pri:hover{background:#fff}
-.btn.sm{min-height:36px;padding:0 12px;font-size:13px;border-radius:12px}
+.btn.sm{min-height:40px;padding:0 12px;font-size:13px;border-radius:12px}
 .btn.icon{width:44px;min-height:44px;padding:0}
 .btn.warn{border-color:rgba(253,224,71,.6);color:#fef08a}
 .btn:disabled{opacity:.4;cursor:default}
@@ -68,9 +68,13 @@ body{font-family:Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased
 .qtag{align-self:flex-start;display:inline-flex;gap:6px;align-items:center;padding:4px 10px;border-radius:10px;font-size:12px;font-weight:800;color:#f5a35c;background:rgba(0,0,0,.5);border:1px solid rgba(245,163,92,.45)}.quest.done .qtag{color:#bbf7d0;border-color:rgba(134,239,172,.45)}
 .qtitle{font-weight:800;font-size:clamp(21px,5.4vw,27px);line-height:1.12;color:#fff;letter-spacing:-.01em;text-shadow:0 2px 12px rgba(0,0,0,.55)}
 .qmeta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px;font-size:13px;font-weight:700;color:rgba(241,245,249,.85)}.qsep{width:1px;height:14px;background:rgba(255,255,255,.3)}
-.qlog{display:inline-flex;align-items:center;gap:2px;margin-left:4px;padding:2px 8px;border-radius:8px;font-size:12px;font-weight:700;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2)}
+.qlog{position:relative;min-height:30px;display:inline-flex;align-items:center;gap:2px;margin-left:4px;padding:2px 8px;border-radius:8px;font-size:12px;font-weight:700;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2)}
 .qcheck{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:58px;height:58px;border-radius:16px;display:grid;place-items:center;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.42);color:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);overflow:hidden;cursor:pointer;transition:all .25s}
 .qcheck:hover{background:rgba(255,255,255,.2)}.qcheck.on{background:rgba(134,239,172,.32);border-color:#86efac;color:#fff;box-shadow:0 0 22px -4px #86efac}.qcheck:focus-visible,.qlog:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.qlog::after{content:"";position:absolute;inset:-8px}
+.del{width:44px;height:44px;margin:-10px -12px -10px -6px;flex:none;display:grid;place-items:center;border-radius:12px;opacity:.7;cursor:pointer}.del:hover{opacity:1}.del:focus-visible,.edit:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+.alert{position:sticky;top:calc(env(safe-area-inset-top) + 8px);z-index:30;border-radius:1.25rem;padding:16px;background:rgba(110,24,24,.96);border:1px solid rgba(252,165,165,.7);color:#fee2e2}
+.note{position:relative;border-radius:1.25rem;padding:14px 16px;background:rgba(12,16,20,.55);border:1px solid rgba(255,255,255,.18)}
 .qbody{position:relative;background:rgba(8,12,16,.62);border-top:1px solid rgba(255,255,255,.1)}
 .pframe{border:2px solid rgba(245,163,92,.85)!important;box-shadow:0 0 34px -10px rgba(245,163,92,.65);clip-path:polygon(0 16px,16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%)}
 .pvert{position:absolute;left:8px;top:16px;writing-mode:vertical-rl;transform:rotate(180deg);font-weight:800;font-size:12px;letter-spacing:.25em;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6)}
@@ -90,8 +94,8 @@ body{font-family:Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased
 .slot{flex:1;height:40px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.12);transition:all .3s;display:grid;place-items:center;color:transparent}
 .slot.on{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.55);color:#fff}
 .done .slot.on{background:rgba(134,239,172,.25);border-color:rgba(134,239,172,.7);color:#dcfce7}
-.seg{display:inline-flex;padding:4px;border-radius:16px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
-.seg button{position:relative;overflow:hidden;min-height:38px;padding:0 10px;border-radius:12px;font-size:13px;font-weight:600;color:rgba(255,255,255,.8);display:inline-flex;align-items:center;gap:6px}
+.seg{display:inline-flex;padding:2px;border-radius:16px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.seg button{position:relative;overflow:hidden;min-height:44px;padding:0 10px;border-radius:13px;font-size:13px;font-weight:600;color:rgba(255,255,255,.8);display:inline-flex;align-items:center;gap:6px}
 .seg button.on{background:rgba(255,255,255,.85);color:#0f2a2a}
 @media(max-width:600px){.seg svg{display:none}}
 .num{font-variant-numeric:tabular-nums}
@@ -138,12 +142,19 @@ const LS='ascension.v1';
 let S={...DEF},D={};
 function migrate(){if(S.v===10){S.v=11;if(+S.moneyM===75000)S.moneyM=100000;S.u=Date.now();return true}if(S.v===9){S.v=11;if(+S.moneyM===75000)S.moneyM=100000;if(!S.water||+S.water===3.7)S.water=2.5;S.u=Date.now();return true}if(S.v===8){S.v=11;if(+S.moneyM===75000)S.moneyM=100000;if(+S.startW===88)S.startW=90;if(!S.water||+S.water===3.7)S.water=2.5;S.u=Date.now();return true}if(S.v===7){S.v=8;S.startDate=DEF.startDate;S.protein=160;S.weeks=[];S.u=Date.now();return true}if(S.v>=11)return false;if(S.v===6){S.v=7;if(!S.title||S.title==='Awakened')S.title=DEF.title;S.u=Date.now();return true}const old={...S};S={...DEF};['name','avatar','moneyM','cur','maint','pages'].forEach(k=>{if(old[k]!=null&&old[k]!=='')S[k]=old[k]});if(S.name==='Hunter')S.name=DEF.name;S.u=Date.now();return true}
 try{const j=JSON.parse(localStorage.getItem(LS)||'null');if(j){S={...DEF,v:0,...j.S};D=j.D||{};migrate()}}catch(e){}
-const saveLocal=()=>{try{localStorage.setItem(LS,JSON.stringify({S,D}))}catch(e){}};
+/* SAVEERR is shown as a warning: a full phone storage must never lose a log silently */
+let SAVEERR=false;
+const saveLocal=()=>{try{localStorage.setItem(LS,JSON.stringify({S,D}));SAVEERR=false}catch(e){SAVEERR=true}return !SAVEERR};
 let BANNER='';try{BANNER=localStorage.getItem('ascension.head')||''}catch(e){}
 const okImg=v=>typeof v==='string'&&/^data:image\/(jpeg|png|webp);base64,/.test(v);
 let CARDART={};try{CARDART=JSON.parse(localStorage.getItem('ascension.art')||'{}')||{}}catch(e){}
-function setArt(id,v,sync=true){if(okImg(v))CARDART[id]=v;else delete CARDART[id];try{localStorage.setItem('ascension.art',JSON.stringify(CARDART))}catch(e){}if(sync)push('art_'+id,{kind:'art',id,img:okImg(v)?v:'',u:Date.now()})}
-function setBanner(v,sync=true){BANNER=okImg(v)?v:'';try{BANNER?localStorage.setItem('ascension.head',BANNER):localStorage.removeItem('ascension.head')}catch(e){}if(sync)push('head',{kind:'head',img:BANNER,u:Date.now()})}
+/* Pictures share the phone's storage with the logs. If one does not fit it is put back as it was and false is returned. */
+function setArt(id,v,sync=true){const old=CARDART[id];if(okImg(v))CARDART[id]=v;else delete CARDART[id];
+  try{localStorage.setItem('ascension.art',JSON.stringify(CARDART))}catch(e){if(!db){if(old)CARDART[id]=old;else delete CARDART[id];return false}}
+  if(sync)push('art_'+id,{kind:'art',id,img:okImg(v)?v:'',u:Date.now()});return true}
+function setBanner(v,sync=true){const old=BANNER;BANNER=okImg(v)?v:'';
+  try{BANNER?localStorage.setItem('ascension.head',BANNER):localStorage.removeItem('ascension.head')}catch(e){if(!db){BANNER=old;return false}}
+  if(sync)push('head',{kind:'head',img:BANNER,u:Date.now()});return true}
 const blank=k=>({date:k,weight:null,prot:[],meals:[],workouts:[],money:[],reads:[],lang:[],growth:[],defs:[],water:[],steps:0,checks:{},u:0});
 const fill=d=>{const b=blank(d.date);for(const k in b)if(d[k]==null)d[k]=b[k];return d};
 const day=k=>D[k]?fill(D[k]):(D[k]=blank(k));
@@ -155,9 +166,24 @@ function push(id,val){if(!db)return;chain[id]=(chain[id]||Promise.resolve()).the
 const pushDay=k=>push(did(k),JSON.parse(JSON.stringify(D[k])));
 const pushS=()=>push('settings',{...JSON.parse(JSON.stringify(S)),kind:'settings'});
 
+/* ---------- backups ---------- */
+let BK={at:0,snooze:0};try{BK={...BK,...JSON.parse(localStorage.getItem('ascension.backup')||'{}')}}catch(e){}
+const setBK=p=>{BK={...BK,...p};try{localStorage.setItem('ascension.backup',JSON.stringify(BK))}catch(e){}};
+const backupDue=()=>{if(window.claude)return false;const n=Date.now();return n>BK.snooze&&n-BK.at>=7*864e5&&Object.keys(D).filter(k=>D[k].u>0).length>=2};
+const backupData=()=>JSON.stringify({app:'ascension',exported:new Date().toISOString(),S,D,head:BANNER||undefined,art:Object.keys(CARDART).length?CARDART:undefined});
+async function exportBackup(dl){const name='ascension-backup-'+today()+'.json',ok=m=>{setBK({at:Date.now(),snooze:0});return m};
+  if(dl){try{await dl.save({filename:name,data:backupData()});return ok('Backup saved.')}catch(e){}}
+  if(!window.claude){
+    /* phones: the share sheet offers "Save to Files", which also works from the home screen app */
+    try{const f=new File([backupData()],name,{type:'application/json'});if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return ok('Backup saved.')}}catch(e){if(e&&e.name==='AbortError')return 'Backup cancelled. Nothing was saved.'}
+    try{const b=new Blob([backupData()],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return ok('Backup downloaded as '+name+'.')}catch(e){}}
+  try{await navigator.clipboard.writeText(backupData());return (dl?'The download was declined, so I copied the backup instead. ':'')+'Backup copied. Paste it into a note or file to keep it.'}catch(e){return 'Could not save or copy the backup here.'}}
+
 /* ---------- rules ---------- */
 const gymCount=d=>(d.workouts||[]).filter(w=>!CARDIO.includes(w.type)).length;
-const dayDef=d=>sum(d.meals,'kcal')>0?S.maint-sum(d.meals,'kcal'):sum(d.defs,'kcal');
+/* A day with meals counts toward the deficit once it reaches the daily minimum, or when it is marked as fully logged. */
+const partDay=d=>{const e=sum(d.meals,'kcal');return e>0&&e<(+S.kcalMin||1500)&&!d.checks.fed};
+const dayDef=d=>sum(d.meals,'kcal')>0?(partDay(d)?0:S.maint-sum(d.meals,'kcal')):sum(d.defs,'kcal');
 const keys=()=>Object.keys(D).filter(k=>k>=S.startDate);
 const protG=d=>sum(d.prot,'g')+sum(d.meals,'p');
 const protDone=d=>protG(d)>=S.protein;
@@ -342,7 +368,7 @@ function Profile({g,act,hero}){
   const pick=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const z=640,c=document.createElement('canvas'),r=Math.min(1,z/Math.max(im.width,im.height));c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);act('avatar',c.toDataURL('image/jpeg',.86))};im.onerror=()=>act('toast',{t:'That image could not be read'});im.src=u};
   const save=()=>{if(ed){act('profile',{[ed]:val.trim()||DEF[ed]});setEd(null)}};
   const edit=(f,cls)=>ed===f?html`<form onSubmit=${e=>{e.preventDefault();save()}}><input className="inp !min-h-[38px] !text-[15px]" autoFocus value=${val} maxLength="60" onInput=${e=>setVal(e.target.value)} onBlur=${save} aria-label=${'Edit '+(f==='title'?'motto':f)}/></form>`
-    :html`<button className=${'group inline-flex items-start gap-2 text-left max-w-full '+cls} onClick=${()=>{setVal(S[f]||'');setEd(f)}} aria-label=${'Edit '+(f==='title'?'motto':f)}><span>${S[f]||DEF[f]}</span><span className="opacity-50 group-hover:opacity-100 shrink-0 mt-1"><${I} n="Pencil" s=${13}/></span></button>`;
+    :html`<button className=${'edit group inline-flex items-center gap-2 text-left max-w-full min-h-[44px] rounded-lg '+cls} onClick=${()=>{setVal(S[f]||'');setEd(f)}} aria-label=${'Edit '+(f==='title'?'motto':f)}><span>${S[f]||DEF[f]}</span><span className="opacity-50 group-hover:opacity-100 shrink-0"><${I} n="Pencil" s=${13}/></span></button>`;
   const pills=html`
       <span className=${'pill'+(protDone(td)?' on':'')} title="Protein streak"><${I} n="Beef" s=${13}/>${g.ps.cur} day${g.ps.cur===1?'':'s'}</span>
       <span className=${'pill'+(readDone(td)?' on':'')} title="Reading streak"><${I} n="BookOpen" s=${13}/>${g.rs.cur} day${g.rs.cur===1?'':'s'}</span>
@@ -354,14 +380,14 @@ function Profile({g,act,hero}){
   if(hero)return html`<div className="flex items-end gap-3 sm:gap-5 min-w-0">
     <div className="relative shrink-0 w-[78px] sm:w-[112px] aspect-[4/5] rounded-2xl overflow-hidden border border-white/20 pframe shadow-xl">
       ${ph?html`<img src=${ph} alt="Your character" className="absolute inset-0 w-full h-full object-cover"/>`:html`<img src="img/portrait.jpg" alt="Your character" className="absolute inset-0 w-full h-full object-cover"/>`}
-      <button className="btn sm absolute bottom-1.5 right-1.5 !bg-black/45 backdrop-blur !border-white/30 !min-h-[30px] !px-2" onClick=${()=>fileRef.current.click()} aria-label=${ph?'Change character image':'Upload character image'}><${I} n="Upload" s=${13}/></button>
+      <button className="edit absolute inset-0" onClick=${()=>fileRef.current.click()} aria-label=${ph?'Change character image':'Upload character image'}><span className="absolute bottom-1.5 right-1.5 grid place-items-center w-8 h-8 rounded-xl bg-black/50 border border-white/30 text-white"><${I} n="Upload" s=${13}/></span></button>
       <input ref=${fileRef} type="file" accept="image/*" className="hidden" onChange=${pick}/>
     </div>
     <div className="min-w-0 pb-1"><div>
       <div className="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider acc">${greet}</div>
-      <div className="mt-0.5">${edit('name','font-extrabold text-[clamp(22px,4vw,32px)] leading-[1.05] text-white tracking-tight')}</div>
-      <div className="mt-0.5">${edit('title','text-xs sm:text-sm text-white/80 italic')}</div>
-      ${ph&&html`<button className="text-[11px] text-white/60 underline underline-offset-2 mt-2" onClick=${()=>act('avatar',null)}>Use the default picture</button>`}
+      <div className="-my-1.5">${edit('name','font-extrabold text-[clamp(22px,4vw,32px)] leading-[1.05] text-white tracking-tight')}</div>
+      <div className="-my-2">${edit('title','text-xs sm:text-sm text-white/80 italic')}</div>
+      ${ph&&html`<button className="edit text-[11px] text-white/70 underline underline-offset-2 inline-flex items-center min-h-[44px] -mb-3" onClick=${()=>act('avatar',null)}>Use the default picture</button>`}
     </div></div></div>`;
   return html`<section className="glass p-4 sm:p-5" aria-label="Profile">
     <div className="relative grid grid-cols-[minmax(0,120px)_minmax(0,1fr)] lg:grid-cols-1 gap-4 items-center">
@@ -423,8 +449,6 @@ gym:svgA('g',`<defs><linearGradient id="ag1" x1="0" y1="0" x2="0" y2="1"><stop o
 ${[[350,112,1],[420,112,1.1],[495,112,1.2],[360,152,.9],[440,152,1]].map(([x,y,s])=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-14" y="-3" width="28" height="6" rx="2" fill="#9aa3ad"/><path d="M-26 -9 L-20 -12 L-14 -9 L-14 3 L-20 6 L-26 3Z" fill="#1a1c20" stroke="#4a515b"/><path d="M26 -9 L20 -12 L14 -9 L14 3 L20 6 L26 3Z" fill="#1a1c20" stroke="#4a515b"/></g>`).join('')}
 <circle cx="575" cy="190" r="30" fill="#1a1c20" stroke="#4a515b" stroke-width="3"/><circle cx="575" cy="190" r="6" fill="#4a515b"/><rect x="280" y="206" width="120" height="12" rx="5" fill="#a8543f"/><rect x="292" y="218" width="6" height="18" fill="#3a3f47"/><rect x="384" y="218" width="6" height="18" fill="#3a3f47"/>`)};
 /* ---------- today: day header and task cards ---------- */
-function dayBudget(g,t){const w=g.ws[g.ws.length-1]||{st:t,en:add(t,6)};let before=0;for(let k=w.st;k<t&&k<=w.en;k=add(k,1))if(D[k])before+=dayDef(peek(k));
-  const daysLeft=Math.max(1,between(t,w.en)+1);return Math.round(S.maint-Math.max(0,(S.defMin-before)/daysLeft))}
 const Lit=v=>(v/1000).toFixed(1).replace(/\.0$/,'')+' L';
 function DayHeader({g,act}){
   const bf=useRef(null),own=okImg(BANNER);
@@ -472,80 +496,75 @@ function Quest({q,active,open,toggle,act}){
         <button className="btn sm" onClick=${()=>fr.current.click()}><${I} n="Image" s=${15}/>${own?'Change picture':'Use my own picture'}</button>
         ${own&&html`<button className="btn sm" onClick=${()=>act('art',{id:q.id,img:null})}>${DEFAULT_ART[q.id]?'Use the saved picture':'Use painted picture'}</button>`}</div></div>`}
   </section>`}
-function Quests({g,act}){
-  const t=today(),d=peek(t),[open,setOpen]=useState(null),w=g.ws[g.ws.length-1]||{gym:0};
+function Quests({g,act,k:t}){
+  const now=t===today(),d=peek(t),[open,setOpen]=useState(null),w=[...g.ws].reverse().find(x=>x.st<=t)||{gym:0};
   const[pv,setPv]=useState(''),[pgv,setPgv]=useState(''),[lm,setLm]=useState(''),[ln,setLn]=useState(''),[sv,setSv]=useState('');
-  const wm=waterML(d),wg=waterGoal(),st=+d.steps||0,sg=stepGoal(),pg=protG(d),mp=sum(d.meals,'p'),pages=sum(d.reads,'pages'),lmin=sum(d.lang,'min'),eaten=sum(d.meals,'kcal'),budget=dayBudget(g,t),gt=gymCount(d);
-  const rd=readDone(d),ldn=langDone(d),chips=(list,f,lbl)=>d[list].length>0&&html`<div className="flex flex-wrap gap-1.5 mt-3">${d[list].map((x,i)=>html`<button key=${i} className="pill hover:bg-white/15" onClick=${()=>act('del',{k:t,list,i})} aria-label=${'Remove '+lbl(x)}>${lbl(x)} <${I} n="X" s=${11}/></button>`)}</div>`;
+  const wm=waterML(d),wg=waterGoal(),st=+d.steps||0,sg=stepGoal(),pg=protG(d),mp=sum(d.meals,'p'),pages=sum(d.reads,'pages'),lmin=sum(d.lang,'min'),eaten=sum(d.meals,'kcal'),gt=gymCount(d);
+  const rd=readDone(d),ldn=langDone(d),chips=(list,f,lbl)=>d[list].length>0&&html`<div className="flex flex-wrap gap-1.5 mt-3">${d[list].map((x,i)=>html`<button key=${i} className="pill min-h-[44px] !px-3.5 hover:bg-white/15" onClick=${()=>act('del',{k:t,list,i})} aria-label=${'Remove '+lbl(x)}>${lbl(x)} <${I} n="X" s=${11}/></button>`)}</div>`;
   const form=(val,set,ph,lab,go,extra)=>html`<form className="flex gap-2" onSubmit=${e=>{e.preventDefault();const v=num(val);if(v>0){go(v);set('')}}}><input className="inp" inputMode="numeric" placeholder=${ph} aria-label=${lab} value=${val} onInput=${e=>set(e.target.value)}/>${extra||''}<button className="btn icon" aria-label=${lab}><${I} n="Plus" s=${16}/></button></form>`;
   const Q=[
     {id:'protein',art:ART.protein,tag:'Daily',tagIc:'Zap',ic:'Utensils',kind:S.protein+' g · '+nf(kLo())+'–'+nf(kHi())+' kcal',title:'Nutrition',meta:nf(pg)+' g · '+nf(eaten)+' kcal',v:Math.round((Math.min(1,pg/S.protein)+Math.min(1,eaten/kLo()))*50),t:100,done:protDone(d)&&defDone(d),check:'Log a meal',onCheck:()=>setOpen('protein'),
-      body:html`<div className="grid grid-cols-2 gap-2 mb-4"><div className=${'rounded-2xl border p-3 '+(protDone(d)?'border-green-300/50 bg-green-300/10':'border-white/10 bg-white/[.06]')}><div className="text-[11px] sub">Protein</div><div className="text-xl font-extrabold text-white num">${nf(pg)} <span className="text-xs sub">/ ${S.protein} g</span></div><div className="mt-2"><${Track} v=${pg} t=${S.protein} ok=${protDone(d)}/></div></div>
+      body:html`<${Meals} act=${act} k=${t}/>
+        <div className="grid grid-cols-2 gap-2 mt-4"><div className=${'rounded-2xl border p-3 '+(protDone(d)?'border-green-300/50 bg-green-300/10':'border-white/10 bg-white/[.06]')}><div className="text-[11px] sub">Protein</div><div className="text-xl font-extrabold text-white num">${nf(pg)} <span className="text-xs sub">/ ${S.protein} g</span></div><div className="mt-2"><${Track} v=${pg} t=${S.protein} ok=${protDone(d)}/></div></div>
         <div className=${'rounded-2xl border p-3 '+(defDone(d)?'border-green-300/50 bg-green-300/10':'border-white/10 bg-white/[.06]')}><div className="text-[11px] sub">Calories</div><div className="text-xl font-extrabold text-white num">${nf(eaten)} <span className="text-xs sub">/ ${nf(kLo())}–${nf(kHi())}</span></div><div className="mt-2"><${Track} v=${eaten} t=${kHi()} ok=${defDone(d)}/></div></div></div>
-        <${Meals} g=${g} act=${act} bare=${true}/>
+        <${MealSums} act=${act} k=${t}/>
         <div className="mt-5 pt-4 border-t border-white/10"><span className="lbl">Extra protein only (shake, bar…)</span>${form(pv,setPv,'Protein grams, e.g. 40','Add protein',v=>act('push',{list:'prot',v:{g:Math.round(v)}}))}${chips('prot','g',x=>x.g+' g')}</div>
         <div className="text-xs faint mt-3">Done for the day once you hit ${S.protein} g protein and land in ${nf(kLo())}–${nf(kHi())} kcal. Protein you add with a meal counts too.</div>`},
     {id:'water',art:ART.water,tag:'Daily',tagIc:'Zap',ic:'Droplet',kind:Lit(wg)+' water',title:'Hydration',meta:Lit(wm)+' / '+Lit(wg),v:wm,t:wg,done:waterDone(d),check:'Add a 250 ml glass of water',onCheck:()=>act('push',{list:'water',v:{ml:250}}),
       body:html`<div className="flex flex-wrap gap-2">${[250,500,750,1000].map(ml=>html`<button key=${ml} className="btn sm" onClick=${()=>act('push',{list:'water',v:{ml}})}><${I} n="Plus" s=${14}/>${ml>=1000?'1 L':ml+' ml'}</button>`)}</div>${chips('water','ml',x=>x.ml>=1000?Lit(x.ml):x.ml+' ml')}<div className="text-xs faint mt-3">The tick adds a 250 ml glass. You can change the ${Lit(wg)} goal in Settings.</div>`},
     {id:'steps',art:ART.steps,tag:'Daily',tagIc:'Zap',ic:'Footprints',kind:nf(sg)+' steps',title:'Movement',meta:nf(st)+' / '+nf(sg),v:st,t:sg,done:stepsDone(d),check:'Log steps',onCheck:()=>setOpen('steps'),
-      body:html`<form className="flex gap-2" onSubmit=${e=>{e.preventDefault();const v=Math.round(num(sv));if(v>=0&&sv!==''){act('set',{f:'steps',v});setSv('')}}}><input className="inp" inputMode="numeric" placeholder="Steps so far today, e.g. 6400" aria-label="Steps so far today" value=${sv} onInput=${e=>setSv(e.target.value)}/><button className="btn pri nowrap">Save</button></form>
-        <div className="flex flex-wrap gap-2 mt-3">${[1000,2500,5000].map(n=>html`<button key=${n} className="btn sm" onClick=${()=>act('set',{f:'steps',v:st+n})}><${I} n="Plus" s=${14}/>${nf(n)}</button>`)}</div><div className="text-xs faint mt-3">Type the number your phone or watch shows. It replaces today's count.</div>`},
-    {id:'read',art:ART.read,tag:'Daily',tagIc:'Zap',ic:'BookOpen',kind:S.pages+' pages',title:'Reading',meta:rd&&!pages?'Done':nf(pages)+' / '+S.pages+' pages',v:rd?Math.max(pages,S.pages):pages,t:S.pages,done:rd,check:rd?'Mark reading not done':'Mark reading done',onCheck:()=>act('check',{id:'read',on:!rd}),
-      body:html`${form(pgv,setPgv,'Pages read','Add pages',v=>act('push',{list:'reads',v:{book:'',pages:v}}))}<div className="text-xs faint mt-3">${g.rs.cur} day reading streak.</div>`},
-    {id:'lang',art:ART.lang,tag:'Daily',tagIc:'Zap',ic:'Languages',kind:'20 min',title:'Language',meta:(lmin?nf(lmin)+' min':ldn?'Done':'0 min')+' / 20 min',v:ldn?20:Math.min(20,lmin),t:20,done:ldn,check:ldn?'Mark language study not done':'Mark language study done',onCheck:()=>act('check',{id:'lang',on:!ldn}),
+      body:html`<form className="flex gap-2" onSubmit=${e=>{e.preventDefault();const v=Math.round(num(sv));if(v>=0&&sv!==''){act('set',{f:'steps',v});setSv('')}}}><input className="inp" inputMode="numeric" placeholder=${now?'Steps so far today, e.g. 6400':'Steps that day, e.g. 6400'} aria-label=${now?'Steps so far today':'Steps that day'} value=${sv} onInput=${e=>setSv(e.target.value)}/><button className="btn pri nowrap">Save</button></form>
+        <div className="flex flex-wrap gap-2 mt-3">${[1000,2500,5000].map(n=>html`<button key=${n} className="btn sm" onClick=${()=>act('set',{f:'steps',v:st+n})}><${I} n="Plus" s=${14}/>${nf(n)}</button>`)}</div><div className="text-xs faint mt-3">Type the number your phone or watch shows. It replaces the count for ${now?'today':'this day'}.</div>`},
+    {id:'read',art:ART.read,tag:'Daily',tagIc:'Zap',ic:'BookOpen',kind:S.pages+' pages',title:'Reading',meta:rd&&!pages?'Done':nf(pages)+' / '+S.pages+' pages',v:rd?Math.max(pages,S.pages):pages,t:S.pages,done:rd,check:rd?'Mark reading not done':'Mark reading done',onCheck:()=>{act('check',{id:'read',on:!rd});if(rd&&pages>=S.pages)setOpen('read')},
+      body:html`${form(pgv,setPgv,'Pages read','Add pages',v=>act('push',{list:'reads',v:{book:'',pages:v}}))}${chips('reads','pages',x=>nf(x.pages)+' pages')}<div className="text-xs faint mt-3">${g.rs.cur} day reading streak.</div>`},
+    {id:'lang',art:ART.lang,tag:'Daily',tagIc:'Zap',ic:'Languages',kind:'20 min',title:'Language',meta:(lmin?nf(lmin)+' min':ldn?'Done':'0 min')+' / 20 min',v:ldn?20:Math.min(20,lmin),t:20,done:ldn,check:ldn?'Mark language study not done':'Mark language study done',onCheck:()=>{act('check',{id:'lang',on:!ldn});if(ldn&&d.lang.length)setOpen('lang')},
       body:html`<form className="grid grid-cols-[80px_minmax(0,1fr)_auto] gap-2" onSubmit=${e=>{e.preventDefault();const m=num(lm);if(m>0||ln.trim()){act('push',{list:'lang',v:{what:ln.trim(),min:m}});setLm('');setLn('')}}}><input className="inp" inputMode="numeric" placeholder="Min" aria-label="Minutes" value=${lm} onInput=${e=>setLm(e.target.value)}/><input className="inp" placeholder="What you studied (optional)" aria-label="Note" value=${ln} onInput=${e=>setLn(e.target.value)}/><button className="btn icon" aria-label="Log language session"><${I} n="Plus" s=${16}/></button></form>
-        ${d.lang.length>0&&html`<ul className="mt-3 text-xs sub grid gap-1">${d.lang.map((x,i)=>html`<li key=${i} className="flex items-center gap-2"><span className="flex-1 truncate">${x.min?nf(x.min)+' min':'Session'}${x.what?' · '+x.what:''}</span><button className="opacity-70 hover:opacity-100 p-1" aria-label="Delete session" onClick=${()=>act('del',{k:t,list:'lang',i})}><${I} n="X" s=${14}/></button></li>`)}</ul>`}<div className="text-xs faint mt-3">${g.ls.cur} day language streak.</div>`},
-    {id:'gym',art:ART.gym,tag:'Weekly',tagIc:'CalendarDays',ic:'Dumbbell',kind:S.gymWk+'× a week',title:'Training',meta:w.gym+' / '+S.gymWk+' this week',v:w.gym,t:S.gymWk,done:gt>0,check:gt?'Undo today\u2019s gym session':'Log a gym session today',onCheck:()=>act('gym',gt?-1:1),
+        ${d.lang.length>0&&html`<ul className="mt-3 text-sm sub grid gap-1">${d.lang.map((x,i)=>html`<li key=${i} className="flex items-center gap-2 rounded-xl px-3 py-2 bg-white/[.06] border border-white/10"><span className="flex-1 truncate">${x.min?nf(x.min)+' min':'Session'}${x.what?' · '+x.what:''}</span><button className="del" aria-label="Delete session" onClick=${()=>act('del',{k:t,list:'lang',i})}><${I} n="X" s=${14}/></button></li>`)}</ul>`}<div className="text-xs faint mt-3">${g.ls.cur} day language streak.</div>`},
+    {id:'gym',art:ART.gym,tag:'Weekly',tagIc:'CalendarDays',ic:'Dumbbell',kind:S.gymWk+'× a week',title:'Training',meta:w.gym+' / '+S.gymWk+' this week',v:w.gym,t:S.gymWk,done:gt>0,check:gt?'Undo this day\u2019s gym session':'Log a gym session',onCheck:()=>act('gym',gt?-1:1),
       body:html`<div className="flex gap-2">${Array.from({length:S.gymWk},(_,i)=>html`<div key=${i} className=${'slot'+(i<w.gym?' on':'')}><${I} n="Check" s=${16}/></div>`)}</div>
         <div className="flex gap-2 mt-4"><button className="btn pri flex-1" onClick=${()=>act('gym',1)}><${I} n="Plus" s=${16}/>Log gym session</button><button className="btn icon" aria-label="Undo last session" disabled=${!w.gym} onClick=${()=>act('gym',-1)}><${I} n="Minus" s=${16}/></button></div>
         <div className="text-xs faint mt-3">${w.gym>=S.gymWk?'Quota complete for this week.':(S.gymWk-w.gym)+' more this week. Rest days are fine: this one counts by the week.'}</div>`}];
   const active=Q.find(q=>q.id!=='gym'&&!q.done);
   return html`<div className="grid gap-4">${Q.map(q=>html`<${Quest} key=${q.id} q=${q} act=${act} active=${active===q} open=${open===q.id} toggle=${()=>setOpen(open===q.id?null:q.id)}/>`)}
-    <div className="flex items-center justify-between gap-3 flex-wrap px-1"><span className="text-xs faint">A new day begins by itself at midnight.</span><${Confirm} label="Clear today" armed="Tap to clear today" icon="RotateCcw" onGo=${()=>act('newDay')}/></div></div>`}
+    ${now&&html`<div className="flex items-center justify-between gap-3 flex-wrap px-1"><span className="text-xs faint">A new day begins by itself at midnight.</span><${Confirm} label="Clear today" armed="Tap to clear today" icon="RotateCcw" onGo=${()=>act('newDay')}/></div>`}</div>`}
 
 /* ---------- meals ---------- */
-const BareWrap=({children})=>html`<div>${children}</div>`;
 const MEALS=['Breakfast','Lunch','Dinner','Snack'];
 function recentMeals(){const seen=new Map();for(const k of Object.keys(D).sort().reverse())for(const x of [...(D[k].meals||[])].reverse()){const n=String(x.n||'').trim();if(n&&!MEALS.includes(n)&&!seen.has(n.toLowerCase()))seen.set(n.toLowerCase(),x);if(seen.size>=8)return[...seen.values()]}return[...seen.values()]}
-function Meals({g,act,bare}){
-  const t=today(),d=peek(t),[n,setN]=useState(''),[kc,setKc]=useState(''),[pr,setPr]=useState('');
-  const w=g.ws[g.ws.length-1]||{st:t,en:add(t,6)};let before=0;for(let k=w.st;k<t&&k<=w.en;k=add(k,1))if(D[k])before+=dayDef(peek(k));
-  const daysLeft=Math.max(1,between(t,w.en)+1),need=Math.max(0,(S.defMin-before)/daysLeft),budget=kHi();
-  const eaten=sum(d.meals,'kcal'),def=eaten?S.maint-eaten:0,left=budget-eaten,rf=recentMeals();
+function Meals({act,k:t}){
+  const d=peek(t),[n,setN]=useState(''),[kc,setKc]=useState(''),[pr,setPr]=useState(''),rf=recentMeals();
   const addMeal=v=>act('push',{list:'meals',v});
-  const Wrap=bare?BareWrap:Card;
-  return html`<${Wrap} title="Meals" icon="Utensils" right=${html`<span className="text-xs sub nowrap">Maintenance ${nf(S.maint)} kcal</span>`}>
-    <div className="grid grid-cols-3 gap-2 text-center">
-      <div className="rounded-2xl border border-white/10 bg-white/[.06] p-3"><div className="text-[11px] sub">Eaten</div><div className="font-serif text-2xl font-semibold text-white num">${nf(eaten)}</div><div className="text-[11px] faint">kcal</div></div>
-      <div className="rounded-2xl border border-white/10 bg-white/[.06] p-3"><div className="text-[11px] sub">${left>=0?'Left today':'Over budget'}</div><div className=${'font-serif text-2xl font-semibold num '+(left>=0?'text-white':'text-amber-200')}>${nf(Math.abs(left))}</div><div className="text-[11px] faint">of ${nf(budget)}</div></div>
-      <div className="rounded-2xl border border-white/10 bg-white/[.06] p-3"><div className="text-[11px] sub">Deficit today</div><div className=${'font-serif text-2xl font-semibold num '+(def>=0?'text-green-200':'text-amber-200')}>${eaten?(def<0?'−':'')+nf(Math.abs(def)):'–'}</div><div className="text-[11px] faint">kcal</div></div>
-    </div>
-    <div className="mt-3"><${Track} v=${eaten} t=${budget} ok=${false}/></div>
-    <div className="text-xs faint mt-2">Aim for ${nf(kLo())}–${nf(kHi())} kcal today. Against your ${nf(S.maint)} kcal maintenance that's a ${nf(S.maint-kHi())}–${nf(S.maint-kLo())} kcal deficit, about ${nf((S.maint-kHi())*7)}–${nf((S.maint-kLo())*7)} a week.${eaten>0&&eaten<kLo()?' You are under '+nf(kLo())+' so far, so eat enough to fuel training.':''}</div>
-    <form className="mt-4 grid gap-2" onSubmit=${e=>{e.preventDefault();const k=Math.round(num(kc));if(k>0){addMeal({n:n.trim()||'Meal',kcal:k,p:Math.round(num(pr))});setN('');setKc('');setPr('')}}}>
+  return html`<div>
+    <form className="grid gap-2" onSubmit=${e=>{e.preventDefault();const k=Math.round(num(kc));if(k>0){addMeal({n:n.trim()||'Meal',kcal:k,p:Math.round(num(pr))});setN('');setKc('');setPr('')}}}>
       <div className="flex flex-wrap gap-1.5">${MEALS.map(m=>html`<button type="button" key=${m} className=${'btn sm'+(n===m?' !bg-white/85 !text-[#0f2a2a]':'')} onClick=${()=>setN(m)}>${m}</button>`)}</div>
       <input className="inp" placeholder="Meal or food (e.g. Chicken rice bowl)" aria-label="Meal name" value=${n} onInput=${e=>setN(e.target.value)}/>
       <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] gap-2"><input className="inp" inputMode="numeric" placeholder="Calories" aria-label="Calories" value=${kc} onInput=${e=>setKc(e.target.value)}/><input className="inp" inputMode="numeric" placeholder="Protein g" aria-label="Protein grams" value=${pr} onInput=${e=>setPr(e.target.value)}/><button className="btn pri nowrap"><${I} n="Plus" s=${16}/>Add</button></div>
     </form>
     ${rf.length>0&&html`<div className="mt-3"><span className="lbl">Add again</span><div className="flex flex-wrap gap-1.5">${rf.map((x,i)=>html`<button key=${i} className="btn sm" onClick=${()=>addMeal({n:x.n,kcal:x.kcal,p:x.p||0})}>${x.n} · ${nf(x.kcal)}</button>`)}</div></div>`}
-    ${d.meals.length?html`<ul className="mt-4 grid gap-1">${d.meals.map((x,i)=>html`<li key=${i} className="flex items-center gap-3 rounded-xl px-3 py-2 bg-white/[.06] border border-white/10 text-sm"><span className="flex-1 truncate text-white/90">${x.n||'Meal'}</span><span className="num nowrap text-white">${nf(x.kcal)} kcal</span>${x.p?html`<span className="num nowrap faint">${nf(x.p)} g P</span>`:''}<button className="opacity-70 hover:opacity-100 p-1" aria-label="Delete meal" onClick=${()=>act('del',{k:t,list:'meals',i})}><${I} n="X" s=${14}/></button></li>`)}</ul>`:html`<div className="text-sm faint mt-4">No meals logged today.</div>`}
-  <//>`}
+    ${d.meals.length?html`<ul className="mt-4 grid gap-1">${d.meals.map((x,i)=>html`<li key=${i} className="flex items-center gap-3 rounded-xl px-3 py-2 bg-white/[.06] border border-white/10 text-sm"><span className="flex-1 truncate text-white/90">${x.n||'Meal'}</span><span className="num nowrap text-white">${nf(x.kcal)} kcal</span>${x.p?html`<span className="num nowrap faint">${nf(x.p)} g P</span>`:''}<button className="del" aria-label="Delete meal" onClick=${()=>act('del',{k:t,list:'meals',i})}><${I} n="X" s=${14}/></button></li>`)}</ul>`:html`<div className="text-sm faint mt-3">No meals logged yet.</div>`}
+  </div>`}
+function MealSums({act,k}){
+  const d=peek(k),eaten=sum(d.meals,'kcal'),left=kHi()-eaten,part=partDay(d),def=S.maint-eaten;
+  return html`<div className="mt-3 text-sm sub num">${eaten>0?html`<div><b className=${left>=0?'text-white':'text-amber-200'}>${nf(Math.abs(left))} kcal</b> ${left>=0?'left':'over your limit'}${part?'':html`<span> · <b className=${def>=0?'text-green-200':'text-amber-200'}>${nf(Math.abs(def))} kcal</b> ${def>=0?'deficit':'surplus'}</span>`}</div>`:''}
+    ${part&&html`<div className="flex items-center gap-3 flex-wrap mt-2 rounded-2xl border border-white/10 bg-white/[.06] p-3"><span className="flex-1 min-w-[180px] text-xs">This day joins your weekly deficit at ${nf(kLo())} kcal, so a half-logged day can't inflate it.</span><button className="btn sm" onClick=${()=>act('check',{id:'fed',on:true})}><${I} n="Check" s=${15}/>That's all I ate</button></div>`}
+    ${d.checks.fed&&eaten>0&&eaten<kLo()&&html`<div className="flex items-center gap-3 flex-wrap mt-2"><span className="flex-1 text-xs">Counted as fully logged.</span><button className="btn sm" onClick=${()=>act('check',{id:'fed',on:false})}>Undo</button></div>`}</div>`}
 /* ---------- weekly ---------- */
-function Weekly({g,act}){
-  const w=g.ws[g.ws.length-1]||{gym:0,def:0,st:today(),en:today()},[dv,setDv]=useState('');
-  const gymWin=w.gym>=S.gymWk,defWin=w.def>=S.defMin,over=w.def>S.defMax,mk=S.defMin/S.defMax*100;
-  const entries=[];for(let k=w.st;k<=today()&&k<=w.en;k=add(k,1)){if(!D[k])continue;const d=peek(k);(d.defs||[]).forEach((x,i)=>entries.push({k,i,kcal:x.kcal}));if(!(d.defs||[]).length&&sum(d.meals,'kcal')>0)entries.push({k,i:-1,kcal:dayDef(d),food:true})}
-  return html`<div className="grid gap-5">
-    <${Card} title="Calorie deficit" icon="Flame" done=${defWin} right=${html`<span className=${'pill'+(defWin?' on':'')}>${defWin?(over?'Above range':'Target reached'):'In progress'}</span>`}>
+function Weekly({g}){
+  const w=g.ws[g.ws.length-1]||{gym:0,def:0,st:today(),en:today()};
+  const defWin=w.def>=S.defMin,over=w.def>S.defMax,mk=S.defMin/S.defMax*100;
+  let part=false;for(let k=w.st;k<=today()&&k<=w.en;k=add(k,1))if(D[k]&&partDay(peek(k)))part=true;
+  return html`<${Card} title="Weekly deficit" icon="Flame" done=${defWin} right=${html`<span className=${'pill'+(defWin?' on':'')}>${defWin?(over?'Above range':'Target reached'):'In progress'}</span>`}>
       <div className="flex items-baseline gap-2 flex-wrap"><span className="font-serif text-4xl font-semibold text-white num">${nf(Math.max(0,w.def))}</span><span className="text-sm sub nowrap">of ${nf(S.defMin)}–${nf(S.defMax)} kcal</span></div>
       <div className="relative mt-3"><${Track} v=${Math.max(0,w.def)} t=${S.defMax} ok=${defWin}/><span className="absolute -top-1 w-0.5 h-[15px] rounded bg-white/70" style=${{left:'calc('+mk+'% - 1px)'}} aria-hidden="true"></span></div>
       <div className="relative h-4 text-[11px] faint mt-1 num"><span className="absolute left-0">0</span><span className="absolute -translate-x-1/2" style=${{left:mk+'%'}}>${nf(S.defMin)}</span><span className="absolute right-0">${nf(S.defMax)}</span></div>
-      <div className="text-xs faint mt-3">Worked out from your meals: maintenance ${nf(S.maint)} kcal minus what you ate, added up across the week.</div>
+      
       <ul className="mt-3 grid grid-cols-7 gap-1 text-center">${Array.from({length:7},(_,i)=>{const k=add(w.st,i);if(k>w.en)return null;const d=D[k]&&peek(k),has=d&&((d.meals||[]).length||(d.defs||[]).length),v=has?dayDef(d):null,fut=k>today();
-        return html`<li key=${k} className=${'rounded-xl border px-0.5 py-2 '+(k===today()?'border-white/40':'border-white/10')+' bg-white/[.05]'}><div className="text-[10px] faint">${parse(k).toLocaleDateString(undefined,{weekday:'narrow'})}</div><div className=${'text-[12px] font-semibold num '+(v==null?'faint':v>=0?'text-green-200':'text-amber-200')}>${v==null?(fut?'':'–'):(v<0?'−':'')+(Math.abs(v)>=1000?(Math.abs(v)/1000).toFixed(1)+'k':nf(Math.abs(v)))}</div></li>`})}</ul>
-    <//>
-    <div className="flex items-center justify-between gap-3 px-1 flex-wrap"><span className="text-xs faint">Week of ${short(w.st)} – ${short(w.en)}. A new week begins by itself after 7 days.</span><${Confirm} label="Start new week" armed="Tap to plant and reset" icon="CalendarPlus" onGo=${()=>act('newWeek')}/></div>
-  </div>`}
+        return html`<li key=${k} className=${'rounded-xl border px-0.5 py-2 '+(k===today()?'border-white/40':'border-white/10')+' bg-white/[.05]'}><div className="text-[10px] faint">${parse(k).toLocaleDateString(undefined,{weekday:'narrow'})}</div><div className=${'text-[12px] font-semibold num '+(v==null||partDay(d)?'faint':v>=0?'text-green-200':'text-amber-200')}>${v==null?(fut?'':'–'):partDay(d)?'part':(v<0?'−':'')+(Math.abs(v)>=1000?(Math.abs(v)/1000).toFixed(1)+'k':nf(Math.abs(v)))}</div></li>`})}</ul>
+      ${part&&html`<div className="text-xs faint mt-3">Days marked "part" are half logged and count once they reach ${nf(kLo())} kcal.</div>`}
+    <//>`}
+function WeekFoot({g,act}){
+  const w=g.ws[g.ws.length-1]||{st:today(),en:today()};
+  return html`<div className="flex items-center justify-between gap-3 px-1 flex-wrap"><span className="text-xs faint">Week of ${short(w.st)} – ${short(w.en)}. A new week begins by itself after 7 days.</span><${Confirm} label="Start new week" armed="Tap to plant and reset" icon="CalendarPlus" onGo=${()=>act('newWeek')}/></div>`}
 
 /* ---------- income ---------- */
 const incomeOn=()=>today()>='2027-01-01';
@@ -562,7 +581,7 @@ function Income({act}){
       <input className="inp" type="date" aria-label="Date" value=${dt} max=${t} onInput=${e=>setDt(e.target.value)}/>
       <input className="inp col-span-2" placeholder="Source or note" aria-label="Source or note" value=${s} onInput=${e=>setS(e.target.value)}/>
       <button className="btn pri col-span-2"><${I} n="Plus" s=${16}/>Add income</button></form>
-    ${rows.length?html`<ul className="list mt-4 grid gap-1 pr-1">${rows.map(x=>html`<li key=${x.k+'_'+x.i} className="flex items-center gap-3 rounded-xl px-3 py-2 bg-white/[.06] border border-white/10"><span className="text-xs faint w-14 shrink-0">${short(x.k)}</span><span className="flex-1 truncate text-white/90">${x.src||'Income'}</span><span className="font-semibold text-white num nowrap">${fmt(x.amt)}</span><button className="opacity-70 hover:opacity-100 p-1" aria-label="Delete income" onClick=${()=>act('del',{k:x.k,list:'money',i:x.i})}><${I} n="Trash2" s=${15}/></button></li>`)}</ul>`
+    ${rows.length?html`<ul className="list mt-4 grid gap-1 pr-1">${rows.map(x=>html`<li key=${x.k+'_'+x.i} className="flex items-center gap-3 rounded-xl px-3 py-2 bg-white/[.06] border border-white/10"><span className="text-xs faint w-14 shrink-0">${short(x.k)}</span><span className="flex-1 truncate text-white/90">${x.src||'Income'}</span><span className="font-semibold text-white num nowrap">${fmt(x.amt)}</span><button className="del" aria-label="Delete income" onClick=${()=>act('del',{k:x.k,list:'money',i:x.i})}><${I} n="Trash2" s=${15}/></button></li>`)}</ul>`
       :html`<div className="text-sm faint mt-4">No income logged this month yet.</div>`}
   <//>`}
 
@@ -708,7 +727,7 @@ function WeightView({act}){
     <${Card} title="Progress" icon="TrendingDown" right=${html`<div className="seg">${[[30,'30d'],[90,'90d'],[0,'All']].map(r=>html`<button key=${r[0]} className=${range===r[0]?'on':''} onClick=${()=>setRange(r[0])}>${r[1]}</button>`)}</div>`}>
       ${chart}<div className="flex gap-4 text-xs sub mt-2"><span className="inline-flex items-center gap-1.5"><i className="w-4 h-0.5 bg-white rounded inline-block"></i>7-day average</span><span className="inline-flex items-center gap-1.5"><i className="w-2 h-2 rounded-full bg-sky-200 inline-block"></i>Weigh-ins</span>${goal?html`<span className="inline-flex items-center gap-1.5"><i className="w-4 border-t border-dashed border-green-300 inline-block"></i>Goal</span>`:''}</div>
     <//>
-    <${Card} title="Weigh-ins" icon="CalendarDays">${all.length?html`<ul className="list grid gap-1 pr-1">${[...all].reverse().map((x,i,arr)=>{const p=arr[i+1],dlt=p?x.w-p.w:null;return html`<li key=${x.k} className="flex items-center gap-3 rounded-xl px-3 py-2 bg-white/[.06] border border-white/10"><span className="text-xs faint w-24 shrink-0">${parse(x.k).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'})}</span><span className="flex-1 font-semibold text-white num">${f1(x.w)} kg</span>${dlt!=null&&html`<span className=${'text-xs num nowrap '+(dlt<0?'text-green-200':dlt>0?'text-amber-200':'faint')}>${dlt>0?'+':dlt<0?'−':''}${f1(Math.abs(dlt))}</span>`}<button className="opacity-70 hover:opacity-100 p-1" aria-label="Delete weigh-in" onClick=${()=>act('weight',{k:x.k,v:null})}><${I} n="Trash2" s=${15}/></button></li>`})}</ul>`:html`<div className="text-sm faint">Your weigh-ins will be listed here.</div>`}<//>
+    <${Card} title="Weigh-ins" icon="CalendarDays">${all.length?html`<ul className="list grid gap-1 pr-1">${[...all].reverse().map((x,i,arr)=>{const p=arr[i+1],dlt=p?x.w-p.w:null;return html`<li key=${x.k} className="flex items-center gap-3 rounded-xl px-3 py-2 bg-white/[.06] border border-white/10"><span className="text-xs faint w-24 shrink-0">${parse(x.k).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'})}</span><span className="flex-1 font-semibold text-white num">${f1(x.w)} kg</span>${dlt!=null&&html`<span className=${'text-xs num nowrap '+(dlt<0?'text-green-200':dlt>0?'text-amber-200':'faint')}>${dlt>0?'+':dlt<0?'−':''}${f1(Math.abs(dlt))}</span>`}<button className="del" aria-label="Delete weigh-in" onClick=${()=>act('weight',{k:x.k,v:null})}><${I} n="Trash2" s=${15}/></button></li>`})}</ul>`:html`<div className="text-sm faint">Your weigh-ins will be listed here.</div>`}<//>
   </div>`}
 
 /* ---------- calendar ---------- */
@@ -716,7 +735,7 @@ const TASKS=[['Nutrition',d=>protDone(d)&&defDone(d)],['Hydration',waterDone],['
 function firstDay(){return S.startDate}
 function score(k){if(k>today()||k<firstDay())return null;const d=peek(k);return TASKS.filter(x=>x[1](d)).length/TASKS.length}
 const hue=s=>Math.round(s*125);
-function CalendarModal({close}){
+function CalendarModal({close,edit}){
   const t=today(),[m,setM]=useState(t.slice(0,7)),[sel,setSel]=useState(t);
   useEffect(()=>{const k=e=>{if(e.key==='Escape')close()};addEventListener('keydown',k);return()=>removeEventListener('keydown',k)},[]);
   const y=+m.slice(0,4),mo=+m.slice(5,7),first=`${m}-01`,dim=new Date(y,mo,0).getDate(),lead=(parse(first).getDay()+6)%7;
@@ -746,18 +765,16 @@ function CalendarModal({close}){
           <li className="flex items-center gap-2 pt-1.5 mt-1 border-t border-white/10"><span className="text-sky-200"><${I} n="Dumbbell" s=${16}/></span><span className="sub">Gym</span><span className="ml-auto text-white">${gymCount(sd)?gymCount(sd)+' session'+(gymCount(sd)>1?'s':''):'Rest day'}</span></li>
           ${sd.weight>0&&html`<li className="flex items-center gap-2"><span className="text-sky-200"><${I} n="Scale" s=${16}/></span><span className="sub">Weight</span><span className="ml-auto text-white num">${sd.weight} kg</span></li>`}
           ${sum(sd.money,'amt')?html`<li className="flex items-center gap-2"><span className="text-sky-200"><${I} n="Wallet" s=${16}/></span><span className="sub">Income</span><span className="ml-auto text-white num">${fmt(sum(sd.money,'amt'))}</span></li>`:''}
-        </ul>`}</div>
+        </ul>
+        <button className="btn pri w-full mt-4" onClick=${()=>edit(sel)}><${I} n="Pencil" s=${15}/>${sel===t?'Log for today':'Add or fix logs for this day'}</button>`}</div>
     </div></div></div>`}
 /* ---------- settings ---------- */
 function SettingsModal({close,act}){
   const F=[['startDate','Plan start date (YYYY-MM-DD)'],['protein','Protein g a day (minimum)'],['kcalMin','Calories a day from'],['kcalMax','Calories a day to'],['water','Water litres a day'],['steps','Steps a day'],['startW','Start weight kg'],['goalW','Goal weight kg'],['pages','Pages a day'],['gymWk','Gym sessions a week'],['defMin','Weekly deficit from (kcal)'],['defMax','Weekly deficit to (kcal)'],['moneyM','Monthly income goal'],['cur','Currency code']];
   const[v,setV]=useState(()=>Object.fromEntries(F.map(f=>[f[0],String(S[f[0]]??'')]))),[msg,setMsg]=useState(''),[dl,setDl]=useState(null),fr=useRef(null);
   useEffect(()=>{let ok=true;(async()=>{try{const x=window.claude&&claude.use?await claude.use('downloads'):null;if(ok)setDl(x)}catch(e){}})();const k=e=>{if(e.key==='Escape')close()};addEventListener('keydown',k);return()=>{ok=false;removeEventListener('keydown',k)}},[]);
-  const data=()=>JSON.stringify({app:'ascension',exported:new Date().toISOString(),S,D,head:BANNER||undefined,art:Object.keys(CARDART).length?CARDART:undefined});
-  const exp=async()=>{const name='ascension-backup-'+today()+'.json';if(dl){try{await dl.save({filename:name,data:data()});setMsg('Backup saved.');return}catch(e){}}
-    if(!window.claude){try{const b=new Blob([data()],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);setMsg('Backup downloaded as '+name+'.');return}catch(e){}}
-    try{await navigator.clipboard.writeText(data());setMsg((dl?'The download was declined, so I copied the backup instead. ':'')+'Backup copied. Paste it into a note or file to keep it.')}catch(e){setMsg('Could not save or copy the backup here.')}};
-  const imp=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!j||typeof j!=='object'||!j.D||typeof j.D!=='object')throw 0;act('restore',j);setMsg('Backup restored: '+Object.keys(j.D).length+' days.')}catch(er){setMsg('That file is not an Ascension backup.')}};r.readAsText(f)};
+  const exp=async()=>setMsg(await exportBackup(dl));
+  const imp=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!j||typeof j!=='object'||!j.D||typeof j.D!=='object')throw 0;const fit=act('restore',j);setMsg('Backup restored: '+Object.keys(j.D).length+' days.'+(fit?'':' Some pictures did not fit on this phone.'))}catch(er){setMsg('That file is not an Ascension backup.')}};r.readAsText(f)};
   return html`<div className="fixed inset-0 z-40 grid place-items-center p-4 bg-black/40" role="dialog" aria-modal="true" aria-label="Settings" onClick=${e=>{if(e.target===e.currentTarget)close()}}>
     <div className="glass w-full max-w-lg max-h-[90vh] overflow-y-auto p-6" style=${{background:'linear-gradient(145deg,rgba(40,70,85,.75),rgba(20,38,48,.8))'}}><div className="relative">
       <div className="flex items-center mb-5"><h2 className="font-serif text-xl font-semibold text-white">Settings</h2><button className="btn icon ml-auto" aria-label="Close" onClick=${close}><${I} n="X" s=${18}/></button></div>
@@ -765,7 +782,7 @@ function SettingsModal({close,act}){
         ${F.map(f=>html`<label key=${f[0]}><span className="lbl">${f[1]}</span><input className="inp" inputMode=${f[0]==='cur'||f[0]==='startDate'?'text':/W$/.test(f[0])||f[0]==='water'?'decimal':'numeric'} value=${v[f[0]]} onInput=${e=>setV(o=>({...o,[f[0]]:e.target.value}))}/></label>`)}
         <button className="btn pri col-span-2">Save goals</button></form>
       <div className="h-px bg-white/15 my-6"></div>
-      <h3 className="font-semibold text-white mb-1">Save data</h3><p className="text-sm sub mb-3">A backup holds every log, your goals, your character image and your banner.</p>
+      <h3 className="font-semibold text-white mb-1">Save data</h3><p className="text-sm sub mb-3">A backup holds every log, your goals, your character image and your banner.${window.claude?'':BK.at?' Last backup: '+new Date(BK.at).toLocaleDateString(undefined,{day:'numeric',month:'long'})+'.':' You have not made one on this device yet.'}</p>
       <div className="grid sm:grid-cols-2 gap-2"><button className="btn" onClick=${exp}><${I} n=${dl?'Download':'Copy'} s=${16}/>Export backup (JSON)</button><button className="btn" onClick=${()=>fr.current.click()}><${I} n="FileUp" s=${16}/>Import backup (JSON)</button></div>
       <input ref=${fr} type="file" accept="application/json,.json" className="hidden" onChange=${imp}/>
       ${msg&&html`<p className="text-sm text-white mt-3" role="status">${msg}</p>`}
@@ -773,8 +790,10 @@ function SettingsModal({close,act}){
     </div></div></div>`}
 
 /* ---------- app ---------- */
+const NOFIT='That picture does not fit in this phone\u2019s storage';
 function App(){
-  const[,setV]=useState(0),[tab,setTab]=useState('dash'),[toasts,setToasts]=useState([]),[open,setOpen]=useState(false),[cal,setCal]=useState(false),prev=useRef(null);
+  const[,setV]=useState(0),[tab,setTab]=useState('dash'),[toasts,setToasts]=useState([]),[open,setOpen]=useState(false),[cal,setCal]=useState(false),[ed,setEd]=useState(null),prev=useRef(null);
+  const dk=ed&&ed<today()?ed:today(),past=dk!==today();
   bump=()=>setV(x=>x+1);
   const toast=(t,sub='',k='info')=>{const id=rid();setToasts(a=>[...a.slice(-3),{id,t,sub,k}]);setTimeout(()=>setToasts(a=>a.filter(x=>x.id!==id)),3600)};
   if(ensureWeeks()){saveLocal();pushS()}
@@ -785,34 +804,42 @@ function App(){
     window.__quiet=false;prev.current=now});
   const commit=(k,fn)=>{const d=day(k);fn(d);d.u=Date.now();saveLocal();pushDay(k);bump()};
   const commitS=()=>{S.u=Date.now();saveLocal();pushS();bump()};
-  const act=(a,p)=>{const t=today();
-    if(a==='check')commit(t,d=>{if(p.on)d.checks[p.id]=true;else{delete d.checks[p.id];if(p.id==='read')d.reads=[];if(p.id==='lang')d.lang=[]}});
+  const act=(a,p)=>{const t=dk;
+    if(a==='check')commit(t,d=>{if(p.on)d.checks[p.id]=true;else delete d.checks[p.id]}),!p.on&&((p.id==='read'&&readDone(peek(t)))||(p.id==='lang'&&langDone(peek(t))))&&toast('Still done from what you logged','Remove an entry on the card to change it');
     else if(a==='push')commit(t,d=>{d[p.list].push(p.v)});
     else if(a==='del')commit(p.k,d=>{d[p.list].splice(p.i,1)});
     else if(a==='newDay')commit(t,d=>{d.checks={};d.reads=[];d.lang=[];d.water=[];d.steps=0});
     else if(a==='set')commit(t,d=>{d[p.f]=p.v});
     else if(a==='gym'){if(p>0){commit(t,d=>{d.workouts.push({type:'Gym',min:0,note:''})});toast('Gym session logged')}
-      else{const w=g.ws[g.ws.length-1];for(let k=t;k>=w.st;k=add(k,-1)){if(!D[k])continue;const d=peek(k);if(gymCount(d)){let idx=-1;d.workouts.forEach((x,i)=>{if(!CARDIO.includes(x.type))idx=i});commit(k,dd=>{dd.workouts.splice(idx,1)});break}}}}
+      else{const w=[...g.ws].reverse().find(x=>x.st<=t)||g.ws[0];for(let k=t;k>=w.st;k=add(k,-1)){if(!D[k])continue;const d=peek(k);if(gymCount(d)){let idx=-1;d.workouts.forEach((x,i)=>{if(!CARDIO.includes(x.type))idx=i});commit(k,dd=>{dd.workouts.splice(idx,1)});break}}}}
     else if(a==='def'){commit(t,d=>{d.defs.push({kcal:p})});toast('Deficit logged',nf(p)+' kcal added to this week')}
     else if(a==='income'){commit(p.k,d=>{d.money.push(p.v)});toast('Income added',fmt(p.v.amt))}
-    else if(a==='newWeek'){const last=S.weeks[S.weeks.length-1];if(last===t){toast('A new week already began today');return}S.weeks=[...S.weeks,t];commitS();toast('New week started','Last week is saved in History')}
+    else if(a==='newWeek'){const last=S.weeks[S.weeks.length-1];if(last===today()){toast('A new week already began today');return}S.weeks=[...S.weeks,today()];commitS();toast('New week started','Last week is saved in History')}
     else if(a==='weight'){commit(p.k,d=>{d.weight=p.v});if(p.v)toast('Weight logged',p.v+' kg on '+short(p.k))}
-    else if(a==='banner'){setBanner(p);bump();toast(p?'Banner updated':'Default banner restored')}
-    else if(a==='avatar'){if(p)S.avatar=p;else delete S.avatar;commitS()}
+    else if(a==='banner'){const ok=setBanner(p);if(SAVEERR)saveLocal();bump();toast(ok?(p?'Banner updated':'Default banner restored'):NOFIT,ok?'':'Your old picture is still there')}
+    else if(a==='avatar'){const old=S.avatar;if(p)S.avatar=p;else delete S.avatar;commitS();if(p&&SAVEERR&&!db){if(old)S.avatar=old;else delete S.avatar;commitS();toast(NOFIT,'Your old picture is still there')}}
     else if(a==='profile'){Object.assign(S,p);commitS()}
     else if(a==='toast')toast(p.t);
     else if(a==='settings'){for(const k in p){const x=String(p[k]).trim();S[k]=k==='cur'?(/^[A-Za-z]{3}$/.test(x)?x.toUpperCase():S.cur):k==='startDate'?(/^\d{4}-\d\d-\d\d$/.test(x)?x:S.startDate):(num(x)>0?num(x):DEF[k])}if(S.weeks[0]!==S.startDate)S.weeks=[];ensureWeeks();S.gymWk=Math.max(1,Math.min(14,Math.round(S.gymWk)));if(S.defMax<S.defMin)S.defMax=S.defMin;if(S.kcalMax<S.kcalMin)S.kcalMax=S.kcalMin;commitS()}
-    else if(a==='art'){setArt(p.id,p.img);bump()}
-    else if(a==='restore'){window.__quiet=true;if('head' in p)setBanner(p.head);if(p.art&&typeof p.art==='object')for(const id in p.art)setArt(id,p.art[id]);S={...DEF,v:0,...p.S};migrate();D=p.D;const n=Date.now();for(const k in D){D[k].u=n;pushDay(k)}ensureWeeks();commitS()}};
-  useEffect(()=>{initDb()},[]);
+    else if(a==='art'){if(!setArt(p.id,p.img))toast(NOFIT,'Your old picture is still there');if(SAVEERR)saveLocal();bump()}
+    else if(a==='restore'){window.__quiet=true;let fit=true;S={...DEF,v:0,...p.S};migrate();D=p.D;const n=Date.now();for(const k in D){D[k].u=n;pushDay(k)}ensureWeeks();commitS();/* logs first, then pictures, so pictures can never crowd out the logs */if('head' in p)fit=setBanner(p.head)&&fit;if(p.art&&typeof p.art==='object')for(const id in p.art)fit=setArt(id,p.art[id])&&fit;setBK({at:Date.now()});bump();return fit}};
+  useEffect(()=>{initDb();if(!window.claude&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})},[]);
+  /* roll over to the new day while the app stays open, and when the phone wakes it up */
+  useEffect(()=>{let t=today();const f=()=>{if(today()!==t){t=today();setEd(null);bump()}},i=setInterval(f,10000);document.addEventListener('visibilitychange',f);addEventListener('pageshow',f);addEventListener('focus',f);return()=>{clearInterval(i);document.removeEventListener('visibilitychange',f);removeEventListener('pageshow',f);removeEventListener('focus',f)}},[]);
+  const goTab=x=>{setEd(null);setTab(x)},editDay=k=>{setCal(false);setTab('dash');setEd(k<today()?k:null);scrollTo(0,0)},backup=async()=>{toast(await exportBackup(null));bump()};
   return html`<div className="max-w-[1240px] mx-auto px-3 sm:px-6 py-3 sm:py-6 grid gap-5">
-    <${Banner} g=${g} tab=${tab} setTab=${setTab} open=${()=>setOpen(true)} openCal=${()=>setCal(true)} act=${act}/>
+    <${Banner} g=${g} tab=${tab} setTab=${goTab} open=${()=>setOpen(true)} openCal=${()=>setCal(true)} act=${act}/>
+    ${SAVEERR&&!db&&html`<div className="alert" role="alert"><div className="font-bold text-white">Your latest logs are not saved</div><p className="text-sm mt-1">This phone's storage for the app is full. Keep the app open, export a backup, then remove a picture you added to a card, the banner or your profile.</p><div className="flex flex-wrap gap-2 mt-3"><button className="btn sm pri" onClick=${backup}>Export backup</button><button className="btn sm" onClick=${()=>{toast(saveLocal()?'Saved':'Still not enough space');bump()}}>Try saving again</button></div></div>`}
     <div className="grid gap-5 lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)] items-start">
       <div className="grid gap-5 order-2 lg:order-1"><${Forest} g=${g}/></div>
-      <div className="order-1 lg:order-2 min-w-0">${tab==='dash'?html`<div className="grid gap-5"><${DayHeader} g=${g} act=${act}/><${Quests} g=${g} act=${act}/><div className=${"grid gap-5 items-start"+(incomeOn()?" xl:grid-cols-2":"")}><${Weekly} g=${g} act=${act}/>${incomeOn()&&html`<${Income} act=${act}/>`}</div></div>`:tab==='weight'?html`<${WeightView} act=${act}/>`:tab==='ach'?html`<${Achievements} g=${g}/>`:html`<${History} g=${g}/>`}</div>
+      <div className="order-1 lg:order-2 min-w-0">${tab==='dash'?html`<div className="grid gap-5">
+        ${past?html`<section className="note flex items-center gap-3 flex-wrap" aria-label="Editing a past day"><div className="flex-1 min-w-[180px]"><div className="text-lg font-extrabold text-white">${parse(dk).toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'})}</div><div className="text-sm sub">You are logging for this past day.</div></div><button className="btn pri" onClick=${()=>setEd(null)}>Back to today</button></section>`
+          :html`${backupDue()&&html`<section className="note" aria-label="Backup reminder"><div className="font-bold text-white">Back up your logs</div><p className="text-sm sub mt-1">They live only on this device. ${BK.at?'Your last backup was '+new Date(BK.at).toLocaleDateString(undefined,{day:'numeric',month:'long'})+'.':'You have not made a backup here yet.'}</p><div className="flex gap-2 mt-3"><button className="btn sm pri" onClick=${backup}>Export backup</button><button className="btn sm" onClick=${()=>{setBK({snooze:Date.now()+2*864e5});bump()}}>Remind me in 2 days</button></div></section>`}<${DayHeader} g=${g} act=${act}/><${Weekly} g=${g}/>`}
+        <${Quests} key=${dk} k=${dk} g=${g} act=${act}/>
+        ${!past&&html`<${WeekFoot} g=${g} act=${act}/>${incomeOn()&&html`<${Income} act=${act}/>`}`}</div>`:tab==='weight'?html`<${WeightView} key=${today()} act=${act}/>`:tab==='ach'?html`<${Achievements} g=${g}/>`:html`<${History} g=${g}/>`}</div>
     </div>
     ${open&&html`<${SettingsModal} close=${()=>setOpen(false)} act=${act}/>`}
-    ${cal&&html`<${CalendarModal} close=${()=>setCal(false)}/>`}
+    ${cal&&html`<${CalendarModal} close=${()=>setCal(false)} edit=${editDay}/>`}
     <div className="fixed z-50 right-4 bottom-4 left-4 sm:left-auto flex flex-col items-end gap-2 pointer-events-none" aria-live="polite">
       ${toasts.map(x=>html`<div key=${x.id} className="toast glass px-4 py-3 w-full sm:w-80 flex items-center gap-3" style=${{background:'linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.07))',borderColor:x.k==='info'?'rgba(255,255,255,.25)':'rgba(134,239,172,.6)'}}>
         <span className="relative text-green-200"><${I} n=${x.k==='tree'?'TreePine':x.k==='ok'?'Check':'Leaf'} s=${18}/></span>
