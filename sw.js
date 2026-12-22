@@ -1,6 +1,6 @@
 // Keeps Ascension working offline. The build fills in the version, so each release gets its own
 // complete set of files and the old set is removed. Logs live in localStorage and are not touched here.
-const C='ascension-e602359e47',FONTS='ascension-fonts',VALLEY='ascension-valley-877d9336c2';
+const C='ascension-8216bdf195',FONTS='ascension-fonts',VALLEY='ascension-valley-877d9336c2';
 const FILES=['./','app.css','vendor.js','charts.js','manifest.webmanifest','icon-180.png','icon-192.png',...['protein','water','steps','read','lang','gym','head','portrait'].map(n=>'img/'+n+'.jpg')];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(FILES.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('ascension-')&&k!==C&&k!==FONTS&&k!==VALLEY).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
